@@ -61,19 +61,19 @@ body {
 
 <!-- NAVBAR -->
 <header class="sticky top-0 z-40 bg-chalk/90 backdrop-blur-md border-b border-mist">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (3 clic = Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoTripleClick(event)" class="flex items-center gap-2.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+    <div id="secret-logo-trigger" onclick="handleLogoTripleClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
       <img
         id="nav-logo-img"
         src="logo-run.png"
         alt="RUN Logo"
-        class="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+        class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
         onerror="this.style.display='none'"
       />
       <div class="flex flex-col leading-none">
-        <span id="nav-brand-name" class="font-display font-bold text-xl tracking-tight text-graphite">RUN</span>
-        <span id="nav-brand-sub" class="text-[9px] tracking-[0.22em] uppercase text-cobalt font-semibold">Glacier Systems</span>
+        <span id="nav-brand-name" class="font-display font-bold text-2xl sm:text-[26px] tracking-tight text-graphite">RUN</span>
+        <span id="nav-brand-sub" class="text-[10px] tracking-[0.22em] uppercase text-cobalt font-semibold mt-0.5">Glacier Systems</span>
       </div>
     </div>
 
@@ -88,13 +88,13 @@ body {
 
     <!-- Actions -->
     <div class="flex items-center gap-3">
-      <button onclick="toggleSearch()" aria-label="Cerca" class="p-2 rounded-full hover:bg-mist/60 transition-colors text-graphite">
+      <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-mist/60 transition-colors text-graphite">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>
       </button>
 
-      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-graphite text-chalk px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">
+      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-graphite text-chalk px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
@@ -195,12 +195,12 @@ body {
 <footer class="bg-graphite text-chalk py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
     <div class="md:col-span-2">
-      <div class="flex items-center gap-3 mb-4">
+      <div class="flex items-center gap-3.5 mb-4">
         <img
           id="footer-logo-img"
           src="logo-run.png"
           alt="RUN Logo"
-          class="h-9 w-auto object-contain"
+          class="h-11 sm:h-12 w-auto object-contain"
           onerror="this.style.display='none'"
         />
         <div>
@@ -453,7 +453,7 @@ body {
             <input id="adm-logo-url" type="text" oninput="previewLogo(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Carica Logo<input type="file" accept="image/*" class="hidden" onchange="uploadLogoAndSave(this)" /></label>
           </div>
-          <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-10 w-auto object-contain mt-3" onerror="this.style.display='none'" />
+          <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-12 w-auto object-contain mt-3" onerror="this.style.display='none'" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div><label class="block text-[10px] font-bold uppercase mb-1">Chalk</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>

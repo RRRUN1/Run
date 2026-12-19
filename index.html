@@ -77,12 +77,12 @@ body {
       </div>
     </div>
 
-    <!-- Nav Links (Macro-categorie) -->
-    <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-graphite/80">
-      <a href="#catalogo" onclick="selectMacroCategory('uomo')" class="hover:text-cobalt transition-colors">Uomo</a>
-      <a href="#catalogo" onclick="selectMacroCategory('donna')" class="hover:text-cobalt transition-colors">Donna</a>
-      <a href="#catalogo" onclick="selectMacroCategory('bambino')" class="hover:text-cobalt transition-colors">Bambino</a>
-      <a href="#catalogo" onclick="selectMacroCategory('sport')" class="hover:text-cobalt transition-colors">Sport</a>
+    <!-- Nav Links -->
+    <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-graphite/80">
+      <a href="#catalogo" onclick="selectMacro('uomo')" class="hover:text-cobalt transition-colors">Uomo</a>
+      <a href="#catalogo" onclick="selectMacro('donna')" class="hover:text-cobalt transition-colors">Donna</a>
+      <a href="#catalogo" onclick="selectMacro('bambino')" class="hover:text-cobalt transition-colors">Bambino</a>
+      <a href="#catalogo" onclick="selectMacro('sport')" class="hover:text-cobalt transition-colors">Sport</a>
       <a href="#tecnologia" class="hover:text-cobalt transition-colors">Tecnologia</a>
     </nav>
 
@@ -114,7 +114,7 @@ body {
         id="search-input"
         type="text"
         oninput="handleSearch(this.value)"
-        placeholder="Cerca giacche, top, pantaloni, scarpe, corsa, sci, tennis, calcio..."
+        placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
         class="w-full bg-transparent text-sm text-graphite placeholder-graphite/40 focus:outline-none"
       />
       <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-graphite/60 hover:text-graphite">Chiudi</button>
@@ -158,24 +158,7 @@ body {
       </div>
     </div>
 
-    <div id="hero-specs" class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
-      <div>
-        <p class="font-display font-bold text-2xl text-graphite">28K mm</p>
-        <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Colonna d'acqua</p>
-      </div>
-      <div>
-        <p class="font-display font-bold text-2xl text-graphite">215 g</p>
-        <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Peso medio shell</p>
-      </div>
-      <div>
-        <p class="font-display font-bold text-2xl text-graphite">100%</p>
-        <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Nylon riciclato</p>
-      </div>
-      <div>
-        <p class="font-display font-bold text-2xl text-cobalt">-15°C</p>
-        <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Testato in quota</p>
-      </div>
-    </div>
+    <div id="hero-specs" class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl"></div>
   </div>
 </section>
 
@@ -188,16 +171,16 @@ body {
         <h2 id="catalog-title" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
       </div>
 
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="macro-filter-buttons">
-        <button data-macro="tutti" onclick="selectMacroCategory('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
-        <button data-macro="uomo" onclick="selectMacroCategory('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
-        <button data-macro="donna" onclick="selectMacroCategory('donna')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Donna</button>
-        <button data-macro="bambino" onclick="selectMacroCategory('bambino')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Bambino</button>
-        <button data-macro="sport" onclick="selectMacroCategory('sport')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Sport</button>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="macro-buttons">
+        <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
+        <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
+        <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Donna</button>
+        <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Bambino</button>
+        <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Sport</button>
       </div>
     </div>
 
-    <div id="sub-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-mist/70"></div>
+    <div id="sub-buttons" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-mist/70"></div>
   </div>
 
   <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -205,35 +188,7 @@ body {
 
 <!-- TECH FEATURES BANNER -->
 <section id="tecnologia" class="bg-white border-y border-mist py-16">
-  <div id="tech-items-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
-    <div class="flex gap-4">
-      <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/></svg>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-base text-graphite mb-1">Membrana 3L GlacierShield</h3>
-        <p class="text-sm text-graphite/65 leading-relaxed">Barriera antivento e impermeabile fino a 28.000 mm con traspirabilità ottimizzata per salite ad alta intensità.</p>
-      </div>
-    </div>
-    <div class="flex gap-4">
-      <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-base text-graphite mb-1">Costruzione Ultralight</h3>
-        <p class="text-sm text-graphite/65 leading-relaxed">Ogni cucitura è nastrata a ultrasuoni per ridurre l'ingombro e massimizzare la comprimibilità nello zaino.</p>
-      </div>
-    </div>
-    <div class="flex gap-4">
-      <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-base text-graphite mb-1">Garanzia &amp; Riparazione</h3>
-        <p class="text-sm text-graphite/65 leading-relaxed">Programma di riparazione gratuita per cerniere e nastrature sui capi della linea RUN Glacier Systems.</p>
-      </div>
-    </div>
-  </div>
+  <div id="tech-items-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10"></div>
 </section>
 
 <!-- FOOTER -->
@@ -253,7 +208,7 @@ body {
           <p id="footer-brand-sub" class="text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Glacier Systems</p>
         </div>
       </div>
-      <p class="text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
+      <p id="footer-desc" class="text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
         Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
       </p>
       <form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
@@ -266,18 +221,18 @@ body {
     </div>
 
     <div>
-      <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Categorie</h4>
+      <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
       <ul class="space-y-2.5 text-sm text-chalk/75">
-        <li><a href="#catalogo" onclick="selectMacroCategory('uomo')" class="hover:text-cyanoptic transition-colors">Uomo</a></li>
-        <li><a href="#catalogo" onclick="selectMacroCategory('donna')" class="hover:text-cyanoptic transition-colors">Donna</a></li>
-        <li><a href="#catalogo" onclick="selectMacroCategory('bambino')" class="hover:text-cyanoptic transition-colors">Bambino</a></li>
-        <li><a href="#catalogo" onclick="selectMacroCategory('sport')" class="hover:text-cyanoptic transition-colors">Sport</a></li>
+        <li><a href="#catalogo" onclick="selectMacro('uomo')" class="hover:text-cyanoptic transition-colors">Uomo</a></li>
+        <li><a href="#catalogo" onclick="selectMacro('donna')" class="hover:text-cyanoptic transition-colors">Donna</a></li>
+        <li><a href="#catalogo" onclick="selectMacro('bambino')" class="hover:text-cyanoptic transition-colors">Bambino</a></li>
+        <li><a href="#catalogo" onclick="selectMacro('sport')" class="hover:text-cyanoptic transition-colors">Sport</a></li>
       </ul>
     </div>
 
     <div>
       <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
-      <ul class="space-y-2.5 text-sm text-chalk/75">
+      <ul id="footer-support-links" class="space-y-2.5 text-sm text-chalk/75">
         <li><a href="#" class="hover:text-cyanoptic transition-colors">Spedizioni &amp; Resi</a></li>
         <li><a href="#" class="hover:text-cyanoptic transition-colors">Guida alle taglie</a></li>
         <li><a href="#" class="hover:text-cyanoptic transition-colors">Cura dei capi 3L</a></li>
@@ -286,8 +241,8 @@ body {
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-chalk/40 gap-4">
-    <p>©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
-    <p>Milano / Dolomiti</p>
+    <p id="footer-copyright">©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
+    <p id="footer-location">Milano / Dolomiti</p>
   </div>
 </footer>
 
@@ -371,7 +326,7 @@ body {
     <div class="bg-graphite text-chalk px-6 py-4 flex items-center justify-between">
       <div>
         <span class="text-[10px] uppercase tracking-[0.2em] text-cyanoptic font-bold">Supabase Live Studio</span>
-        <h2 class="font-display font-bold text-lg">Gestione Sito &amp; Database</h2>
+        <h2 class="font-display font-bold text-lg">Gestione Completa Sito &amp; Database</h2>
       </div>
       <div class="flex items-center gap-3">
         <span id="db-status-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-cyanoptic">Connesso</span>
@@ -380,25 +335,24 @@ body {
     </div>
 
     <div class="flex border-b border-mist bg-white px-4 overflow-x-auto no-scrollbar">
-      <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt shrink-0">Catalogo Prodotti</button>
-      <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Testi &amp; Hero</button>
+      <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt shrink-0">Prodotti</button>
+      <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Hero &amp; Specs</button>
+      <button onclick="switchAdminTab('tech')" id="tab-btn-tech" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Tecnologia &amp; Footer</button>
       <button onclick="switchAdminTab('theme')" id="tab-btn-theme" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Colori &amp; Logo</button>
       <button onclick="switchAdminTab('promo')" id="tab-btn-promo" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Promozioni</button>
-      <button onclick="switchAdminTab('media')" id="tab-btn-media" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Carica Immagini</button>
+      <button onclick="switchAdminTab('media')" id="tab-btn-media" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Media</button>
     </div>
 
     <div class="p-6 space-y-6">
-      <div id="admin-log-box" class="hidden text-xs p-3 rounded-xl border border-mist bg-white font-mono"></div>
-
       <!-- TAB 1: PRODUCTS -->
       <div id="admin-tab-products" class="space-y-6">
         <div class="bg-white p-5 rounded-xl border border-mist space-y-4">
           <h3 class="font-display font-bold text-base text-graphite" id="prod-form-title">Aggiungi Nuovo Prodotto</h3>
           <input type="hidden" id="edit-prod-id" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="edit-prod-name" type="text" placeholder="Nome prodotto (es. Apex 3L Shell)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="edit-prod-name" type="text" placeholder="Nome prodotto" class="border border-mist rounded-lg px-3 py-2 text-sm" />
             <div class="grid grid-cols-2 gap-2">
-              <select id="edit-prod-cat" onchange="syncAdminSubcategories()" class="border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+              <select id="edit-prod-cat" onchange="syncAdminSubcats()" class="border border-mist rounded-lg px-3 py-2 text-sm bg-white">
                 <option value="uomo">Uomo</option>
                 <option value="donna">Donna</option>
                 <option value="bambino">Bambino</option>
@@ -406,13 +360,13 @@ body {
               </select>
               <select id="edit-prod-subcat" class="border border-mist rounded-lg px-3 py-2 text-sm bg-white"></select>
             </div>
-            <input id="edit-prod-tag" type="text" placeholder="Badge / Tag (es. GlacierShield 28K)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
-            <input id="edit-prod-price" type="number" placeholder="Prezzo € (es. 299)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="edit-prod-tag" type="text" placeholder="Badge / Tag" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="edit-prod-price" type="number" placeholder="Prezzo €" class="border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
           <textarea id="edit-prod-desc" rows="2" placeholder="Descrizione breve..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">URL Immagine o Carica File</label>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">URL Immagine o Upload</label>
               <div class="flex gap-2">
                 <input id="edit-prod-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
                 <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">
@@ -422,127 +376,108 @@ body {
               </div>
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Taglie (separate da virgola)</label>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Taglie</label>
               <input id="edit-prod-sizes" type="text" value="S, M, L, XL" class="w-full border border-mist rounded-lg px-3 py-2 text-xs" />
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colori (formato: Nome:#Hex)</label>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colori (Nome:#Hex)</label>
             <input id="edit-prod-colors" type="text" value="Grafite:#16191D, Cobalto:#2537FF" class="w-full border border-mist rounded-lg px-3 py-2 text-xs" />
           </div>
           <div class="flex gap-2">
-            <button onclick="saveProductToDB()" class="bg-cobalt text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-graphite">Salva Prodotto nel DB</button>
+            <button onclick="saveProductToDB()" class="bg-cobalt text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-graphite">Salva Prodotto</button>
             <button onclick="resetProductForm()" class="border border-mist px-4 py-2.5 rounded-full text-xs font-bold uppercase text-graphite/70">Pulisci</button>
           </div>
         </div>
-
         <div class="bg-white p-5 rounded-xl border border-mist">
           <h3 class="font-display font-bold text-base text-graphite mb-3">Prodotti nel Database</h3>
           <div id="admin-products-list" class="divide-y divide-mist"></div>
         </div>
       </div>
 
-      <!-- TAB 2: SECTIONS -->
+      <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Modifica Hero &amp; Titoli</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Hero, Titoli &amp; Mini Specs</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Badge Hero</label>
-            <input id="adm-hero-badge" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label>
-            <input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Riga 1</label>
-            <input id="adm-hero-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Evidenziato</label>
-            <input id="adm-hero-highlight" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Badge Hero</label><input id="adm-hero-badge" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Riga 1</label><input id="adm-hero-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Evidenziato</label><input id="adm-hero-highlight" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+        </div>
+        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Hero</label><textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto 1</label><input id="adm-hero-btn1" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto 2</label><input id="adm-hero-btn2" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Hero</label>
-          <textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto 1</label>
-            <input id="adm-hero-btn1" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto 2</label>
-            <input id="adm-hero-btn2" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfondo Hero</label>
           <div class="flex gap-2">
-            <input id="adm-hero-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
-            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">
-              Upload
-              <input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-hero-img')" />
-            </label>
+            <input id="adm-hero-img" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-hero-img')" /></label>
           </div>
         </div>
-        <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Testi nel DB</button>
+        <div class="pt-3 border-t border-mist">
+          <p class="text-[11px] font-bold uppercase text-graphite/60 mb-2">Mini Specs (Valore | Etichetta)</p>
+          <div id="adm-specs-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Hero &amp; Specs</button>
       </div>
 
-      <!-- TAB 3: THEME & LOGO -->
+      <!-- TAB 3: TECH & FOOTER -->
+      <div id="admin-tab-tech" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
+        <h3 class="font-display font-bold text-base text-graphite">Sezione Tecnologia (3 Box)</h3>
+        <div id="adm-tech-editor" class="space-y-3"></div>
+
+        <div class="pt-4 border-t border-mist space-y-3">
+          <h3 class="font-display font-bold text-base text-graphite">Footer</h3>
+          <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="adm-footer-copyright" type="text" placeholder="Copyright" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="adm-footer-location" type="text" placeholder="Località (es. Milano / Dolomiti)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <input id="adm-footer-links" type="text" placeholder="Link supporto separati da virgola" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <button onclick="saveTechAndFooterToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Tecnologia &amp; Footer</button>
+      </div>
+
+      <!-- TAB 4: THEME & LOGO -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Colori Globali &amp; Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label>
-            <input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label>
-            <input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL (o carica nuovo file su Supabase)</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL</label>
           <div class="flex gap-2">
-            <input id="adm-logo-url" type="text" oninput="previewLogoLive(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
-            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">
-              Carica Logo
-              <input type="file" accept="image/*" class="hidden" onchange="uploadLogoToDB(this)" />
-            </label>
+            <input id="adm-logo-url" type="text" oninput="previewLogo(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Carica Logo<input type="file" accept="image/*" class="hidden" onchange="uploadLogoAndSave(this)" /></label>
           </div>
-          <div class="mt-3 flex items-center gap-4 p-3 bg-chalk rounded-xl border border-mist">
-            <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'" />
-            <label class="flex items-center gap-2 text-xs text-graphite/75 cursor-pointer">
-              <input id="adm-logo-invert-footer" type="checkbox" class="rounded border-mist text-cobalt focus:ring-cobalt" />
-              Inverti logo solo nel footer scuro
-            </label>
-          </div>
+          <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-10 w-auto object-contain mt-3" onerror="this.style.display='none'" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Testo</label><input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Bordi</label><input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Primario</label><input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Accento</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Chalk</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Graphite</label><input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Mist</label><input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Cobalt</label><input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Cyan</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
         </div>
         <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori &amp; Logo</button>
       </div>
 
-      <!-- TAB 4: PROMO -->
+      <!-- TAB 5: PROMO -->
       <div id="admin-tab-promo" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Barra Annunci &amp; Spedizione Gratuita</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Promozioni</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Barra Annunci</label><input id="adm-promo-text" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Evidenziato</label><input id="adm-promo-high" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Soglia Spedizione Gratuita (€)</label><input id="adm-promo-ship" type="number" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Barra</label><input id="adm-promo-text" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Evidenziato</label><input id="adm-promo-high" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Soglia Spedizione (€)</label><input id="adm-promo-ship" type="number" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Codice Sconto</label><input id="adm-promo-code" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <button onclick="savePromoToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Promozione</button>
       </div>
 
-      <!-- TAB 5: MEDIA -->
+      <!-- TAB 6: MEDIA -->
       <div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Carica Immagini su Supabase Storage</h3>
         <input type="file" accept="image/*" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
@@ -563,11 +498,8 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
 let activePromoId = null;
-let footerLogoInvert = false;
-let hasSubcategoryColumn = true;
-let hasLogoInvertColumn = true;
 
-const CATEGORY_TREE = {
+const SUBCATEGORIES = {
   uomo: [
     { key: 'giacche', label: 'Giacche' },
     { key: 'top', label: 'Top' },
@@ -597,8 +529,28 @@ const CATEGORY_TREE = {
   ]
 };
 
+let heroSpecs = [
+  { value: '28K mm', label: "Colonna d'acqua", accent: false },
+  { value: '215 g', label: 'Peso medio shell', accent: false },
+  { value: '100%', label: 'Nylon riciclato', accent: false },
+  { value: '-15°C', label: 'Testato in quota', accent: true }
+];
+
+let techItems = [
+  { title: 'Membrana 3L GlacierShield', desc: 'Barriera antivento e impermeabile fino a 28.000 mm con traspirabilità ottimizzata per salite ad alta intensità.' },
+  { title: 'Costruzione Ultralight', desc: "Ogni cucitura è nastrata a ultrasuoni per ridurre l'ingombro e massimizzare la comprimibilità nello zaino." },
+  { title: 'Garanzia & Riparazione', desc: 'Programma di riparazione gratuita per cerniere e nastrature sui capi della linea RUN Glacier Systems.' }
+];
+
+let footerConfig = {
+  desc: 'Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.',
+  copyright: '©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.',
+  location: 'Milano / Dolomiti',
+  links: ['Spedizioni & Resi', 'Guida alle taglie', 'Cura dei capi 3L', 'Contatti']
+};
+
 let products = [
-  { id: 1, name: "Apex 3L Shell Jacket", category: "uomo", subcategory: "giacche", tag: "GlacierShield 28K", price: 349, desc: "Guscio alpino 3 strati ultraleggero.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
+  { id: 1, name: "Apex 3L Shell Jacket", category: "uomo", subcategory: "giacche", tag: "GlacierShield 28K", price: 349, desc: "Guscio alpino 3 strati ultraleggero.", image_url: "", colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
   { id: 2, name: "Nordic Aero Top", category: "donna", subcategory: "top", tag: "Traspirante", price: 119, desc: "Top tecnico ad asciugatura rapida.", image_url: "", colors: [{ name: "Cobalto", hex: "#2537FF" }], sizes: ["XS", "S", "M", "L"] },
   { id: 3, name: "Velocity Trail Shoe V2", category: "sport", subcategory: "corsa", tag: "Suola Grip+", price: 169, desc: "Scarpa da corsa e trail reattiva.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["40", "41", "42", "43", "44"] },
   { id: 4, name: "Dolomiti Bib Pant", category: "sport", subcategory: "sci-snowboard", tag: "3L Snow", price: 319, desc: "Pantaloni tecnici da sci e snowboard.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["S", "M", "L", "XL"] },
@@ -616,13 +568,6 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 
-function showAdminLog(msg, isError = false) {
-  const box = document.getElementById('admin-log-box');
-  box.classList.remove('hidden');
-  box.className = `text-xs p-3 rounded-xl border font-mono ${isError ? 'border-red-300 bg-red-50 text-red-700' : 'border-emerald-300 bg-emerald-50 text-emerald-800'}`;
-  box.textContent = msg;
-}
-
 // Triplo clic logo
 let logoClickCount = 0, logoClickTimer = null;
 function handleLogoTripleClick(e) {
@@ -636,87 +581,86 @@ function openPinModal() {
   document.getElementById('pin-error').classList.add('hidden');
   const input = document.getElementById('admin-pin-input');
   input.value = '';
-  const modal = document.getElementById('pin-modal');
-  modal.classList.remove('hidden'); modal.classList.add('flex');
+  const m = document.getElementById('pin-modal');
+  m.classList.remove('hidden'); m.classList.add('flex');
   setTimeout(() => input.focus(), 50);
 }
-function closePinModal() {
-  const modal = document.getElementById('pin-modal');
-  modal.classList.add('hidden'); modal.classList.remove('flex');
-}
+function closePinModal() { const m = document.getElementById('pin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 function verifyAdminPin() {
   if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
-    closePinModal();
-    populateAdminForms();
-    document.getElementById('admin-modal').classList.remove('hidden');
-  } else {
-    document.getElementById('pin-error').classList.remove('hidden');
-  }
+    closePinModal(); populateAdminForms(); document.getElementById('admin-modal').classList.remove('hidden');
+  } else { document.getElementById('pin-error').classList.remove('hidden'); }
 }
 function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
 function switchAdminTab(tab) {
-  ['products', 'sections', 'theme', 'promo', 'media'].forEach(t => {
+  ['products', 'sections', 'tech', 'theme', 'promo', 'media'].forEach(t => {
     document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
     const btn = document.getElementById(`tab-btn-${t}`);
-    btn.classList.toggle('border-cobalt', t === tab);
-    btn.classList.toggle('text-cobalt', t === tab);
-    btn.classList.toggle('border-transparent', t !== tab);
-    btn.classList.toggle('text-graphite/60', t !== tab);
+    btn.classList.toggle('border-cobalt', t === tab); btn.classList.toggle('text-cobalt', t === tab);
+    btn.classList.toggle('border-transparent', t !== tab); btn.classList.toggle('text-graphite/60', t !== tab);
   });
 }
 
-function applyLogoUrls(logoUrl, invertFooter = false) {
-  footerLogoInvert = Boolean(invertFooter);
-  if (!logoUrl) return;
-  const cacheBusted = logoUrl.includes('?') ? logoUrl : `${logoUrl}?t=${Date.now()}`;
-  const navLogo = document.getElementById('nav-logo-img');
-  const footLogo = document.getElementById('footer-logo-img');
-  const prevLogo = document.getElementById('adm-logo-preview');
-
-  navLogo.style.filter = 'none';
-  navLogo.src = cacheBusted;
-  navLogo.style.display = 'block';
-
-  footLogo.style.filter = footerLogoInvert ? 'brightness(0) invert(1)' : 'none';
-  footLogo.src = cacheBusted;
-  footLogo.style.display = 'block';
-
-  if (prevLogo) {
-    prevLogo.style.filter = 'none';
-    prevLogo.src = cacheBusted;
-    prevLogo.style.display = 'block';
-  }
+function setLogoSrcWithCacheBust(url) {
+  if (!url) return;
+  const busted = url.includes('?') ? url : `${url}?v=${Date.now()}`;
+  ['nav-logo-img', 'footer-logo-img', 'adm-logo-preview'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.filter = 'none';
+    el.src = busted;
+    el.style.display = 'block';
+  });
 }
-function previewLogoLive(url) {
-  if (url && url.trim()) applyLogoUrls(url.trim(), document.getElementById('adm-logo-invert-footer')?.checked || false);
+function previewLogo(url) { if (url && url.trim()) setLogoSrcWithCacheBust(url.trim()); }
+
+function renderHeroSpecs() {
+  document.getElementById('hero-specs').innerHTML = heroSpecs.map(s => `
+    <div>
+      <p class="font-display font-bold text-2xl ${s.accent ? 'text-cobalt' : 'text-graphite'}">${s.value}</p>
+      <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">${s.label}</p>
+    </div>
+  `).join('');
 }
 
-function normalizeMacroCategory(cat) {
-  const c = (cat || '').toLowerCase();
-  if (['uomo', 'donna', 'bambino', 'sport'].includes(c)) return c;
-  if (c === 'trail') return 'sport';
-  return 'uomo';
+function renderTechItems() {
+  const icons = [
+    `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>`,
+    `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>`,
+    `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>`
+  ];
+  document.getElementById('tech-items-grid').innerHTML = techItems.map((t, i) => `
+    <div class="flex gap-4">
+      <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${icons[i % icons.length]}</svg>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-base text-graphite mb-1">${t.title}</h3>
+        <p class="text-sm text-graphite/65 leading-relaxed">${t.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFooterConfig() {
+  document.getElementById('footer-desc').textContent = footerConfig.desc;
+  document.getElementById('footer-copyright').textContent = footerConfig.copyright;
+  document.getElementById('footer-location').textContent = footerConfig.location;
+  document.getElementById('footer-support-links').innerHTML = footerConfig.links.map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
 }
 
 async function loadAllFromSupabase() {
   try {
-    const { data: theme, error: themeErr } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
-    if (!themeErr && theme) {
-      document.documentElement.style.setProperty('--color-chalk', theme.color_chalk || '#F6F7F4');
-      document.documentElement.style.setProperty('--color-graphite', theme.color_graphite || '#16191D');
-      document.documentElement.style.setProperty('--color-mist', theme.color_mist || '#DCE1E6');
-      document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt || '#2537FF');
-      document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic || '#00E5FF');
-      if (theme.brand_name) {
-        document.getElementById('nav-brand-name').textContent = theme.brand_name;
-        document.getElementById('footer-brand-name').textContent = theme.brand_name;
-      }
-      if (theme.brand_subtitle) {
-        document.getElementById('nav-brand-sub').textContent = theme.brand_subtitle;
-        document.getElementById('footer-brand-sub').textContent = theme.brand_subtitle;
-      }
-      hasLogoInvertColumn = Object.prototype.hasOwnProperty.call(theme, 'logo_invert_footer');
-      if (theme.logo_url) applyLogoUrls(theme.logo_url, Boolean(theme.logo_invert_footer));
+    const { data: theme } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
+    if (theme) {
+      document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
+      document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
+      document.documentElement.style.setProperty('--color-mist', theme.color_mist);
+      document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
+      document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
+      if (theme.brand_name) { document.getElementById('nav-brand-name').textContent = theme.brand_name; document.getElementById('footer-brand-name').textContent = theme.brand_name; }
+      if (theme.brand_subtitle) { document.getElementById('nav-brand-sub').textContent = theme.brand_subtitle; document.getElementById('footer-brand-sub').textContent = theme.brand_subtitle; }
+      if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
     }
 
     const { data: sections } = await sb.from('site_sections').select('*');
@@ -729,14 +673,23 @@ async function loadAllFromSupabase() {
         if (hero.subtitle) document.getElementById('hero-subtitle').textContent = hero.subtitle;
         if (hero.primary_btn_label) document.getElementById('hero-btn-1').textContent = hero.primary_btn_label;
         if (hero.secondary_btn_label) document.getElementById('hero-btn-2').textContent = hero.secondary_btn_label;
-        if (hero.image_url) {
-          const bg = document.getElementById('hero-bg-img');
-          bg.src = hero.image_url;
-          bg.classList.remove('hidden');
-        }
+        if (hero.image_url) { const bg = document.getElementById('hero-bg-img'); bg.src = hero.image_url; bg.classList.remove('hidden'); }
       }
       const catSec = sections.find(s => s.section_key === 'catalog_header');
       if (catSec && catSec.title) document.getElementById('catalog-title').textContent = catSec.title;
+
+      const specsSec = sections.find(s => s.section_key === 'hero_specs');
+      if (specsSec && specsSec.subtitle) {
+        try { heroSpecs = JSON.parse(specsSec.subtitle); renderHeroSpecs(); } catch (_) {}
+      }
+      const techSec = sections.find(s => s.section_key === 'tech_items');
+      if (techSec && techSec.subtitle) {
+        try { techItems = JSON.parse(techSec.subtitle); renderTechItems(); } catch (_) {}
+      }
+      const footSec = sections.find(s => s.section_key === 'footer_config');
+      if (footSec && footSec.subtitle) {
+        try { footerConfig = JSON.parse(footSec.subtitle); renderFooterConfig(); } catch (_) {}
+      }
     }
 
     const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
@@ -748,41 +701,33 @@ async function loadAllFromSupabase() {
       renderCart();
     }
 
-    const { data: dbProducts, error: prodErr } = await sb
-      .from('products')
-      .select('*, product_variants(*)')
-      .eq('visible', true)
-      .order('id', { ascending: true });
-
+    const { data: dbProducts, error: prodErr } = await sb.from('products').select('*, product_variants(*)').eq('visible', true).order('sort_order', { ascending: true });
     if (!prodErr && dbProducts && dbProducts.length > 0) {
-      hasSubcategoryColumn = Object.prototype.hasOwnProperty.call(dbProducts[0], 'subcategory');
       products = dbProducts.map(p => ({
         id: p.id,
         name: p.name,
-        category: normalizeMacroCategory(p.category),
-        subcategory: p.subcategory || 'giacche',
+        category: (p.category || 'uomo').toLowerCase(),
+        subcategory: (p.subcategory || '').toLowerCase(),
         tag: p.tag || '',
         price: Number(p.price),
         desc: p.description || '',
         image_url: p.image_url || '',
-        colors: (p.product_variants && p.product_variants.length)
-          ? p.product_variants.map(v => ({ name: v.color_name, hex: v.color_hex }))
-          : [{ name: 'Grafite', hex: '#16191D' }],
+        colors: (p.product_variants && p.product_variants.length) ? p.product_variants.map(v => ({ name: v.color_name, hex: v.color_hex })) : [{ name: 'Grafite', hex: '#16191D' }],
         sizes: (p.product_variants && p.product_variants[0]?.sizes) || ['S', 'M', 'L', 'XL']
       }));
       renderProducts();
     }
   } catch (err) {
-    console.warn('Errore lettura Supabase:', err);
+    console.warn('Modalità fallback locale attiva:', err);
   }
 }
 
-function syncAdminSubcategories(selectedValue = '') {
+function syncAdminSubcats(selected = '') {
   const cat = document.getElementById('edit-prod-cat').value;
-  const subSelect = document.getElementById('edit-prod-subcat');
-  const options = CATEGORY_TREE[cat] || CATEGORY_TREE.uomo;
-  subSelect.innerHTML = options.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
-  if (selectedValue && options.some(o => o.key === selectedValue)) subSelect.value = selectedValue;
+  const sel = document.getElementById('edit-prod-subcat');
+  const opts = SUBCATEGORIES[cat] || SUBCATEGORIES.uomo;
+  sel.innerHTML = opts.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
+  if (selected && opts.some(o => o.key === selected)) sel.value = selected;
 }
 
 function populateAdminForms() {
@@ -790,7 +735,7 @@ function populateAdminForms() {
     <div class="py-3 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <p class="font-display font-bold text-sm text-graphite truncate">${p.name} <span class="text-cobalt">(${p.price}€)</span></p>
-        <p class="text-[11px] text-graphite/55 uppercase">${p.category} / ${p.subcategory || '-'} • ${p.tag}</p>
+        <p class="text-[11px] text-graphite/55 uppercase">${p.category}${p.subcategory ? ' / ' + p.subcategory : ''} • ${p.tag}</p>
       </div>
       <div class="flex gap-2 shrink-0">
         <button onclick="editProductInForm(${p.id})" class="px-3 py-1 rounded-full border border-mist text-xs font-bold hover:border-cobalt">Modifica</button>
@@ -799,7 +744,7 @@ function populateAdminForms() {
     </div>
   `).join('');
 
-  syncAdminSubcategories();
+  syncAdminSubcats();
   document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
   document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent.trim();
   document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent.trim();
@@ -809,12 +754,29 @@ function populateAdminForms() {
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent.trim();
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
 
-  const currentLogo = document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png';
+  document.getElementById('adm-specs-editor').innerHTML = heroSpecs.map((s, i) => `
+    <div class="flex gap-2 items-center">
+      <input id="spec-val-${i}" type="text" value="${s.value}" class="w-28 border border-mist rounded-lg px-2.5 py-2 text-xs font-bold" />
+      <input id="spec-lbl-${i}" type="text" value="${s.label}" class="flex-1 border border-mist rounded-lg px-2.5 py-2 text-xs" />
+      <label class="text-[10px] flex items-center gap-1"><input id="spec-acc-${i}" type="checkbox" ${s.accent ? 'checked' : ''} />Cobalt</label>
+    </div>
+  `).join('');
+
+  document.getElementById('adm-tech-editor').innerHTML = techItems.map((t, i) => `
+    <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
+      <input id="tech-title-${i}" type="text" value="${t.title}" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs font-bold" />
+      <textarea id="tech-desc-${i}" rows="2" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs">${t.desc}</textarea>
+    </div>
+  `).join('');
+
+  document.getElementById('adm-footer-desc').value = footerConfig.desc;
+  document.getElementById('adm-footer-copyright').value = footerConfig.copyright;
+  document.getElementById('adm-footer-location').value = footerConfig.location;
+  document.getElementById('adm-footer-links').value = footerConfig.links.join(', ');
+
   document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent.trim();
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent.trim();
-  document.getElementById('adm-logo-url').value = currentLogo.split('?')[0];
-  document.getElementById('adm-logo-invert-footer').checked = footerLogoInvert;
-  applyLogoUrls(currentLogo, footerLogoInvert);
+  document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
 
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-chalk').value = styles.getPropertyValue('--color-chalk').trim() || '#F6F7F4';
@@ -834,8 +796,8 @@ function editProductInForm(id) {
   document.getElementById('prod-form-title').textContent = `Modifica: ${p.name}`;
   document.getElementById('edit-prod-id').value = p.id;
   document.getElementById('edit-prod-name').value = p.name;
-  document.getElementById('edit-prod-cat').value = normalizeMacroCategory(p.category);
-  syncAdminSubcategories(p.subcategory);
+  document.getElementById('edit-prod-cat').value = SUBCATEGORIES[p.category] ? p.category : 'uomo';
+  syncAdminSubcats(p.subcategory);
   document.getElementById('edit-prod-tag').value = p.tag;
   document.getElementById('edit-prod-price').value = p.price;
   document.getElementById('edit-prod-desc').value = p.desc;
@@ -849,7 +811,7 @@ function resetProductForm() {
   document.getElementById('edit-prod-id').value = '';
   document.getElementById('edit-prod-name').value = '';
   document.getElementById('edit-prod-cat').value = 'uomo';
-  syncAdminSubcategories('giacche');
+  syncAdminSubcats('giacche');
   document.getElementById('edit-prod-tag').value = '';
   document.getElementById('edit-prod-price').value = '';
   document.getElementById('edit-prod-desc').value = '';
@@ -861,67 +823,51 @@ async function saveProductToDB() {
   const payload = {
     name: document.getElementById('edit-prod-name').value.trim(),
     category: document.getElementById('edit-prod-cat').value,
+    subcategory: document.getElementById('edit-prod-subcat').value,
     tag: document.getElementById('edit-prod-tag').value.trim(),
     price: Number(document.getElementById('edit-prod-price').value),
     description: document.getElementById('edit-prod-desc').value.trim(),
     image_url: document.getElementById('edit-prod-img').value.trim(),
     visible: true
   };
-  if (hasSubcategoryColumn) payload.subcategory = document.getElementById('edit-prod-subcat').value;
-
-  if (!payload.name || !payload.price) return showAdminLog('Inserisci nome e prezzo del prodotto.', true);
-
-  let productId = idVal ? Number(idVal) : null;
-  let res;
-  if (productId) {
-    res = await sb.from('products').update(payload).eq('id', productId);
-    if (res.error && hasSubcategoryColumn) {
-      hasSubcategoryColumn = false;
-      delete payload.subcategory;
-      res = await sb.from('products').update(payload).eq('id', productId);
-    }
-    if (res.error) return showAdminLog('Errore update prodotto: ' + res.error.message, true);
-    await sb.from('product_variants').delete().eq('product_id', productId);
-  } else {
-    res = await sb.from('products').insert(payload).select().single();
-    if (res.error && hasSubcategoryColumn) {
-      hasSubcategoryColumn = false;
-      delete payload.subcategory;
-      res = await sb.from('products').insert(payload).select().single();
-    }
-    if (res.error) return showAdminLog('Errore insert prodotto: ' + res.error.message, true);
-    productId = res.data.id;
-  }
+  if (!payload.name || !payload.price) return alert('Inserisci nome e prezzo.');
 
   const sizesArr = document.getElementById('edit-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
   const colorsArr = document.getElementById('edit-prod-colors').value.split(',').map(pair => {
     const [name, hex] = pair.split(':').map(x => x.trim());
     return { name: name || 'Standard', hex: hex || '#16191D' };
   });
-  await sb.from('product_variants').insert(colorsArr.map(c => ({
-    product_id: productId,
-    color_name: c.name,
-    color_hex: c.hex,
-    sizes: sizesArr.length ? sizesArr : ['Unica']
-  })));
 
-  resetProductForm();
-  await loadAllFromSupabase();
-  populateAdminForms();
-  showAdminLog('Prodotto salvato su Supabase.');
+  let productId = idVal ? Number(idVal) : null;
+  if (productId) {
+    let { error } = await sb.from('products').update(payload).eq('id', productId);
+    if (error && error.message.includes('subcategory')) { delete payload.subcategory; ({ error } = await sb.from('products').update(payload).eq('id', productId)); }
+    if (error) return alert('Errore salvataggio: ' + error.message);
+    await sb.from('product_variants').delete().eq('product_id', productId);
+  } else {
+    let { data, error } = await sb.from('products').insert(payload).select().single();
+    if (error && error.message.includes('subcategory')) { delete payload.subcategory; ({ data, error } = await sb.from('products').insert(payload).select().single()); }
+    if (error) return alert('Errore inserimento: ' + error.message);
+    productId = data.id;
+  }
+  await sb.from('product_variants').insert(colorsArr.map(c => ({ product_id: productId, color_name: c.name, color_hex: c.hex, sizes: sizesArr.length ? sizesArr : ['Unica'] })));
+  resetProductForm(); await loadAllFromSupabase(); populateAdminForms();
+  alert('Prodotto salvato!');
 }
 
 async function deleteProductFromDB(id) {
-  if (!confirm('Eliminare questo prodotto dal database?')) return;
+  if (!confirm('Eliminare questo prodotto?')) return;
   const { error } = await sb.from('products').delete().eq('id', id);
-  if (error) return showAdminLog('Errore eliminazione: ' + error.message, true);
-  products = products.filter(p => p.id !== id);
-  renderProducts();
-  populateAdminForms();
-  showAdminLog('Prodotto eliminato.');
+  if (error) return alert('Errore eliminazione: ' + error.message);
+  products = products.filter(p => p.id !== id); renderProducts(); populateAdminForms();
 }
 
 async function saveSectionsToDB() {
+  heroSpecs = heroSpecs.map((s, i) => ({
+    value: document.getElementById(`spec-val-${i}`).value.trim(),
+    label: document.getElementById(`spec-lbl-${i}`).value.trim(),
+    accent: document.getElementById(`spec-acc-${i}`).checked
+  }));
   const rows = [
     {
       section_key: 'hero',
@@ -933,21 +879,42 @@ async function saveSectionsToDB() {
       secondary_btn_label: document.getElementById('adm-hero-btn2').value,
       image_url: document.getElementById('adm-hero-img').value
     },
-    { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value }
+    { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value },
+    { section_key: 'hero_specs', subtitle: JSON.stringify(heroSpecs) }
   ];
-  const { error } = await sb.from('site_sections').upsert(rows, { onConflict: 'section_key' });
-  if (error) return showAdminLog('Errore salvataggio testi: ' + error.message, true);
-  await loadAllFromSupabase();
-  showAdminLog('Testi e Hero salvati su Supabase.');
+  const { error } = await sb.from('site_sections').upsert(rows);
+  if (error) return alert('Errore salvataggio: ' + error.message);
+  renderHeroSpecs(); await loadAllFromSupabase();
+  alert('Hero e Specs salvati!');
+}
+
+async function saveTechAndFooterToDB() {
+  techItems = techItems.map((t, i) => ({
+    title: document.getElementById(`tech-title-${i}`).value.trim(),
+    desc: document.getElementById(`tech-desc-${i}`).value.trim()
+  }));
+  footerConfig = {
+    desc: document.getElementById('adm-footer-desc').value.trim(),
+    copyright: document.getElementById('adm-footer-copyright').value.trim(),
+    location: document.getElementById('adm-footer-location').value.trim(),
+    links: document.getElementById('adm-footer-links').value.split(',').map(x => x.trim()).filter(Boolean)
+  };
+  const rows = [
+    { section_key: 'tech_items', subtitle: JSON.stringify(techItems) },
+    { section_key: 'footer_config', subtitle: JSON.stringify(footerConfig) }
+  ];
+  const { error } = await sb.from('site_sections').upsert(rows);
+  if (error) return alert('Errore salvataggio: ' + error.message);
+  renderTechItems(); renderFooterConfig(); await loadAllFromSupabase();
+  alert('Tecnologia e Footer salvati!');
 }
 
 async function saveThemeToDB() {
   const logoUrl = document.getElementById('adm-logo-url').value.trim();
-  const invertFooter = document.getElementById('adm-logo-invert-footer').checked;
   const payload = {
     id: 1,
-    brand_name: document.getElementById('adm-brand-name').value.trim(),
-    brand_subtitle: document.getElementById('adm-brand-sub').value.trim(),
+    brand_name: document.getElementById('adm-brand-name').value,
+    brand_subtitle: document.getElementById('adm-brand-sub').value,
     logo_url: logoUrl,
     color_chalk: document.getElementById('adm-col-chalk').value,
     color_graphite: document.getElementById('adm-col-graphite').value,
@@ -955,19 +922,10 @@ async function saveThemeToDB() {
     color_cobalt: document.getElementById('adm-col-cobalt').value,
     color_cyanoptic: document.getElementById('adm-col-cyan').value
   };
-  if (hasLogoInvertColumn) payload.logo_invert_footer = invertFooter;
-
-  let { error } = await sb.from('site_theme').upsert(payload, { onConflict: 'id' });
-  if (error && hasLogoInvertColumn) {
-    hasLogoInvertColumn = false;
-    delete payload.logo_invert_footer;
-    ({ error } = await sb.from('site_theme').upsert(payload, { onConflict: 'id' }));
-  }
-  if (error) return showAdminLog('Errore salvataggio tema/logo: ' + error.message, true);
-
-  applyLogoUrls(logoUrl, invertFooter);
-  await loadAllFromSupabase();
-  showAdminLog('Colori e logo salvati su Supabase.');
+  const { error } = await sb.from('site_theme').upsert(payload);
+  if (error) return alert('Errore salvataggio tema: ' + error.message);
+  setLogoSrcWithCacheBust(logoUrl); await loadAllFromSupabase();
+  alert('Colori e logo aggiornati!');
 }
 
 async function savePromoToDB() {
@@ -980,71 +938,57 @@ async function savePromoToDB() {
   };
   if (activePromoId) payload.id = activePromoId;
   const { error } = await sb.from('promotions').upsert(payload);
-  if (error) return showAdminLog('Errore salvataggio promo: ' + error.message, true);
+  if (error) return alert('Errore salvataggio promo: ' + error.message);
   await loadAllFromSupabase();
-  showAdminLog('Promozione salvata su Supabase.');
+  alert('Promozione aggiornata!');
 }
 
 async function uploadFileToSupabaseStorage(file) {
   const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
   const { error } = await sb.storage.from('site-assets').upload(cleanName, file, { upsert: true });
-  if (error) {
-    showAdminLog('Errore upload Storage: ' + error.message, true);
-    return null;
-  }
+  if (error) { alert('Errore upload: ' + error.message); return null; }
   return sb.storage.from('site-assets').getPublicUrl(cleanName).data.publicUrl;
 }
 async function uploadImageToField(inputEl, targetInputId) {
-  const file = inputEl.files[0];
-  if (!file) return;
+  const file = inputEl.files[0]; if (!file) return;
   const url = await uploadFileToSupabaseStorage(file);
   if (url) document.getElementById(targetInputId).value = url;
 }
-async function uploadLogoToDB(inputEl) {
-  const file = inputEl.files[0];
-  if (!file) return;
+async function uploadLogoAndSave(inputEl) {
+  const file = inputEl.files[0]; if (!file) return;
   const url = await uploadFileToSupabaseStorage(file);
   if (!url) return;
   document.getElementById('adm-logo-url').value = url;
-  applyLogoUrls(url, document.getElementById('adm-logo-invert-footer').checked);
+  setLogoSrcWithCacheBust(url);
   await saveThemeToDB();
 }
 async function uploadStandaloneMedia(inputEl) {
-  const file = inputEl.files[0];
-  if (!file) return;
+  const file = inputEl.files[0]; if (!file) return;
   const url = await uploadFileToSupabaseStorage(file);
-  if (url) {
-    document.getElementById('uploaded-media-url').value = url;
-    document.getElementById('uploaded-media-result').classList.remove('hidden');
-  }
+  if (url) { document.getElementById('uploaded-media-url').value = url; document.getElementById('uploaded-media-result').classList.remove('hidden'); }
 }
 
 // Categorie, Catalogo, Quick View & Carrello
-function renderSubcategoryFilters() {
-  const bar = document.getElementById('sub-filter-bar');
+function renderSubButtons() {
+  const bar = document.getElementById('sub-buttons');
   const subs = currentMacro === 'tutti'
-    ? [
-        { key: 'giacche', label: 'Giacche' }, { key: 'top', label: 'Top' }, { key: 'pantaloni', label: 'Pantaloni' },
-        { key: 'accessori', label: 'Accessori' }, { key: 'scarpe', label: 'Scarpe' }, { key: 'corsa', label: 'Corsa' },
-        { key: 'sci-snowboard', label: 'Sci e Snowboard' }, { key: 'tennis', label: 'Tennis' }, { key: 'calcio', label: 'Calcio' }
-      ]
-    : (CATEGORY_TREE[currentMacro] || []);
-
+    ? [{ key: 'giacche', label: 'Giacche' }, { key: 'top', label: 'Top' }, { key: 'pantaloni', label: 'Pantaloni' }, { key: 'accessori', label: 'Accessori' }, { key: 'scarpe', label: 'Scarpe' }, { key: 'corsa', label: 'Corsa' }, { key: 'sci-snowboard', label: 'Sci e Snowboard' }, { key: 'tennis', label: 'Tennis' }, { key: 'calcio', label: 'Calcio' }]
+    : (SUBCATEGORIES[currentMacro] || []);
   bar.innerHTML = `
-    <button onclick="selectSubcategory('tutti')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${currentMacro === 'tutti' ? 'Tutte le sottocategorie' : 'Tutto ' + currentMacro.toUpperCase()}</button>
-    ${subs.map(s => `<button onclick="selectSubcategory('${s.key}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>`).join('')}
+    <button onclick="selectSub('tutti')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${currentMacro === 'tutti' ? 'Tutte le sottocategorie' : 'Tutto ' + currentMacro.toUpperCase()}</button>
+    ${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>`).join('')}
   `;
 }
-function selectMacroCategory(macro) {
-  currentMacro = macro; currentSub = 'tutti';
+function selectMacro(cat) {
+  currentMacro = cat; currentSub = 'tutti';
   document.querySelectorAll('.macro-btn').forEach(btn => {
-    const active = btn.dataset.macro === macro;
+    const active = btn.dataset.cat === cat;
     btn.classList.toggle('bg-graphite', active); btn.classList.toggle('text-chalk', active);
     btn.classList.toggle('border', !active); btn.classList.toggle('border-mist', !active); btn.classList.toggle('text-graphite', !active);
   });
-  renderSubcategoryFilters(); renderProducts();
+  renderSubButtons(); renderProducts();
 }
-function selectSubcategory(sub) { currentSub = sub; renderSubcategoryFilters(); renderProducts(); }
+function selectSub(sub) { currentSub = sub; renderSubButtons(); renderProducts(); }
 
 function getProductIcon(sub) {
   if (sub === 'giacche' || sub === 'sci-snowboard') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
@@ -1059,16 +1003,8 @@ function renderProductMedia(p, isLarge = false) {
 function renderProducts() {
   const grid = document.getElementById('product-grid');
   const q = searchQuery.toLowerCase();
-  const filtered = products.filter(p => {
-    const macro = normalizeMacroCategory(p.category);
-    return (currentMacro === 'tutti' || macro === currentMacro)
-      && (currentSub === 'tutti' || (p.subcategory || '').toLowerCase() === currentSub)
-      && (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || macro.includes(q) || (p.subcategory || '').toLowerCase().includes(q));
-  });
-  if (!filtered.length) {
-    grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato.</p>`;
-    return;
-  }
+  const filtered = products.filter(p => (currentMacro === 'tutti' || p.category === currentMacro) && (currentSub === 'tutti' || p.subcategory === currentSub) && (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.subcategory || '').toLowerCase().includes(q)));
+  if (!filtered.length) { grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato.</p>`; return; }
   grid.innerHTML = filtered.map(p => `
     <article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
       <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
@@ -1076,7 +1012,7 @@ function renderProducts() {
         ${renderProductMedia(p, false)}
       </div>
       <div class="p-4 flex flex-col gap-2">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-graphite/45">${p.category} • ${(p.subcategory || '').replace('-', ' ')}</p>
+        <p class="text-[10px] font-bold uppercase tracking-wider text-graphite/45">${p.category}${p.subcategory ? ' • ' + p.subcategory.replace('-', ' ') : ''}</p>
         <div class="flex items-start justify-between gap-2">
           <h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-display font-bold text-base text-graphite group-hover:text-cobalt transition-colors leading-snug">${p.name}</h3>
           <span class="font-display font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
@@ -1093,10 +1029,9 @@ function toggleSearch() { const b = document.getElementById('search-bar'); b.cla
 function handleSearch(v) { searchQuery = v; renderProducts(); }
 
 function openQuickView(id) {
-  activeProduct = products.find(p => p.id === id);
-  if (!activeProduct) return;
+  activeProduct = products.find(p => p.id === id); if (!activeProduct) return;
   selectedColor = activeProduct.colors[0].name; selectedSize = activeProduct.sizes[0];
-  document.getElementById('qv-tag').textContent = activeProduct.tag || `${activeProduct.category} / ${activeProduct.subcategory}`;
+  document.getElementById('qv-tag').textContent = activeProduct.tag;
   document.getElementById('qv-name').textContent = activeProduct.name;
   document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
   document.getElementById('qv-desc').textContent = activeProduct.desc;
@@ -1115,14 +1050,12 @@ function addSelectedToCart() {
   const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
   const ex = cart.find(i => i.key === key);
   if (ex) ex.qty += 1;
-  else cart.push({ key, id: activeProduct.id, name: activeProduct.name, price: activeProduct.price, color: selectedColor, size: selectedSize, subcategory: activeProduct.subcategory, qty: 1 });
+  else cart.push({ key, id: activeProduct.id, name: activeProduct.name, price: activeProduct.price, color: selectedColor, size: selectedSize, category: activeProduct.subcategory || activeProduct.category, qty: 1 });
   persistCart(); closeQuickView(); renderCart(); toggleCart(true);
 }
 function updateQty(key, d) {
-  const it = cart.find(i => i.key === key);
-  if (!it) return;
-  it.qty += d;
-  if (it.qty <= 0) cart = cart.filter(i => i.key !== key);
+  const it = cart.find(i => i.key === key); if (!it) return;
+  it.qty += d; if (it.qty <= 0) cart = cart.filter(i => i.key !== key);
   persistCart(); renderCart();
 }
 function renderCart() {
@@ -1130,14 +1063,12 @@ function renderCart() {
   const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
   document.getElementById('cart-subtotal').textContent = `${sub.toFixed(2).replace('.', ',')} €`;
   document.getElementById('shipping-bar').style.width = `${Math.min((sub / FREE_SHIPPING_THRESHOLD) * 100, 100)}%`;
-  document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD
-    ? `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`
-    : `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - sub).toFixed(0)}€</strong> per la spedizione gratuita.`;
+  document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD ? `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>` : `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - sub).toFixed(0)}€</strong> per la spedizione gratuita.`;
   const cont = document.getElementById('cart-items');
   if (!cart.length) { cont.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`; return; }
   cont.innerHTML = cart.map(item => `
     <div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
-      <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0"><span class="scale-50">${getProductIcon(item.subcategory)}</span></div>
+      <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0"><span class="scale-50">${getProductIcon(item.category)}</span></div>
       <div class="flex-1 min-w-0">
         <div class="flex items-start justify-between gap-2"><h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4><button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button></div>
         <p class="text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
@@ -1164,7 +1095,10 @@ function subscribeNewsletter(e) {
   document.getElementById('newsletter-msg').classList.remove('hidden');
 }
 
-renderSubcategoryFilters();
+renderHeroSpecs();
+renderTechItems();
+renderFooterConfig();
+renderSubButtons();
 renderProducts();
 renderCart();
 loadAllFromSupabase();

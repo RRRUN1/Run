@@ -158,7 +158,6 @@ body {
       </div>
     </div>
 
-    <!-- Mini Specs Strip -->
     <div id="hero-specs" class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
       <div>
         <p class="font-display font-bold text-2xl text-graphite">28K mm</p>
@@ -189,7 +188,6 @@ body {
         <h2 id="catalog-title" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
       </div>
 
-      <!-- Macro-categorie -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="macro-filter-buttons">
         <button data-macro="tutti" onclick="selectMacroCategory('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
         <button data-macro="uomo" onclick="selectMacroCategory('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
@@ -199,7 +197,6 @@ body {
       </div>
     </div>
 
-    <!-- Sottocategorie dinamiche -->
     <div id="sub-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-mist/70"></div>
   </div>
 
@@ -300,27 +297,22 @@ body {
     <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
-
     <div id="qv-visual" class="bg-mist/40 flex items-center justify-center p-8 min-h-[260px] overflow-hidden"></div>
-
     <div class="p-6 flex flex-col justify-between">
       <div>
         <span id="qv-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-full mb-3"></span>
         <h3 id="qv-name" class="font-display font-bold text-2xl text-graphite leading-tight"></h3>
         <p id="qv-price" class="font-display font-semibold text-lg text-graphite/80 mt-1 mb-3"></p>
         <p id="qv-desc" class="text-xs text-graphite/65 leading-relaxed mb-5"></p>
-
         <div class="mb-4">
           <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Colore</p>
           <div id="qv-colors" class="flex flex-wrap items-center gap-2"></div>
         </div>
-
         <div class="mb-6">
           <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Taglia</p>
           <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
-
       <button onclick="addSelectedToCart()" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors">
         Aggiungi al carrello
       </button>
@@ -337,18 +329,15 @@ body {
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </div>
-
   <div class="px-5 py-3 bg-white border-b border-mist">
     <p id="shipping-text" class="text-xs text-graphite/75 mb-2">Aggiungi <strong>150€</strong> per la spedizione gratuita.</p>
     <div class="w-full h-1.5 bg-mist rounded-full overflow-hidden">
       <div id="shipping-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
     </div>
   </div>
-
   <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
     <p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>
   </div>
-
   <div class="p-5 border-t border-mist bg-white">
     <div class="flex items-center justify-between mb-4">
       <span class="text-xs font-semibold uppercase tracking-wider text-graphite/60">Subtotale</span>
@@ -360,7 +349,7 @@ body {
   </div>
 </aside>
 
-<!-- PIN MODAL (3 CLIC SUL LOGO) -->
+<!-- PIN MODAL -->
 <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/75 backdrop-blur-sm p-4">
   <div class="bg-white rounded-2xl max-w-xs w-full p-6 border border-mist shadow-2xl text-center">
     <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-cobalt mb-1">RUN Database Control</p>
@@ -379,7 +368,6 @@ body {
 <!-- ADMIN DATABASE STUDIO MODAL -->
 <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-graphite/80 backdrop-blur-sm overflow-y-auto p-2 sm:p-6">
   <div class="max-w-4xl mx-auto bg-chalk rounded-2xl border border-mist shadow-2xl overflow-hidden my-4">
-    <!-- Header -->
     <div class="bg-graphite text-chalk px-6 py-4 flex items-center justify-between">
       <div>
         <span class="text-[10px] uppercase tracking-[0.2em] text-cyanoptic font-bold">Supabase Live Studio</span>
@@ -391,7 +379,6 @@ body {
       </div>
     </div>
 
-    <!-- Tabs -->
     <div class="flex border-b border-mist bg-white px-4 overflow-x-auto no-scrollbar">
       <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt shrink-0">Catalogo Prodotti</button>
       <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Testi &amp; Hero</button>
@@ -400,8 +387,9 @@ body {
       <button onclick="switchAdminTab('media')" id="tab-btn-media" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Carica Immagini</button>
     </div>
 
-    <!-- Tab Contents -->
     <div class="p-6 space-y-6">
+      <div id="admin-log-box" class="hidden text-xs p-3 rounded-xl border border-mist bg-white font-mono"></div>
+
       <!-- TAB 1: PRODUCTS -->
       <div id="admin-tab-products" class="space-y-6">
         <div class="bg-white p-5 rounded-xl border border-mist space-y-4">
@@ -439,7 +427,7 @@ body {
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colori (formato: Nome:#Hex, es. Gesso:#E8EAE6, Cobalto:#2537FF)</label>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colori (formato: Nome:#Hex)</label>
             <input id="edit-prod-colors" type="text" value="Grafite:#16191D, Cobalto:#2537FF" class="w-full border border-mist rounded-lg px-3 py-2 text-xs" />
           </div>
           <div class="flex gap-2">
@@ -454,7 +442,7 @@ body {
         </div>
       </div>
 
-      <!-- TAB 2: SECTIONS & TEXTS -->
+      <!-- TAB 2: SECTIONS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Modifica Hero &amp; Titoli</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -490,7 +478,7 @@ body {
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero (opzionale)</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero</label>
           <div class="flex gap-2">
             <input id="adm-hero-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">
@@ -533,58 +521,30 @@ body {
           </div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase mb-1">Sfondo (Chalk)</label>
-            <input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase mb-1">Testo (Graphite)</label>
-            <input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase mb-1">Bordi (Mist)</label>
-            <input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase mb-1">Primario (Cobalt)</label>
-            <input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase mb-1">Accento (Cyan)</label>
-            <input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Testo</label><input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Bordi</label><input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Primario</label><input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Accento</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
         </div>
         <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori &amp; Logo</button>
       </div>
 
-      <!-- TAB 4: PROMOTIONS -->
+      <!-- TAB 4: PROMO -->
       <div id="admin-tab-promo" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Barra Annunci &amp; Spedizione Gratuita</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Barra Annunci</label>
-            <input id="adm-promo-text" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Evidenziato (Cyan)</label>
-            <input id="adm-promo-high" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Soglia Spedizione Gratuita (€)</label>
-            <input id="adm-promo-ship" type="number" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Codice Sconto</label>
-            <input id="adm-promo-code" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Barra Annunci</label><input id="adm-promo-text" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Evidenziato</label><input id="adm-promo-high" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Soglia Spedizione Gratuita (€)</label><input id="adm-promo-ship" type="number" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Codice Sconto</label><input id="adm-promo-code" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <button onclick="savePromoToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Promozione</button>
       </div>
 
-      <!-- TAB 5: MEDIA GALLERY -->
+      <!-- TAB 5: MEDIA -->
       <div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Carica Immagini su Supabase Storage</h3>
-        <p class="text-xs text-graphite/65">Carica foto prodotti, logo o banner nel bucket <code>site-assets</code> e copia il link pubblico.</p>
         <input type="file" accept="image/*" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
         <div id="uploaded-media-result" class="hidden p-3 bg-chalk rounded-xl border border-mist space-y-2">
           <p class="text-xs font-bold text-cobalt">Immagine caricata! Copia questo link:</p>
@@ -596,9 +556,6 @@ body {
 </div>
 
 <script>
-// ==========================================
-// 1. CONFIGURAZIONE SUPABASE & CATEGORIE
-// ==========================================
 const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -607,6 +564,8 @@ const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
 let activePromoId = null;
 let footerLogoInvert = false;
+let hasSubcategoryColumn = true;
+let hasLogoInvertColumn = true;
 
 const CATEGORY_TREE = {
   uomo: [
@@ -638,104 +597,15 @@ const CATEGORY_TREE = {
   ]
 };
 
-// Dati iniziali di fallback (usati se il DB è ancora vuoto)
 let products = [
-  {
-    id: 1,
-    name: "Apex 3L Shell Jacket",
-    category: "uomo",
-    subcategory: "giacche",
-    tag: "GlacierShield 28K",
-    price: 349,
-    desc: "Guscio alpino 3 strati ultraleggero con cerniere YKK AquaGuard e cappuccio compatibile con casco.",
-    image_url: "",
-    colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
-    id: 2,
-    name: "Nordic Aero Top",
-    category: "donna",
-    subcategory: "top",
-    tag: "Traspirante",
-    price: 119,
-    desc: "Top tecnico ad asciugatura rapida con cuciture piatte e vestibilità ergonomica.",
-    image_url: "",
-    colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
-    sizes: ["XS", "S", "M", "L"]
-  },
-  {
-    id: 3,
-    name: "Velocity Trail Shoe V2",
-    category: "sport",
-    subcategory: "corsa",
-    tag: "Suola Grip+",
-    price: 169,
-    desc: "Scarpa da corsa e trail reattiva con piastra stabilizzante e tasselli da 5 mm.",
-    image_url: "",
-    colors: [{ name: "Gesso / Cobalto", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
-    sizes: ["40", "41", "42", "43", "44", "45"]
-  },
-  {
-    id: 4,
-    name: "Dolomiti Bib Pant",
-    category: "sport",
-    subcategory: "sci-snowboard",
-    tag: "3L Snow",
-    price: 319,
-    desc: "Pantaloni tecnici da sci e snowboard con ghette antineve e rinforzi anti-lamina.",
-    image_url: "",
-    colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
-    id: 5,
-    name: "Court Pro Knit Polo",
-    category: "sport",
-    subcategory: "tennis",
-    tag: "FlexDry",
-    price: 99,
-    desc: "Maglia leggera ad alta mobilità per match e allenamenti intensi sul campo.",
-    image_url: "",
-    colors: [{ name: "Nebbia", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
-    id: 6,
-    name: "Pitch Striker Jersey",
-    category: "sport",
-    subcategory: "calcio",
-    tag: "Match Fit",
-    price: 89,
-    desc: "Maglia da calcio in micro-mesh traspirante con pannelli laterali ventilati.",
-    image_url: "",
-    colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Gesso", hex: "#F6F7F4" }],
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
-    id: 7,
-    name: "Junior Crest Pant",
-    category: "bambino",
-    subcategory: "pantaloni",
-    tag: "Ripstop",
-    price: 79,
-    desc: "Pantaloni resistenti pensati per movimento quotidiano, escursioni e tempo libero.",
-    image_url: "",
-    colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Grafite", hex: "#16191D" }],
-    sizes: ["6-8A", "8-10A", "10-12A", "12-14A"]
-  },
-  {
-    id: 8,
-    name: "Glacier Cap & Pack",
-    category: "uomo",
-    subcategory: "accessori",
-    tag: "Ultralight",
-    price: 59,
-    desc: "Accessorio tecnico idrorepellente con regolazione rapida e dettagli riflettenti.",
-    image_url: "",
-    colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
-    sizes: ["Unica"]
-  }
+  { id: 1, name: "Apex 3L Shell Jacket", category: "uomo", subcategory: "giacche", tag: "GlacierShield 28K", price: 349, desc: "Guscio alpino 3 strati ultraleggero.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
+  { id: 2, name: "Nordic Aero Top", category: "donna", subcategory: "top", tag: "Traspirante", price: 119, desc: "Top tecnico ad asciugatura rapida.", image_url: "", colors: [{ name: "Cobalto", hex: "#2537FF" }], sizes: ["XS", "S", "M", "L"] },
+  { id: 3, name: "Velocity Trail Shoe V2", category: "sport", subcategory: "corsa", tag: "Suola Grip+", price: 169, desc: "Scarpa da corsa e trail reattiva.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["40", "41", "42", "43", "44"] },
+  { id: 4, name: "Dolomiti Bib Pant", category: "sport", subcategory: "sci-snowboard", tag: "3L Snow", price: 319, desc: "Pantaloni tecnici da sci e snowboard.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["S", "M", "L", "XL"] },
+  { id: 5, name: "Court Pro Knit Polo", category: "sport", subcategory: "tennis", tag: "FlexDry", price: 99, desc: "Maglia leggera per tennis.", image_url: "", colors: [{ name: "Nebbia", hex: "#DCE1E6" }], sizes: ["S", "M", "L", "XL"] },
+  { id: 6, name: "Pitch Striker Jersey", category: "sport", subcategory: "calcio", tag: "Match Fit", price: 89, desc: "Maglia da calcio in micro-mesh.", image_url: "", colors: [{ name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
+  { id: 7, name: "Junior Crest Pant", category: "bambino", subcategory: "pantaloni", tag: "Ripstop", price: 79, desc: "Pantaloni resistenti per bambini.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["6-8A", "8-10A", "10-12A"] },
+  { id: 8, name: "Glacier Cap", category: "uomo", subcategory: "accessori", tag: "Ultralight", price: 59, desc: "Accessorio tecnico idrorepellente.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["Unica"] }
 ];
 
 let cart = JSON.parse(localStorage.getItem('run_glacier_cart') || '[]');
@@ -746,87 +616,62 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 
-// ==========================================
-// 2. TRIPLO CLIC SUL LOGO + PASSWORD 0000
-// ==========================================
-let logoClickCount = 0;
-let logoClickTimer = null;
+function showAdminLog(msg, isError = false) {
+  const box = document.getElementById('admin-log-box');
+  box.classList.remove('hidden');
+  box.className = `text-xs p-3 rounded-xl border font-mono ${isError ? 'border-red-300 bg-red-50 text-red-700' : 'border-emerald-300 bg-emerald-50 text-emerald-800'}`;
+  box.textContent = msg;
+}
 
+// Triplo clic logo
+let logoClickCount = 0, logoClickTimer = null;
 function handleLogoTripleClick(e) {
   e.preventDefault();
   logoClickCount++;
   clearTimeout(logoClickTimer);
-
-  if (logoClickCount >= 3) {
-    logoClickCount = 0;
-    openPinModal();
-    return;
-  }
-  logoClickTimer = setTimeout(() => {
-    logoClickCount = 0;
-  }, 650);
+  if (logoClickCount >= 3) { logoClickCount = 0; openPinModal(); return; }
+  logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 650);
 }
-
 function openPinModal() {
-  const modal = document.getElementById('pin-modal');
-  const input = document.getElementById('admin-pin-input');
   document.getElementById('pin-error').classList.add('hidden');
+  const input = document.getElementById('admin-pin-input');
   input.value = '';
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  const modal = document.getElementById('pin-modal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
   setTimeout(() => input.focus(), 50);
 }
-
 function closePinModal() {
   const modal = document.getElementById('pin-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+  modal.classList.add('hidden'); modal.classList.remove('flex');
 }
-
 function verifyAdminPin() {
-  const val = document.getElementById('admin-pin-input').value.trim();
-  if (val === ADMIN_PIN) {
+  if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
     closePinModal();
-    openAdminPanel();
+    populateAdminForms();
+    document.getElementById('admin-modal').classList.remove('hidden');
   } else {
     document.getElementById('pin-error').classList.remove('hidden');
   }
 }
-
-function openAdminPanel() {
-  populateAdminForms();
-  document.getElementById('admin-modal').classList.remove('hidden');
-}
-
-function closeAdminPanel() {
-  document.getElementById('admin-modal').classList.add('hidden');
-}
-
+function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
 function switchAdminTab(tab) {
   ['products', 'sections', 'theme', 'promo', 'media'].forEach(t => {
     document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
     const btn = document.getElementById(`tab-btn-${t}`);
-    if (t === tab) {
-      btn.classList.add('border-cobalt', 'text-cobalt');
-      btn.classList.remove('border-transparent', 'text-graphite/60');
-    } else {
-      btn.classList.remove('border-cobalt', 'text-cobalt');
-      btn.classList.add('border-transparent', 'text-graphite/60');
-    }
+    btn.classList.toggle('border-cobalt', t === tab);
+    btn.classList.toggle('text-cobalt', t === tab);
+    btn.classList.toggle('border-transparent', t !== tab);
+    btn.classList.toggle('text-graphite/60', t !== tab);
   });
 }
 
-// ==========================================
-// 3. SINCRONIZZAZIONE LETTURA DA SUPABASE
-// ==========================================
 function applyLogoUrls(logoUrl, invertFooter = false) {
   footerLogoInvert = Boolean(invertFooter);
-  const navLogo = document.getElementById('nav-logo-img');
-  const footLogo = document.getElementById('footer-logo-img');
-  const previewLogo = document.getElementById('adm-logo-preview');
-
   if (!logoUrl) return;
   const cacheBusted = logoUrl.includes('?') ? logoUrl : `${logoUrl}?t=${Date.now()}`;
+  const navLogo = document.getElementById('nav-logo-img');
+  const footLogo = document.getElementById('footer-logo-img');
+  const prevLogo = document.getElementById('adm-logo-preview');
 
   navLogo.style.filter = 'none';
   navLogo.src = cacheBusted;
@@ -836,30 +681,32 @@ function applyLogoUrls(logoUrl, invertFooter = false) {
   footLogo.src = cacheBusted;
   footLogo.style.display = 'block';
 
-  if (previewLogo) {
-    previewLogo.style.filter = 'none';
-    previewLogo.src = cacheBusted;
-    previewLogo.style.display = 'block';
+  if (prevLogo) {
+    prevLogo.style.filter = 'none';
+    prevLogo.src = cacheBusted;
+    prevLogo.style.display = 'block';
   }
 }
-
 function previewLogoLive(url) {
-  const trimmed = (url || '').trim();
-  if (!trimmed) return;
-  applyLogoUrls(trimmed, document.getElementById('adm-logo-invert-footer')?.checked || false);
+  if (url && url.trim()) applyLogoUrls(url.trim(), document.getElementById('adm-logo-invert-footer')?.checked || false);
+}
+
+function normalizeMacroCategory(cat) {
+  const c = (cat || '').toLowerCase();
+  if (['uomo', 'donna', 'bambino', 'sport'].includes(c)) return c;
+  if (c === 'trail') return 'sport';
+  return 'uomo';
 }
 
 async function loadAllFromSupabase() {
   try {
-    // A. Tema e Colori + Logo
-    const { data: theme } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
-    if (theme) {
-      document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
-      document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
-      document.documentElement.style.setProperty('--color-mist', theme.color_mist);
-      document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
-      document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-
+    const { data: theme, error: themeErr } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
+    if (!themeErr && theme) {
+      document.documentElement.style.setProperty('--color-chalk', theme.color_chalk || '#F6F7F4');
+      document.documentElement.style.setProperty('--color-graphite', theme.color_graphite || '#16191D');
+      document.documentElement.style.setProperty('--color-mist', theme.color_mist || '#DCE1E6');
+      document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt || '#2537FF');
+      document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic || '#00E5FF');
       if (theme.brand_name) {
         document.getElementById('nav-brand-name').textContent = theme.brand_name;
         document.getElementById('footer-brand-name').textContent = theme.brand_name;
@@ -868,12 +715,10 @@ async function loadAllFromSupabase() {
         document.getElementById('nav-brand-sub').textContent = theme.brand_subtitle;
         document.getElementById('footer-brand-sub').textContent = theme.brand_subtitle;
       }
-      if (theme.logo_url) {
-        applyLogoUrls(theme.logo_url, Boolean(theme.logo_invert_footer));
-      }
+      hasLogoInvertColumn = Object.prototype.hasOwnProperty.call(theme, 'logo_invert_footer');
+      if (theme.logo_url) applyLogoUrls(theme.logo_url, Boolean(theme.logo_invert_footer));
     }
 
-    // B. Sezioni (Hero & Catalogo)
     const { data: sections } = await sb.from('site_sections').select('*');
     if (sections && sections.length) {
       const hero = sections.find(s => s.section_key === 'hero');
@@ -891,12 +736,9 @@ async function loadAllFromSupabase() {
         }
       }
       const catSec = sections.find(s => s.section_key === 'catalog_header');
-      if (catSec && catSec.title) {
-        document.getElementById('catalog-title').textContent = catSec.title;
-      }
+      if (catSec && catSec.title) document.getElementById('catalog-title').textContent = catSec.title;
     }
 
-    // C. Promozioni
     const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
     if (promo) {
       activePromoId = promo.id;
@@ -906,14 +748,14 @@ async function loadAllFromSupabase() {
       renderCart();
     }
 
-    // D. Prodotti + Varianti
     const { data: dbProducts, error: prodErr } = await sb
       .from('products')
       .select('*, product_variants(*)')
       .eq('visible', true)
-      .order('sort_order', { ascending: true });
+      .order('id', { ascending: true });
 
     if (!prodErr && dbProducts && dbProducts.length > 0) {
+      hasSubcategoryColumn = Object.prototype.hasOwnProperty.call(dbProducts[0], 'subcategory');
       products = dbProducts.map(p => ({
         id: p.id,
         name: p.name,
@@ -931,33 +773,20 @@ async function loadAllFromSupabase() {
       renderProducts();
     }
   } catch (err) {
-    console.warn('Modalità fallback locale attiva:', err);
+    console.warn('Errore lettura Supabase:', err);
   }
 }
 
-function normalizeMacroCategory(cat) {
-  const c = (cat || '').toLowerCase();
-  if (['uomo', 'donna', 'bambino', 'sport'].includes(c)) return c;
-  if (c === 'trail') return 'sport';
-  return 'uomo';
-}
-
-// ==========================================
-// 4. SCRITTURA E UPLOAD SU SUPABASE (ADMIN)
-// ==========================================
 function syncAdminSubcategories(selectedValue = '') {
   const cat = document.getElementById('edit-prod-cat').value;
   const subSelect = document.getElementById('edit-prod-subcat');
   const options = CATEGORY_TREE[cat] || CATEGORY_TREE.uomo;
   subSelect.innerHTML = options.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
-  if (selectedValue && options.some(o => o.key === selectedValue)) {
-    subSelect.value = selectedValue;
-  }
+  if (selectedValue && options.some(o => o.key === selectedValue)) subSelect.value = selectedValue;
 }
 
 function populateAdminForms() {
-  const list = document.getElementById('admin-products-list');
-  list.innerHTML = products.map(p => `
+  document.getElementById('admin-products-list').innerHTML = products.map(p => `
     <div class="py-3 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <p class="font-display font-bold text-sm text-graphite truncate">${p.name} <span class="text-cobalt">(${p.price}€)</span></p>
@@ -971,7 +800,6 @@ function populateAdminForms() {
   `).join('');
 
   syncAdminSubcategories();
-
   document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
   document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent.trim();
   document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent.trim();
@@ -1033,17 +861,36 @@ async function saveProductToDB() {
   const payload = {
     name: document.getElementById('edit-prod-name').value.trim(),
     category: document.getElementById('edit-prod-cat').value,
-    subcategory: document.getElementById('edit-prod-subcat').value,
     tag: document.getElementById('edit-prod-tag').value.trim(),
     price: Number(document.getElementById('edit-prod-price').value),
     description: document.getElementById('edit-prod-desc').value.trim(),
     image_url: document.getElementById('edit-prod-img').value.trim(),
     visible: true
   };
+  if (hasSubcategoryColumn) payload.subcategory = document.getElementById('edit-prod-subcat').value;
 
-  if (!payload.name || !payload.price) {
-    alert('Inserisci almeno nome e prezzo del prodotto.');
-    return;
+  if (!payload.name || !payload.price) return showAdminLog('Inserisci nome e prezzo del prodotto.', true);
+
+  let productId = idVal ? Number(idVal) : null;
+  let res;
+  if (productId) {
+    res = await sb.from('products').update(payload).eq('id', productId);
+    if (res.error && hasSubcategoryColumn) {
+      hasSubcategoryColumn = false;
+      delete payload.subcategory;
+      res = await sb.from('products').update(payload).eq('id', productId);
+    }
+    if (res.error) return showAdminLog('Errore update prodotto: ' + res.error.message, true);
+    await sb.from('product_variants').delete().eq('product_id', productId);
+  } else {
+    res = await sb.from('products').insert(payload).select().single();
+    if (res.error && hasSubcategoryColumn) {
+      hasSubcategoryColumn = false;
+      delete payload.subcategory;
+      res = await sb.from('products').insert(payload).select().single();
+    }
+    if (res.error) return showAdminLog('Errore insert prodotto: ' + res.error.message, true);
+    productId = res.data.id;
   }
 
   const sizesArr = document.getElementById('edit-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
@@ -1051,127 +898,108 @@ async function saveProductToDB() {
     const [name, hex] = pair.split(':').map(x => x.trim());
     return { name: name || 'Standard', hex: hex || '#16191D' };
   });
-
-  let productId = idVal ? Number(idVal) : null;
-
-  if (productId) {
-    const { error } = await sb.from('products').update(payload).eq('id', productId);
-    if (error) return alert('Errore salvataggio Supabase: ' + error.message);
-    await sb.from('product_variants').delete().eq('product_id', productId);
-  } else {
-    const { data, error } = await sb.from('products').insert(payload).select().single();
-    if (error) return alert('Errore inserimento Supabase: ' + error.message);
-    productId = data.id;
-  }
-
-  const variantsPayload = colorsArr.map(c => ({
+  await sb.from('product_variants').insert(colorsArr.map(c => ({
     product_id: productId,
     color_name: c.name,
     color_hex: c.hex,
     sizes: sizesArr.length ? sizesArr : ['Unica']
-  }));
-  await sb.from('product_variants').insert(variantsPayload);
+  })));
 
   resetProductForm();
   await loadAllFromSupabase();
   populateAdminForms();
-  alert('Prodotto salvato nel database!');
+  showAdminLog('Prodotto salvato su Supabase.');
 }
 
 async function deleteProductFromDB(id) {
-  if (!confirm('Eliminare definitivamente questo prodotto dal database?')) return;
+  if (!confirm('Eliminare questo prodotto dal database?')) return;
   const { error } = await sb.from('products').delete().eq('id', id);
-  if (error) return alert('Errore eliminazione: ' + error.message);
+  if (error) return showAdminLog('Errore eliminazione: ' + error.message, true);
   products = products.filter(p => p.id !== id);
   renderProducts();
   populateAdminForms();
+  showAdminLog('Prodotto eliminato.');
 }
 
 async function saveSectionsToDB() {
-  const heroPayload = {
-    section_key: 'hero',
-    badge_text: document.getElementById('adm-hero-badge').value,
-    title: document.getElementById('adm-hero-title').value,
-    highlight_text: document.getElementById('adm-hero-highlight').value,
-    subtitle: document.getElementById('adm-hero-subtitle').value,
-    primary_btn_label: document.getElementById('adm-hero-btn1').value,
-    secondary_btn_label: document.getElementById('adm-hero-btn2').value,
-    image_url: document.getElementById('adm-hero-img').value
-  };
-  const catPayload = {
-    section_key: 'catalog_header',
-    title: document.getElementById('adm-cat-title').value
-  };
-
-  const { error } = await sb.from('site_sections').upsert([heroPayload, catPayload]);
-  if (error) return alert('Errore salvataggio testi: ' + error.message);
+  const rows = [
+    {
+      section_key: 'hero',
+      badge_text: document.getElementById('adm-hero-badge').value,
+      title: document.getElementById('adm-hero-title').value,
+      highlight_text: document.getElementById('adm-hero-highlight').value,
+      subtitle: document.getElementById('adm-hero-subtitle').value,
+      primary_btn_label: document.getElementById('adm-hero-btn1').value,
+      secondary_btn_label: document.getElementById('adm-hero-btn2').value,
+      image_url: document.getElementById('adm-hero-img').value
+    },
+    { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value }
+  ];
+  const { error } = await sb.from('site_sections').upsert(rows, { onConflict: 'section_key' });
+  if (error) return showAdminLog('Errore salvataggio testi: ' + error.message, true);
   await loadAllFromSupabase();
-  alert('Testi aggiornati nel database!');
+  showAdminLog('Testi e Hero salvati su Supabase.');
 }
 
 async function saveThemeToDB() {
   const logoUrl = document.getElementById('adm-logo-url').value.trim();
   const invertFooter = document.getElementById('adm-logo-invert-footer').checked;
-
-  const themePayload = {
+  const payload = {
     id: 1,
     brand_name: document.getElementById('adm-brand-name').value.trim(),
     brand_subtitle: document.getElementById('adm-brand-sub').value.trim(),
     logo_url: logoUrl,
-    logo_invert_footer: invertFooter,
     color_chalk: document.getElementById('adm-col-chalk').value,
     color_graphite: document.getElementById('adm-col-graphite').value,
     color_mist: document.getElementById('adm-col-mist').value,
     color_cobalt: document.getElementById('adm-col-cobalt').value,
     color_cyanoptic: document.getElementById('adm-col-cyan').value
   };
+  if (hasLogoInvertColumn) payload.logo_invert_footer = invertFooter;
 
-  const { error } = await sb.from('site_theme').upsert(themePayload);
-  if (error) {
-    // Fallback se la colonna logo_invert_footer non esiste ancora nella tabella site_theme
-    delete themePayload.logo_invert_footer;
-    const retry = await sb.from('site_theme').upsert(themePayload);
-    if (retry.error) return alert('Errore salvataggio tema: ' + retry.error.message);
+  let { error } = await sb.from('site_theme').upsert(payload, { onConflict: 'id' });
+  if (error && hasLogoInvertColumn) {
+    hasLogoInvertColumn = false;
+    delete payload.logo_invert_footer;
+    ({ error } = await sb.from('site_theme').upsert(payload, { onConflict: 'id' }));
   }
+  if (error) return showAdminLog('Errore salvataggio tema/logo: ' + error.message, true);
 
   applyLogoUrls(logoUrl, invertFooter);
   await loadAllFromSupabase();
-  alert('Colori e logo salvati nel database!');
+  showAdminLog('Colori e logo salvati su Supabase.');
 }
 
 async function savePromoToDB() {
-  const promoPayload = {
+  const payload = {
     active: true,
     announcement_text: document.getElementById('adm-promo-text').value,
     announcement_highlight: document.getElementById('adm-promo-high').value,
     free_shipping_threshold: Number(document.getElementById('adm-promo-ship').value) || 150,
     promo_code: document.getElementById('adm-promo-code').value
   };
-  if (activePromoId) promoPayload.id = activePromoId;
-  const { error } = await sb.from('promotions').upsert(promoPayload);
-  if (error) return alert('Errore salvataggio promo: ' + error.message);
+  if (activePromoId) payload.id = activePromoId;
+  const { error } = await sb.from('promotions').upsert(payload);
+  if (error) return showAdminLog('Errore salvataggio promo: ' + error.message, true);
   await loadAllFromSupabase();
-  alert('Promozione aggiornata!');
+  showAdminLog('Promozione salvata su Supabase.');
 }
 
 async function uploadFileToSupabaseStorage(file) {
   const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
   const { error } = await sb.storage.from('site-assets').upload(cleanName, file, { upsert: true });
   if (error) {
-    alert('Errore upload immagine (verifica bucket site-assets): ' + error.message);
+    showAdminLog('Errore upload Storage: ' + error.message, true);
     return null;
   }
-  const { data } = sb.storage.from('site-assets').getPublicUrl(cleanName);
-  return data.publicUrl;
+  return sb.storage.from('site-assets').getPublicUrl(cleanName).data.publicUrl;
 }
-
 async function uploadImageToField(inputEl, targetInputId) {
   const file = inputEl.files[0];
   if (!file) return;
   const url = await uploadFileToSupabaseStorage(file);
   if (url) document.getElementById(targetInputId).value = url;
 }
-
 async function uploadLogoToDB(inputEl) {
   const file = inputEl.files[0];
   if (!file) return;
@@ -1181,7 +1009,6 @@ async function uploadLogoToDB(inputEl) {
   applyLogoUrls(url, document.getElementById('adm-logo-invert-footer').checked);
   await saveThemeToDB();
 }
-
 async function uploadStandaloneMedia(inputEl) {
   const file = inputEl.files[0];
   if (!file) return;
@@ -1192,105 +1019,61 @@ async function uploadStandaloneMedia(inputEl) {
   }
 }
 
-// ==========================================
-// 5. CATEGORIE, RENDER CATALOGO, QUICK VIEW & CARRELLO
-// ==========================================
+// Categorie, Catalogo, Quick View & Carrello
 function renderSubcategoryFilters() {
   const bar = document.getElementById('sub-filter-bar');
-  if (currentMacro === 'tutti') {
-    const allSubs = [
-      { key: 'giacche', label: 'Giacche' },
-      { key: 'top', label: 'Top' },
-      { key: 'pantaloni', label: 'Pantaloni' },
-      { key: 'accessori', label: 'Accessori' },
-      { key: 'scarpe', label: 'Scarpe' },
-      { key: 'corsa', label: 'Corsa' },
-      { key: 'sci-snowboard', label: 'Sci e Snowboard' },
-      { key: 'tennis', label: 'Tennis' },
-      { key: 'calcio', label: 'Calcio' }
-    ];
-    bar.innerHTML = `
-      <button data-sub="tutti" onclick="selectSubcategory('tutti')" class="sub-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">Tutte le sottocategorie</button>
-      ${allSubs.map(s => `
-        <button data-sub="${s.key}" onclick="selectSubcategory('${s.key}')" class="sub-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>
-      `).join('')}
-    `;
-    return;
-  }
+  const subs = currentMacro === 'tutti'
+    ? [
+        { key: 'giacche', label: 'Giacche' }, { key: 'top', label: 'Top' }, { key: 'pantaloni', label: 'Pantaloni' },
+        { key: 'accessori', label: 'Accessori' }, { key: 'scarpe', label: 'Scarpe' }, { key: 'corsa', label: 'Corsa' },
+        { key: 'sci-snowboard', label: 'Sci e Snowboard' }, { key: 'tennis', label: 'Tennis' }, { key: 'calcio', label: 'Calcio' }
+      ]
+    : (CATEGORY_TREE[currentMacro] || []);
 
-  const subs = CATEGORY_TREE[currentMacro] || [];
   bar.innerHTML = `
-    <button data-sub="tutti" onclick="selectSubcategory('tutti')" class="sub-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">Tutto ${currentMacro.toUpperCase()}</button>
-    ${subs.map(s => `
-      <button data-sub="${s.key}" onclick="selectSubcategory('${s.key}')" class="sub-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>
-    `).join('')}
+    <button onclick="selectSubcategory('tutti')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${currentMacro === 'tutti' ? 'Tutte le sottocategorie' : 'Tutto ' + currentMacro.toUpperCase()}</button>
+    ${subs.map(s => `<button onclick="selectSubcategory('${s.key}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>`).join('')}
   `;
 }
-
 function selectMacroCategory(macro) {
-  currentMacro = macro;
-  currentSub = 'tutti';
+  currentMacro = macro; currentSub = 'tutti';
   document.querySelectorAll('.macro-btn').forEach(btn => {
-    if (btn.dataset.macro === macro) {
-      btn.classList.add('bg-graphite', 'text-chalk');
-      btn.classList.remove('border', 'border-mist', 'text-graphite');
-    } else {
-      btn.classList.remove('bg-graphite', 'text-chalk');
-      btn.classList.add('border', 'border-mist', 'text-graphite');
-    }
+    const active = btn.dataset.macro === macro;
+    btn.classList.toggle('bg-graphite', active); btn.classList.toggle('text-chalk', active);
+    btn.classList.toggle('border', !active); btn.classList.toggle('border-mist', !active); btn.classList.toggle('text-graphite', !active);
   });
-  renderSubcategoryFilters();
-  renderProducts();
+  renderSubcategoryFilters(); renderProducts();
 }
-
-function selectSubcategory(sub) {
-  currentSub = sub;
-  renderSubcategoryFilters();
-  renderProducts();
-}
+function selectSubcategory(sub) { currentSub = sub; renderSubcategoryFilters(); renderProducts(); }
 
 function getProductIcon(sub) {
   if (sub === 'giacche' || sub === 'sci-snowboard') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
-  if (sub === 'scarpe' || sub === 'corsa') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15h18"/></svg>`;
+  if (sub === 'scarpe' || sub === 'corsa') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/></svg>`;
   if (sub === 'top' || sub === 'tennis' || sub === 'calcio') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
   return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
 }
-
 function renderProductMedia(p, isLarge = false) {
-  if (p.image_url) {
-    return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'}" />`;
-  }
+  if (p.image_url) return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'}" />`;
   return `<div class="transform group-hover:scale-110 transition-transform duration-300">${getProductIcon(p.subcategory)}</div>`;
 }
-
 function renderProducts() {
   const grid = document.getElementById('product-grid');
+  const q = searchQuery.toLowerCase();
   const filtered = products.filter(p => {
     const macro = normalizeMacroCategory(p.category);
-    const matchMacro = currentMacro === 'tutti' || macro === currentMacro;
-    const matchSub = currentSub === 'tutti' || (p.subcategory || '').toLowerCase() === currentSub;
-    const q = searchQuery.toLowerCase();
-    const matchSearch =
-      p.name.toLowerCase().includes(q) ||
-      (p.tag || '').toLowerCase().includes(q) ||
-      macro.toLowerCase().includes(q) ||
-      (p.subcategory || '').toLowerCase().includes(q);
-    return matchMacro && matchSub && matchSearch;
+    return (currentMacro === 'tutti' || macro === currentMacro)
+      && (currentSub === 'tutti' || (p.subcategory || '').toLowerCase() === currentSub)
+      && (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || macro.includes(q) || (p.subcategory || '').toLowerCase().includes(q));
   });
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato per questa categoria o ricerca.</p>`;
+  if (!filtered.length) {
+    grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato.</p>`;
     return;
   }
-
   grid.innerHTML = filtered.map(p => `
     <article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
       <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
         ${p.tag ? `<span class="absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider bg-white border border-mist text-graphite px-2.5 py-1 rounded-full">${p.tag}</span>` : ''}
         ${renderProductMedia(p, false)}
-        <span class="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-cobalt text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
-          Quick View
-        </span>
       </div>
       <div class="p-4 flex flex-col gap-2">
         <p class="text-[10px] font-bold uppercase tracking-wider text-graphite/45">${p.category} • ${(p.subcategory || '').replace('-', ' ')}</p>
@@ -1299,178 +1082,88 @@ function renderProducts() {
           <span class="font-display font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
         </div>
         <div class="flex items-center justify-between pt-2">
-          <div class="flex items-center gap-1.5">
-            ${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}
-          </div>
-          <button onclick="openQuickView(${p.id})" class="text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">
-            Scegli taglia +
-          </button>
+          <div class="flex items-center gap-1.5">${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}</div>
+          <button onclick="openQuickView(${p.id})" class="text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">Scegli taglia +</button>
         </div>
       </div>
     </article>
   `).join('');
 }
-
-function toggleSearch() {
-  const bar = document.getElementById('search-bar');
-  bar.classList.toggle('hidden');
-  if (!bar.classList.contains('hidden')) document.getElementById('search-input').focus();
-}
-
-function handleSearch(val) {
-  searchQuery = val;
-  renderProducts();
-}
+function toggleSearch() { const b = document.getElementById('search-bar'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden')) document.getElementById('search-input').focus(); }
+function handleSearch(v) { searchQuery = v; renderProducts(); }
 
 function openQuickView(id) {
   activeProduct = products.find(p => p.id === id);
   if (!activeProduct) return;
-  selectedColor = activeProduct.colors[0].name;
-  selectedSize = activeProduct.sizes[0];
-
+  selectedColor = activeProduct.colors[0].name; selectedSize = activeProduct.sizes[0];
   document.getElementById('qv-tag').textContent = activeProduct.tag || `${activeProduct.category} / ${activeProduct.subcategory}`;
   document.getElementById('qv-name').textContent = activeProduct.name;
   document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
   document.getElementById('qv-desc').textContent = activeProduct.desc;
   document.getElementById('qv-visual').innerHTML = renderProductMedia(activeProduct, true);
-
   renderQuickViewOptions();
-  const modal = document.getElementById('quickview-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  const m = document.getElementById('quickview-modal'); m.classList.remove('hidden'); m.classList.add('flex');
 }
-
 function renderQuickViewOptions() {
-  document.getElementById('qv-colors').innerHTML = activeProduct.colors.map(c => `
-    <button onclick="selectedColor='${c.name}'; renderQuickViewOptions()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${selectedColor === c.name ? 'border-cobalt bg-cobalt/10 text-cobalt font-semibold' : 'border-mist text-graphite/70'}">
-      <span class="w-3 h-3 rounded-full border border-graphite/20" style="background:${c.hex}"></span>
-      ${c.name}
-    </button>
-  `).join('');
-
-  document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `
-    <button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">
-      ${s}
-    </button>
-  `).join('');
+  document.getElementById('qv-colors').innerHTML = activeProduct.colors.map(c => `<button onclick="selectedColor='${c.name}'; renderQuickViewOptions()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border ${selectedColor === c.name ? 'border-cobalt bg-cobalt/10 text-cobalt font-semibold' : 'border-mist text-graphite/70'}"><span class="w-3 h-3 rounded-full border border-graphite/20" style="background:${c.hex}"></span>${c.name}</button>`).join('');
+  document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `<button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">${s}</button>`).join('');
 }
+function closeQuickView() { const m = document.getElementById('quickview-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-function closeQuickView() {
-  const modal = document.getElementById('quickview-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-}
-
-function persistCart() {
-  localStorage.setItem('run_glacier_cart', JSON.stringify(cart));
-}
-
+function persistCart() { localStorage.setItem('run_glacier_cart', JSON.stringify(cart)); }
 function addSelectedToCart() {
   const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
-  const existing = cart.find(item => item.key === key);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({
-      key,
-      id: activeProduct.id,
-      name: activeProduct.name,
-      price: activeProduct.price,
-      color: selectedColor,
-      size: selectedSize,
-      subcategory: activeProduct.subcategory,
-      qty: 1
-    });
-  }
-  persistCart();
-  closeQuickView();
-  renderCart();
-  toggleCart(true);
+  const ex = cart.find(i => i.key === key);
+  if (ex) ex.qty += 1;
+  else cart.push({ key, id: activeProduct.id, name: activeProduct.name, price: activeProduct.price, color: selectedColor, size: selectedSize, subcategory: activeProduct.subcategory, qty: 1 });
+  persistCart(); closeQuickView(); renderCart(); toggleCart(true);
 }
-
-function updateQty(key, delta) {
-  const item = cart.find(i => i.key === key);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
-  persistCart();
-  renderCart();
+function updateQty(key, d) {
+  const it = cart.find(i => i.key === key);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter(i => i.key !== key);
+  persistCart(); renderCart();
 }
-
 function renderCart() {
-  const badge = document.getElementById('cart-badge');
-  badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
-
-  const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
-  document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
-
-  const pct = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
-  document.getElementById('shipping-bar').style.width = `${pct}%`;
-  const shipText = document.getElementById('shipping-text');
-  if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-    shipText.innerHTML = `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`;
-  } else {
-    shipText.innerHTML = `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(0)}€</strong> per la spedizione gratuita.`;
-  }
-
-  const container = document.getElementById('cart-items');
-  if (cart.length === 0) {
-    container.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`;
-    return;
-  }
-
-  container.innerHTML = cart.map(item => `
+  document.getElementById('cart-badge').textContent = cart.reduce((a, i) => a + i.qty, 0);
+  const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  document.getElementById('cart-subtotal').textContent = `${sub.toFixed(2).replace('.', ',')} €`;
+  document.getElementById('shipping-bar').style.width = `${Math.min((sub / FREE_SHIPPING_THRESHOLD) * 100, 100)}%`;
+  document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD
+    ? `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`
+    : `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - sub).toFixed(0)}€</strong> per la spedizione gratuita.`;
+  const cont = document.getElementById('cart-items');
+  if (!cart.length) { cont.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`; return; }
+  cont.innerHTML = cart.map(item => `
     <div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
-      <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0">
-        <span class="scale-50">${getProductIcon(item.subcategory)}</span>
-      </div>
+      <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0"><span class="scale-50">${getProductIcon(item.subcategory)}</span></div>
       <div class="flex-1 min-w-0">
-        <div class="flex items-start justify-between gap-2">
-          <h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4>
-          <button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button>
-        </div>
+        <div class="flex items-start justify-between gap-2"><h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4><button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button></div>
         <p class="text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
         <div class="flex items-center justify-between">
-          <div class="flex items-center border border-mist rounded-full">
-            <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button>
-            <span class="text-xs font-semibold px-2">${item.qty}</span>
-            <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button>
-          </div>
+          <div class="flex items-center border border-mist rounded-full"><button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button><span class="text-xs font-semibold px-2">${item.qty}</span><button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button></div>
           <span class="text-sm font-bold text-graphite">${item.price * item.qty} €</span>
         </div>
       </div>
     </div>
   `).join('');
 }
-
 function toggleCart(open) {
-  const drawer = document.getElementById('cart-drawer');
-  const overlay = document.getElementById('cart-overlay');
-  if (open) {
-    overlay.classList.remove('hidden');
-    drawer.classList.remove('translate-x-full');
-  } else {
-    overlay.classList.add('hidden');
-    drawer.classList.add('translate-x-full');
-  }
+  document.getElementById('cart-overlay').classList.toggle('hidden', !open);
+  document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
 }
-
 function checkout() {
-  if (cart.length === 0) return;
-  alert("Grazie per l'ordine su RUN! (Demo frontend: nessun addebito effettuato.)");
-  cart = [];
-  persistCart();
-  renderCart();
-  toggleCart(false);
+  if (!cart.length) return;
+  alert("Grazie per l'ordine su RUN! (Demo frontend)");
+  cart = []; persistCart(); renderCart(); toggleCart(false);
 }
-
 function subscribeNewsletter(e) {
   e.preventDefault();
   document.getElementById('newsletter-email').value = '';
   document.getElementById('newsletter-msg').classList.remove('hidden');
 }
 
-// Avvio iniziale
 renderSubcategoryFilters();
 renderProducts();
 renderCart();

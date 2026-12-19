@@ -136,7 +136,7 @@ body {
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
     <div class="max-w-2xl">
-      <div class="inline-flex items-center gap-2 border border-mist bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6">
+      <div id="hero-badge-wrap" class="inline-flex items-center gap-2 border border-mist bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6">
         <span class="w-2 h-2 rounded-full bg-cobalt"></span>
         <span id="hero-badge">Drop 04 / Alta Quota &amp; Urban Trail</span>
       </div>
@@ -325,11 +325,11 @@ body {
   <div class="max-w-4xl mx-auto bg-chalk rounded-2xl border border-mist shadow-2xl overflow-hidden my-4">
     <div class="bg-graphite text-chalk px-6 py-4 flex items-center justify-between">
       <div>
-        <span class="text-[10px] uppercase tracking-[0.2em] text-cyanoptic font-bold">Supabase Live Studio</span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-cyanoptic font-bold">Supabase Realtime Studio</span>
         <h2 class="font-display font-bold text-lg">Gestione Completa Sito &amp; Database</h2>
       </div>
       <div class="flex items-center gap-3">
-        <span id="db-status-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-cyanoptic">Connesso</span>
+        <span id="db-status-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-cyanoptic">Realtime ON</span>
         <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-cobalt flex items-center justify-center text-white">✕</button>
       </div>
     </div>
@@ -360,10 +360,10 @@ body {
               </select>
               <select id="edit-prod-subcat" class="border border-mist rounded-lg px-3 py-2 text-sm bg-white"></select>
             </div>
-            <input id="edit-prod-tag" type="text" placeholder="Badge / Tag" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="edit-prod-tag" type="text" placeholder="Badge / Tag (puoi lasciarlo vuoto)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
             <input id="edit-prod-price" type="number" placeholder="Prezzo €" class="border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
-          <textarea id="edit-prod-desc" rows="2" placeholder="Descrizione breve..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+          <textarea id="edit-prod-desc" rows="2" placeholder="Descrizione breve (puoi lasciarla vuota)..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">URL Immagine o Upload</label>
@@ -397,14 +397,14 @@ body {
 
       <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Hero, Titoli &amp; Mini Specs</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Hero, Titoli &amp; Mini Specs (vuoto = rimosso)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Badge Hero</label><input id="adm-hero-badge" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Riga 1</label><input id="adm-hero-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Evidenziato</label><input id="adm-hero-highlight" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
-        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Hero</label><textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea></div>
+        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo / Descrizione Hero</label><textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto 1</label><input id="adm-hero-btn1" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto 2</label><input id="adm-hero-btn2" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
@@ -430,10 +430,10 @@ body {
 
         <div class="pt-4 border-t border-mist space-y-3">
           <h3 class="font-display font-bold text-base text-graphite">Footer</h3>
-          <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+          <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer (vuoto = rimossa)" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input id="adm-footer-copyright" type="text" placeholder="Copyright" class="border border-mist rounded-lg px-3 py-2 text-sm" />
-            <input id="adm-footer-location" type="text" placeholder="Località (es. Milano / Dolomiti)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="adm-footer-location" type="text" placeholder="Località" class="border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
           <input id="adm-footer-links" type="text" placeholder="Link supporto separati da virgola" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
         </div>
@@ -445,7 +445,7 @@ body {
         <h3 class="font-display font-bold text-base text-graphite">Colori Globali &amp; Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = rimosso)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL</label>
@@ -553,11 +553,7 @@ let products = [
   { id: 1, name: "Apex 3L Shell Jacket", category: "uomo", subcategory: "giacche", tag: "GlacierShield 28K", price: 349, desc: "Guscio alpino 3 strati ultraleggero.", image_url: "", colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
   { id: 2, name: "Nordic Aero Top", category: "donna", subcategory: "top", tag: "Traspirante", price: 119, desc: "Top tecnico ad asciugatura rapida.", image_url: "", colors: [{ name: "Cobalto", hex: "#2537FF" }], sizes: ["XS", "S", "M", "L"] },
   { id: 3, name: "Velocity Trail Shoe V2", category: "sport", subcategory: "corsa", tag: "Suola Grip+", price: 169, desc: "Scarpa da corsa e trail reattiva.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["40", "41", "42", "43", "44"] },
-  { id: 4, name: "Dolomiti Bib Pant", category: "sport", subcategory: "sci-snowboard", tag: "3L Snow", price: 319, desc: "Pantaloni tecnici da sci e snowboard.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["S", "M", "L", "XL"] },
-  { id: 5, name: "Court Pro Knit Polo", category: "sport", subcategory: "tennis", tag: "FlexDry", price: 99, desc: "Maglia leggera per tennis.", image_url: "", colors: [{ name: "Nebbia", hex: "#DCE1E6" }], sizes: ["S", "M", "L", "XL"] },
-  { id: 6, name: "Pitch Striker Jersey", category: "sport", subcategory: "calcio", tag: "Match Fit", price: 89, desc: "Maglia da calcio in micro-mesh.", image_url: "", colors: [{ name: "Cobalto", hex: "#2537FF" }], sizes: ["S", "M", "L", "XL"] },
-  { id: 7, name: "Junior Crest Pant", category: "bambino", subcategory: "pantaloni", tag: "Ripstop", price: 79, desc: "Pantaloni resistenti per bambini.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["6-8A", "8-10A", "10-12A"] },
-  { id: 8, name: "Glacier Cap", category: "uomo", subcategory: "accessori", tag: "Ultralight", price: 59, desc: "Accessorio tecnico idrorepellente.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["Unica"] }
+  { id: 4, name: "Dolomiti Bib Pant", category: "sport", subcategory: "sci-snowboard", tag: "3L Snow", price: 319, desc: "Pantaloni tecnici da sci e snowboard.", image_url: "", colors: [{ name: "Grafite", hex: "#16191D" }], sizes: ["S", "M", "L", "XL"] }
 ];
 
 let cart = JSON.parse(localStorage.getItem('run_glacier_cart') || '[]');
@@ -603,7 +599,8 @@ function switchAdminTab(tab) {
 
 function setLogoSrcWithCacheBust(url) {
   if (!url) return;
-  const busted = url.includes('?') ? url : `${url}?v=${Date.now()}`;
+  const clean = url.split('?')[0];
+  const busted = `${clean}?v=${Date.now()}`;
   ['nav-logo-img', 'footer-logo-img', 'adm-logo-preview'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -613,6 +610,74 @@ function setLogoSrcWithCacheBust(url) {
   });
 }
 function previewLogo(url) { if (url && url.trim()) setLogoSrcWithCacheBust(url.trim()); }
+
+function applyThemeToDOM(theme) {
+  if (!theme) return;
+  if (theme.color_chalk) document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
+  if (theme.color_graphite) document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
+  if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
+  if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
+  if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
+
+  const brandName = theme.brand_name ?? '';
+  const brandSub = theme.brand_subtitle ?? '';
+  document.getElementById('nav-brand-name').textContent = brandName;
+  document.getElementById('footer-brand-name').textContent = brandName;
+  document.getElementById('nav-brand-sub').textContent = brandSub;
+  document.getElementById('footer-brand-sub').textContent = brandSub;
+  document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub);
+  document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
+
+  if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
+}
+
+function applySectionToDOM(sec) {
+  if (!sec) return;
+  if (sec.section_key === 'hero') {
+    const badge = sec.badge_text ?? '';
+    const title = sec.title ?? '';
+    const highlight = sec.highlight_text ?? '';
+    const subtitle = sec.subtitle ?? '';
+    const btn1 = sec.primary_btn_label ?? '';
+    const btn2 = sec.secondary_btn_label ?? '';
+
+    document.getElementById('hero-badge').textContent = badge;
+    document.getElementById('hero-badge-wrap').classList.toggle('hidden', !badge);
+    document.getElementById('hero-title').textContent = title;
+    document.getElementById('hero-highlight').textContent = highlight;
+    document.getElementById('hero-subtitle').textContent = subtitle;
+    document.getElementById('hero-subtitle').classList.toggle('hidden', !subtitle);
+    document.getElementById('hero-btn-1').textContent = btn1;
+    document.getElementById('hero-btn-1').classList.toggle('hidden', !btn1);
+    document.getElementById('hero-btn-2').textContent = btn2;
+    document.getElementById('hero-btn-2').classList.toggle('hidden', !btn2);
+
+    const bg = document.getElementById('hero-bg-img');
+    if (sec.image_url) { bg.src = sec.image_url; bg.classList.remove('hidden'); }
+    else { bg.src = ''; bg.classList.add('hidden'); }
+  }
+  if (sec.section_key === 'catalog_header') {
+    document.getElementById('catalog-title').textContent = sec.title ?? '';
+  }
+  if (sec.section_key === 'hero_specs' && sec.subtitle) {
+    try { heroSpecs = JSON.parse(sec.subtitle); renderHeroSpecs(); } catch (_) {}
+  }
+  if (sec.section_key === 'tech_items' && sec.subtitle) {
+    try { techItems = JSON.parse(sec.subtitle); renderTechItems(); } catch (_) {}
+  }
+  if (sec.section_key === 'footer_config' && sec.subtitle) {
+    try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {}
+  }
+}
+
+function applyPromoToDOM(promo) {
+  if (!promo) return;
+  activePromoId = promo.id;
+  document.getElementById('promo-text').textContent = promo.announcement_text ?? '';
+  document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? '';
+  FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
+  renderCart();
+}
 
 function renderHeroSpecs() {
   document.getElementById('hero-specs').innerHTML = heroSpecs.map(s => `
@@ -643,83 +708,54 @@ function renderTechItems() {
 }
 
 function renderFooterConfig() {
-  document.getElementById('footer-desc').textContent = footerConfig.desc;
-  document.getElementById('footer-copyright').textContent = footerConfig.copyright;
-  document.getElementById('footer-location').textContent = footerConfig.location;
-  document.getElementById('footer-support-links').innerHTML = footerConfig.links.map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
+  const descEl = document.getElementById('footer-desc');
+  descEl.textContent = footerConfig.desc ?? '';
+  descEl.classList.toggle('hidden', !footerConfig.desc);
+  document.getElementById('footer-copyright').textContent = footerConfig.copyright ?? '';
+  document.getElementById('footer-location').textContent = footerConfig.location ?? '';
+  document.getElementById('footer-support-links').innerHTML = (footerConfig.links || []).map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
 }
 
 async function loadAllFromSupabase() {
   try {
     const { data: theme } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
-    if (theme) {
-      document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
-      document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
-      document.documentElement.style.setProperty('--color-mist', theme.color_mist);
-      document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
-      document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-      if (theme.brand_name) { document.getElementById('nav-brand-name').textContent = theme.brand_name; document.getElementById('footer-brand-name').textContent = theme.brand_name; }
-      if (theme.brand_subtitle) { document.getElementById('nav-brand-sub').textContent = theme.brand_subtitle; document.getElementById('footer-brand-sub').textContent = theme.brand_subtitle; }
-      if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
-    }
+    if (theme) applyThemeToDOM(theme);
 
     const { data: sections } = await sb.from('site_sections').select('*');
-    if (sections && sections.length) {
-      const hero = sections.find(s => s.section_key === 'hero');
-      if (hero) {
-        if (hero.badge_text) document.getElementById('hero-badge').textContent = hero.badge_text;
-        if (hero.title) document.getElementById('hero-title').textContent = hero.title;
-        if (hero.highlight_text) document.getElementById('hero-highlight').textContent = hero.highlight_text;
-        if (hero.subtitle) document.getElementById('hero-subtitle').textContent = hero.subtitle;
-        if (hero.primary_btn_label) document.getElementById('hero-btn-1').textContent = hero.primary_btn_label;
-        if (hero.secondary_btn_label) document.getElementById('hero-btn-2').textContent = hero.secondary_btn_label;
-        if (hero.image_url) { const bg = document.getElementById('hero-bg-img'); bg.src = hero.image_url; bg.classList.remove('hidden'); }
-      }
-      const catSec = sections.find(s => s.section_key === 'catalog_header');
-      if (catSec && catSec.title) document.getElementById('catalog-title').textContent = catSec.title;
-
-      const specsSec = sections.find(s => s.section_key === 'hero_specs');
-      if (specsSec && specsSec.subtitle) {
-        try { heroSpecs = JSON.parse(specsSec.subtitle); renderHeroSpecs(); } catch (_) {}
-      }
-      const techSec = sections.find(s => s.section_key === 'tech_items');
-      if (techSec && techSec.subtitle) {
-        try { techItems = JSON.parse(techSec.subtitle); renderTechItems(); } catch (_) {}
-      }
-      const footSec = sections.find(s => s.section_key === 'footer_config');
-      if (footSec && footSec.subtitle) {
-        try { footerConfig = JSON.parse(footSec.subtitle); renderFooterConfig(); } catch (_) {}
-      }
-    }
+    if (sections && sections.length) sections.forEach(applySectionToDOM);
 
     const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
-    if (promo) {
-      activePromoId = promo.id;
-      document.getElementById('promo-text').textContent = promo.announcement_text;
-      document.getElementById('promo-highlight').textContent = promo.announcement_highlight || '';
-      FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
-      renderCart();
-    }
+    if (promo) applyPromoToDOM(promo);
 
-    const { data: dbProducts, error: prodErr } = await sb.from('products').select('*, product_variants(*)').eq('visible', true).order('sort_order', { ascending: true });
-    if (!prodErr && dbProducts && dbProducts.length > 0) {
+    const { data: dbProducts, error: prodErr } = await sb.from('products').select('*, product_variants(*)').eq('visible', true).order('id', { ascending: true });
+    if (!prodErr && dbProducts) {
       products = dbProducts.map(p => ({
         id: p.id,
-        name: p.name,
+        name: p.name ?? '',
         category: (p.category || 'uomo').toLowerCase(),
         subcategory: (p.subcategory || '').toLowerCase(),
-        tag: p.tag || '',
+        tag: p.tag ?? '',
         price: Number(p.price),
-        desc: p.description || '',
-        image_url: p.image_url || '',
+        desc: p.description ?? '',
+        image_url: p.image_url ?? '',
         colors: (p.product_variants && p.product_variants.length) ? p.product_variants.map(v => ({ name: v.color_name, hex: v.color_hex })) : [{ name: 'Grafite', hex: '#16191D' }],
         sizes: (p.product_variants && p.product_variants[0]?.sizes) || ['S', 'M', 'L', 'XL']
       }));
       renderProducts();
     }
   } catch (err) {
-    console.warn('Modalità fallback locale attiva:', err);
+    console.warn('Errore lettura Supabase:', err);
   }
+}
+
+function subscribeRealtime() {
+  sb.channel('run-live-site')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => applyThemeToDOM(p.new))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_sections' }, p => applySectionToDOM(p.new))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'promotions' }, p => applyPromoToDOM(p.new))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadAllFromSupabase())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'product_variants' }, () => loadAllFromSupabase())
+    .subscribe();
 }
 
 function syncAdminSubcats(selected = '') {
@@ -745,13 +781,13 @@ function populateAdminForms() {
   `).join('');
 
   syncAdminSubcats();
-  document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
-  document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent.trim();
-  document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent.trim();
-  document.getElementById('adm-hero-subtitle').value = document.getElementById('hero-subtitle').textContent.trim();
-  document.getElementById('adm-hero-btn1').value = document.getElementById('hero-btn-1').textContent.trim();
-  document.getElementById('adm-hero-btn2').value = document.getElementById('hero-btn-2').textContent.trim();
-  document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent.trim();
+  document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent;
+  document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent;
+  document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent;
+  document.getElementById('adm-hero-subtitle').value = document.getElementById('hero-subtitle').textContent;
+  document.getElementById('adm-hero-btn1').value = document.getElementById('hero-btn-1').textContent;
+  document.getElementById('adm-hero-btn2').value = document.getElementById('hero-btn-2').textContent;
+  document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
 
   document.getElementById('adm-specs-editor').innerHTML = heroSpecs.map((s, i) => `
@@ -769,13 +805,13 @@ function populateAdminForms() {
     </div>
   `).join('');
 
-  document.getElementById('adm-footer-desc').value = footerConfig.desc;
-  document.getElementById('adm-footer-copyright').value = footerConfig.copyright;
-  document.getElementById('adm-footer-location').value = footerConfig.location;
-  document.getElementById('adm-footer-links').value = footerConfig.links.join(', ');
+  document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
+  document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
+  document.getElementById('adm-footer-location').value = footerConfig.location ?? '';
+  document.getElementById('adm-footer-links').value = (footerConfig.links || []).join(', ');
 
-  document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent.trim();
-  document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent.trim();
+  document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent;
+  document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
   document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
 
   const styles = getComputedStyle(document.documentElement);
@@ -785,8 +821,8 @@ function populateAdminForms() {
   document.getElementById('adm-col-cobalt').value = styles.getPropertyValue('--color-cobalt').trim() || '#2537FF';
   document.getElementById('adm-col-cyan').value = styles.getPropertyValue('--color-cyanoptic').trim() || '#00E5FF';
 
-  document.getElementById('adm-promo-text').value = document.getElementById('promo-text').textContent.trim();
-  document.getElementById('adm-promo-high').value = document.getElementById('promo-highlight').textContent.trim();
+  document.getElementById('adm-promo-text').value = document.getElementById('promo-text').textContent;
+  document.getElementById('adm-promo-high').value = document.getElementById('promo-highlight').textContent;
   document.getElementById('adm-promo-ship').value = FREE_SHIPPING_THRESHOLD;
 }
 
@@ -824,9 +860,9 @@ async function saveProductToDB() {
     name: document.getElementById('edit-prod-name').value.trim(),
     category: document.getElementById('edit-prod-cat').value,
     subcategory: document.getElementById('edit-prod-subcat').value,
-    tag: document.getElementById('edit-prod-tag').value.trim(),
+    tag: document.getElementById('edit-prod-tag').value,
     price: Number(document.getElementById('edit-prod-price').value),
-    description: document.getElementById('edit-prod-desc').value.trim(),
+    description: document.getElementById('edit-prod-desc').value,
     image_url: document.getElementById('edit-prod-img').value.trim(),
     visible: true
   };
@@ -852,7 +888,7 @@ async function saveProductToDB() {
   }
   await sb.from('product_variants').insert(colorsArr.map(c => ({ product_id: productId, color_name: c.name, color_hex: c.hex, sizes: sizesArr.length ? sizesArr : ['Unica'] })));
   resetProductForm(); await loadAllFromSupabase(); populateAdminForms();
-  alert('Prodotto salvato!');
+  alert('Prodotto salvato e aggiornato!');
 }
 
 async function deleteProductFromDB(id) {
@@ -864,8 +900,8 @@ async function deleteProductFromDB(id) {
 
 async function saveSectionsToDB() {
   heroSpecs = heroSpecs.map((s, i) => ({
-    value: document.getElementById(`spec-val-${i}`).value.trim(),
-    label: document.getElementById(`spec-lbl-${i}`).value.trim(),
+    value: document.getElementById(`spec-val-${i}`).value,
+    label: document.getElementById(`spec-lbl-${i}`).value,
     accent: document.getElementById(`spec-acc-${i}`).checked
   }));
   const rows = [
@@ -877,26 +913,27 @@ async function saveSectionsToDB() {
       subtitle: document.getElementById('adm-hero-subtitle').value,
       primary_btn_label: document.getElementById('adm-hero-btn1').value,
       secondary_btn_label: document.getElementById('adm-hero-btn2').value,
-      image_url: document.getElementById('adm-hero-img').value
+      image_url: document.getElementById('adm-hero-img').value.trim()
     },
     { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value },
     { section_key: 'hero_specs', subtitle: JSON.stringify(heroSpecs) }
   ];
   const { error } = await sb.from('site_sections').upsert(rows);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  renderHeroSpecs(); await loadAllFromSupabase();
-  alert('Hero e Specs salvati!');
+  rows.forEach(applySectionToDOM);
+  renderHeroSpecs();
+  alert('Hero e Specs salvati in tempo reale!');
 }
 
 async function saveTechAndFooterToDB() {
   techItems = techItems.map((t, i) => ({
-    title: document.getElementById(`tech-title-${i}`).value.trim(),
-    desc: document.getElementById(`tech-desc-${i}`).value.trim()
+    title: document.getElementById(`tech-title-${i}`).value,
+    desc: document.getElementById(`tech-desc-${i}`).value
   }));
   footerConfig = {
-    desc: document.getElementById('adm-footer-desc').value.trim(),
-    copyright: document.getElementById('adm-footer-copyright').value.trim(),
-    location: document.getElementById('adm-footer-location').value.trim(),
+    desc: document.getElementById('adm-footer-desc').value,
+    copyright: document.getElementById('adm-footer-copyright').value,
+    location: document.getElementById('adm-footer-location').value,
     links: document.getElementById('adm-footer-links').value.split(',').map(x => x.trim()).filter(Boolean)
   };
   const rows = [
@@ -905,8 +942,8 @@ async function saveTechAndFooterToDB() {
   ];
   const { error } = await sb.from('site_sections').upsert(rows);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  renderTechItems(); renderFooterConfig(); await loadAllFromSupabase();
-  alert('Tecnologia e Footer salvati!');
+  renderTechItems(); renderFooterConfig();
+  alert('Tecnologia e Footer salvati in tempo reale!');
 }
 
 async function saveThemeToDB() {
@@ -924,8 +961,8 @@ async function saveThemeToDB() {
   };
   const { error } = await sb.from('site_theme').upsert(payload);
   if (error) return alert('Errore salvataggio tema: ' + error.message);
-  setLogoSrcWithCacheBust(logoUrl); await loadAllFromSupabase();
-  alert('Colori e logo aggiornati!');
+  applyThemeToDOM(payload);
+  alert('Colori e logo aggiornati in tempo reale!');
 }
 
 async function savePromoToDB() {
@@ -939,8 +976,8 @@ async function savePromoToDB() {
   if (activePromoId) payload.id = activePromoId;
   const { error } = await sb.from('promotions').upsert(payload);
   if (error) return alert('Errore salvataggio promo: ' + error.message);
-  await loadAllFromSupabase();
-  alert('Promozione aggiornata!');
+  applyPromoToDOM(payload);
+  alert('Promozione aggiornata in tempo reale!');
 }
 
 async function uploadFileToSupabaseStorage(file) {
@@ -1032,9 +1069,11 @@ function openQuickView(id) {
   activeProduct = products.find(p => p.id === id); if (!activeProduct) return;
   selectedColor = activeProduct.colors[0].name; selectedSize = activeProduct.sizes[0];
   document.getElementById('qv-tag').textContent = activeProduct.tag;
+  document.getElementById('qv-tag').classList.toggle('hidden', !activeProduct.tag);
   document.getElementById('qv-name').textContent = activeProduct.name;
   document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
   document.getElementById('qv-desc').textContent = activeProduct.desc;
+  document.getElementById('qv-desc').classList.toggle('hidden', !activeProduct.desc);
   document.getElementById('qv-visual').innerHTML = renderProductMedia(activeProduct, true);
   renderQuickViewOptions();
   const m = document.getElementById('quickview-modal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -1102,6 +1141,7 @@ renderSubButtons();
 renderProducts();
 renderCart();
 loadAllFromSupabase();
+subscribeRealtime();
 </script>
 </body>
 </html>

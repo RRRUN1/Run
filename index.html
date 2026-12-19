@@ -1,679 +1,1302 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUN — Glacier Systems | Technical Outdoor Apparel</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            chalk: '#F6F7F4',
-            graphite: '#16191D',
-            mist: '#DCE1E6',
-            cobalt: '#2537FF',
-            cyanoptic: '#00E5FF',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #F6F7F4;
-      color: #16191D;
-      font-family: 'Inter', sans-serif;
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(22, 25, 29, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 25, 29, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RUN — Glacier Systems | Technical Outdoor Apparel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+chalk: 'var(--color-chalk, #F6F7F4)',
+graphite: 'var(--color-graphite, #16191D)',
+mist: 'var(--color-mist, #DCE1E6)',
+cobalt: 'var(--color-cobalt, #2537FF)',
+cyanoptic: 'var(--color-cyanoptic, #00E5FF)',
+},
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+:root {
+--color-chalk: #F6F7F4;
+--color-graphite: #16191D;
+--color-mist: #DCE1E6;
+--color-cobalt: #2537FF;
+--color-cyanoptic: #00E5FF;
+}
+body {
+background-color: var(--color-chalk);
+color: var(--color-graphite);
+font-family: 'Inter', sans-serif;
+}
+.grid-bg {
+background-image:
+linear-gradient(to right, rgba(22, 25, 29, 0.04) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(22, 25, 29, 0.04) 1px, transparent 1px);
+background-size: 40px 40px;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
 
-  <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4">
-    Spedizione gratuita sopra i 150€ &nbsp;•&nbsp; Nuova collezione <span class="text-cyanoptic">Glacier Systems FW26</span>
-  </div>
+<!-- TOP ANNOUNCEMENT BAR -->
+<div id="top-promo-bar" class="bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4">
+<span id="promo-text">Spedizione gratuita sopra i 150€ &nbsp;•&nbsp; Nuova collezione</span>
+<span id="promo-highlight" class="text-cyanoptic ml-1">Glacier Systems FW26</span>
+</div>
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-chalk/90 backdrop-blur-md border-b border-mist">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
-        <img
-          src="logo-run.png"
-          alt="RUN Logo"
-          class="h-8 w-auto object-contain transition-transform group-hover:scale-105"
-          style="filter: brightness(0);"
-          onerror="this.style.display='none'"
-        />
-        <div class="flex flex-col leading-none">
-          <span class="font-display font-bold text-xl tracking-tight text-graphite">RUN</span>
-          <span class="text-[9px] tracking-[0.22em] uppercase text-cobalt font-semibold">Glacier Systems</span>
-        </div>
-      </a>
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 bg-chalk/90 backdrop-blur-md border-b border-mist">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Logo (3 clic = Admin DB) -->
+<div id="secret-logo-trigger" onclick="handleLogoTripleClick(event)" class="flex items-center gap-2.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+<img
+id="nav-logo-img"
+src="logo-run.png"
+alt="RUN Logo"
+class="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+style="filter: brightness(0);"
+onerror="this.style.display='none'"
+/>
+<div class="flex flex-col leading-none">
+<span id="nav-brand-name" class="font-display font-bold text-xl tracking-tight text-graphite">RUN</span>
+<span id="nav-brand-sub" class="text-[9px] tracking-[0.22em] uppercase text-cobalt font-semibold">Glacier Systems</span>
+</div>
+</div>
 
-      <!-- Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-graphite/80">
-        <a href="#catalogo" onclick="filterProducts('tutti')" class="hover:text-cobalt transition-colors">Collezione</a>
-        <a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cobalt transition-colors">Giacche</a>
-        <a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cobalt transition-colors">Trail</a>
-        <a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cobalt transition-colors">Zaini</a>
-        <a href="#tecnologia" class="hover:text-cobalt transition-colors">Tecnologia</a>
-      </nav>
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-graphite/80">
+<a href="#catalogo" onclick="filterProducts('tutti')" class="hover:text-cobalt transition-colors">Collezione</a>
+<a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cobalt transition-colors">Giacche</a>
+<a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cobalt transition-colors">Trail</a>
+<a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cobalt transition-colors">Zaini</a>
+<a href="#tecnologia" class="hover:text-cobalt transition-colors">Tecnologia</a>
+</nav>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-3">
-        <!-- Search Toggle -->
-        <button onclick="toggleSearch()" aria-label="Cerca" class="p-2 rounded-full hover:bg-mist/60 transition-colors text-graphite">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-          </svg>
-        </button>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button onclick="toggleSearch()" aria-label="Cerca" class="p-2 rounded-full hover:bg-mist/60 transition-colors text-graphite">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+</svg>
+</button>
 
-        <!-- Cart Button -->
-        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-graphite text-chalk px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span class="hidden sm:inline">Carrello</span>
-          <span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-        </button>
-      </div>
-    </div>
+<button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-graphite text-chalk px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+</svg>
+<span class="hidden sm:inline">Carrello</span>
+<span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+</button>
+</div>
+</div>
 
-    <!-- Search Bar Dropdown -->
-    <div id="search-bar" class="hidden border-t border-mist bg-chalk px-4 sm:px-6 lg:px-8 py-3">
-      <div class="max-w-7xl mx-auto flex items-center gap-3">
-        <svg class="w-4 h-4 text-graphite/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-        </svg>
-        <input
-          id="search-input"
-          type="text"
-          oninput="handleSearch(this.value)"
-          placeholder="Cerca giacche shell, scarpe da trail, zaini..."
-          class="w-full bg-transparent text-sm text-graphite placeholder-graphite/40 focus:outline-none"
-        />
-        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-graphite/60 hover:text-graphite">Chiudi</button>
-      </div>
-    </div>
-  </header>
+<!-- Search Bar Dropdown -->
+<div id="search-bar" class="hidden border-t border-mist bg-chalk px-4 sm:px-6 lg:px-8 py-3">
+<div class="max-w-7xl mx-auto flex items-center gap-3">
+<svg class="w-4 h-4 text-graphite/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+</svg>
+<input
+id="search-input"
+type="text"
+oninput="handleSearch(this.value)"
+placeholder="Cerca giacche shell, scarpe da trail, zaini..."
+class="w-full bg-transparent text-sm text-graphite placeholder-graphite/40 focus:outline-none"
+/>
+<button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-graphite/60 hover:text-graphite">Chiudi</button>
+</div>
+</div>
+</header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden grid-bg border-b border-mist">
-    <!-- Topographic SVG Accent -->
-    <svg class="absolute right-0 top-0 h-full w-full md:w-2/3 pointer-events-none opacity-80" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M800 120C680 140 590 220 520 320C450 420 360 510 210 560" stroke="#DCE1E6" stroke-width="1.5"/>
-      <path d="M800 170C700 190 620 260 560 350C500 440 410 520 280 580" stroke="#DCE1E6" stroke-width="1.5"/>
-      <path d="M800 220C710 245 645 305 595 385C545 465 465 540 350 600" stroke="#2537FF" stroke-width="1.5" stroke-opacity="0.35"/>
-      <path d="M800 275C725 300 675 350 630 420C585 490 520 555 420 600" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.45"/>
-      <circle cx="595" cy="385" r="4" fill="#2537FF"/>
-      <circle cx="520" cy="320" r="3" fill="#16191D"/>
-    </svg>
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden grid-bg border-b border-mist">
+<img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
+<svg class="absolute right-0 top-0 h-full w-full md:w-2/3 pointer-events-none opacity-80" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M800 120C680 140 590 220 520 320C450 420 360 510 210 560" stroke="#DCE1E6" stroke-width="1.5"/>
+<path d="M800 170C700 190 620 260 560 350C500 440 410 520 280 580" stroke="#DCE1E6" stroke-width="1.5"/>
+<path d="M800 220C710 245 645 305 595 385C545 465 465 540 350 600" stroke="#2537FF" stroke-width="1.5" stroke-opacity="0.35"/>
+<path d="M800 275C725 300 675 350 630 420C585 490 520 555 420 600" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.45"/>
+<circle cx="595" cy="385" r="4" fill="#2537FF"/>
+<circle cx="520" cy="320" r="3" fill="#16191D"/>
+</svg>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 border border-mist bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6">
-          <span class="w-2 h-2 rounded-full bg-cobalt"></span>
-          Drop 04 / Alta Quota &amp; Urban Trail
-        </div>
-        <h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.96] text-graphite mb-6">
-          Ingegneria alpina.<br />
-          <span class="text-cobalt">Zero peso superfluo.</span>
-        </h1>
-        <p class="text-graphite/70 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
-          Capi tecnici progettati per muoversi veloci tra creste ghiacciate e asfalto urbano.
-          Tessuti traspiranti 3-strati, cuciture termosaldate e silhouette essenziali.
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#catalogo" class="bg-cobalt text-white px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-graphite transition-colors">
-            Esplora il catalogo
-          </a>
-          <a href="#tecnologia" class="border border-graphite/25 text-graphite px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:border-cobalt hover:text-cobalt transition-colors bg-white/50">
-            Scopri i materiali
-          </a>
-        </div>
-      </div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 border border-mist bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6">
+<span class="w-2 h-2 rounded-full bg-cobalt"></span>
+<span id="hero-badge">Drop 04 / Alta Quota &amp; Urban Trail</span>
+</div>
+<h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.96] text-graphite mb-6">
+<span id="hero-title">Ingegneria alpina.</span><br />
+<span id="hero-highlight" class="text-cobalt">Zero peso superfluo.</span>
+</h1>
+<p id="hero-subtitle" class="text-graphite/70 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
+Capi tecnici progettati per muoversi veloci tra creste ghiacciate e asfalto urbano.
+Tessuti traspiranti 3-strati, cuciture termosaldate e silhouette essenziali.
+</p>
+<div class="flex flex-wrap items-center gap-4">
+<a id="hero-btn-1" href="#catalogo" class="bg-cobalt text-white px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-graphite transition-colors">
+Esplora il catalogo
+</a>
+<a id="hero-btn-2" href="#tecnologia" class="border border-graphite/25 text-graphite px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:border-cobalt hover:text-cobalt transition-colors bg-white/50">
+Scopri i materiali
+</a>
+</div>
+</div>
 
-      <!-- Mini Specs Strip -->
-      <div class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
-        <div>
-          <p class="font-display font-bold text-2xl text-graphite">28K mm</p>
-          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Colonna d'acqua</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl text-graphite">215 g</p>
-          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Peso medio shell</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl text-graphite">100%</p>
-          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Nylon riciclato</p>
-        </div>
-        <div>
-          <p class="font-display font-bold text-2xl text-cobalt">-15°C</p>
-          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Testato in quota</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Mini Specs Strip -->
+<div id="hero-specs" class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
+<div>
+<p class="font-display font-bold text-2xl text-graphite">28K mm</p>
+<p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Colonna d'acqua</p>
+</div>
+<div>
+<p class="font-display font-bold text-2xl text-graphite">215 g</p>
+<p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Peso medio shell</p>
+</div>
+<div>
+<p class="font-display font-bold text-2xl text-graphite">100%</p>
+<p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Nylon riciclato</p>
+</div>
+<div>
+<p class="font-display font-bold text-2xl text-cobalt">-15°C</p>
+<p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Testato in quota</p>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- CATALOG SECTION -->
-  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt mb-2">Archivio Tecnico</p>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
-      </div>
+<!-- CATALOG SECTION -->
+<section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<p id="catalog-badge" class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt mb-2">Archivio Tecnico</p>
+<h2 id="catalog-title" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
+</div>
 
-      <!-- Filter Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-buttons">
-        <button data-cat="tutti" onclick="filterProducts('tutti')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
-        <button data-cat="giacche" onclick="filterProducts('giacche')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Giacche Shell</button>
-        <button data-cat="trail" onclick="filterProducts('trail')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Trail Running</button>
-        <button data-cat="termici" onclick="filterProducts('termici')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Strati Termici</button>
-        <button data-cat="zaini" onclick="filterProducts('zaini')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Zaini</button>
-      </div>
-    </div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-buttons">
+<button data-cat="tutti" onclick="filterProducts('tutti')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
+<button data-cat="giacche" onclick="filterProducts('giacche')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Giacche Shell</button>
+<button data-cat="trail" onclick="filterProducts('trail')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Trail Running</button>
+<button data-cat="termici" onclick="filterProducts('termici')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Strati Termici</button>
+<button data-cat="zaini" onclick="filterProducts('zaini')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Zaini</button>
+</div>
+</div>
 
-    <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated via JS -->
-    </div>
-  </section>
+<div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+</section>
 
-  <!-- TECH FEATURES BANNER -->
-  <section id="tecnologia" class="bg-white border-y border-mist py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
-      <div class="flex gap-4">
-        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-display font-bold text-base text-graphite mb-1">Membrana 3L GlacierShield</h3>
-          <p class="text-sm text-graphite/65 leading-relaxed">Barriera antivento e impermeabile fino a 28.000 mm con traspirabilità ottimizzata per salite ad alta intensità.</p>
-        </div>
-      </div>
-      <div class="flex gap-4">
-        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-display font-bold text-base text-graphite mb-1">Costruzione Ultralight</h3>
-          <p class="text-sm text-graphite/65 leading-relaxed">Ogni cucitura è nastrata a ultrasuoni per ridurre l'ingombro e massimizzare la comprimibilità nello zaino.</p>
-        </div>
-      </div>
-      <div class="flex gap-4">
-        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-display font-bold text-base text-graphite mb-1">Garanzia &amp; Riparazione</h3>
-          <p class="text-sm text-graphite/65 leading-relaxed">Programma di riparazione gratuita per cerniere e nastrature sui capi della linea RUN Glacier Systems.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- TECH FEATURES BANNER -->
+<section id="tecnologia" class="bg-white border-y border-mist py-16">
+<div id="tech-items-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/></svg>
+</div>
+<div>
+<h3 class="font-display font-bold text-base text-graphite mb-1">Membrana 3L GlacierShield</h3>
+<p class="text-sm text-graphite/65 leading-relaxed">Barriera antivento e impermeabile fino a 28.000 mm con traspirabilità ottimizzata per salite ad alta intensità.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+</div>
+<div>
+<h3 class="font-display font-bold text-base text-graphite mb-1">Costruzione Ultralight</h3>
+<p class="text-sm text-graphite/65 leading-relaxed">Ogni cucitura è nastrata a ultrasuoni per ridurre l'ingombro e massimizzare la comprimibilità nello zaino.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+</div>
+<div>
+<h3 class="font-display font-bold text-base text-graphite mb-1">Garanzia &amp; Riparazione</h3>
+<p class="text-sm text-graphite/65 leading-relaxed">Programma di riparazione gratuita per cerniere e nastrature sui capi della linea RUN Glacier Systems.</p>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- FOOTER -->
-  <footer class="bg-graphite text-chalk py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
-      <div class="md:col-span-2">
-        <div class="flex items-center gap-3 mb-4">
-          <img
-            src="logo-run.png"
-            alt="RUN Logo"
-            class="h-9 w-auto object-contain"
-            onerror="this.style.display='none'"
-          />
-          <div>
-            <p class="font-display font-bold text-2xl tracking-tight leading-none">RUN</p>
-            <p class="text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Glacier Systems</p>
-          </div>
-        </div>
-        <p class="text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
-          Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
-        </p>
-        <form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
-          <input id="newsletter-email" type="email" required placeholder="La tua email" class="flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-chalk placeholder-chalk/40 focus:outline-none focus:border-cyanoptic" />
-          <button type="submit" class="bg-cobalt hover:bg-cyanoptic hover:text-graphite text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
-            Iscriviti
-          </button>
-        </form>
-        <p id="newsletter-msg" class="text-xs text-cyanoptic mt-2 hidden">Grazie! Sei iscritto ai prossimi drop RUN.</p>
-      </div>
+<!-- FOOTER -->
+<footer class="bg-graphite text-chalk py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+<div class="md:col-span-2">
+<div class="flex items-center gap-3 mb-4">
+<img
+id="footer-logo-img"
+src="logo-run.png"
+alt="RUN Logo"
+class="h-9 w-auto object-contain"
+onerror="this.style.display='none'"
+/>
+<div>
+<p id="footer-brand-name" class="font-display font-bold text-2xl tracking-tight leading-none">RUN</p>
+<p id="footer-brand-sub" class="text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Glacier Systems</p>
+</div>
+</div>
+<p class="text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
+Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
+</p>
+<form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
+<input id="newsletter-email" type="email" required placeholder="La tua email" class="flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-chalk placeholder-chalk/40 focus:outline-none focus:border-cyanoptic" />
+<button type="submit" class="bg-cobalt hover:bg-cyanoptic hover:text-graphite text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
+Iscriviti
+</button>
+</form>
+<p id="newsletter-msg" class="text-xs text-cyanoptic mt-2 hidden">Grazie! Sei iscritto ai prossimi drop RUN.</p>
+</div>
 
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
-        <ul class="space-y-2.5 text-sm text-chalk/75">
-          <li><a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cyanoptic transition-colors">Giacche Shell</a></li>
-          <li><a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cyanoptic transition-colors">Trail Running</a></li>
-          <li><a href="#catalogo" onclick="filterProducts('termici')" class="hover:text-cyanoptic transition-colors">Strati Termici</a></li>
-          <li><a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cyanoptic transition-colors">Zaini &amp; Gear</a></li>
-        </ul>
-      </div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
+<ul class="space-y-2.5 text-sm text-chalk/75">
+<li><a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cyanoptic transition-colors">Giacche Shell</a></li>
+<li><a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cyanoptic transition-colors">Trail Running</a></li>
+<li><a href="#catalogo" onclick="filterProducts('termici')" class="hover:text-cyanoptic transition-colors">Strati Termici</a></li>
+<li><a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cyanoptic transition-colors">Zaini &amp; Gear</a></li>
+</ul>
+</div>
 
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
-        <ul class="space-y-2.5 text-sm text-chalk/75">
-          <li><a href="#" class="hover:text-cyanoptic transition-colors">Spedizioni &amp; Resi</a></li>
-          <li><a href="#" class="hover:text-cyanoptic transition-colors">Guida alle taglie</a></li>
-          <li><a href="#" class="hover:text-cyanoptic transition-colors">Cura dei capi 3L</a></li>
-          <li><a href="#" class="hover:text-cyanoptic transition-colors">Contatti</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-chalk/40 gap-4">
-      <p>© 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
-      <p>Milano / Dolomiti</p>
-    </div>
-  </footer>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
+<ul class="space-y-2.5 text-sm text-chalk/75">
+<li><a href="#" class="hover:text-cyanoptic transition-colors">Spedizioni &amp; Resi</a></li>
+<li><a href="#" class="hover:text-cyanoptic transition-colors">Guida alle taglie</a></li>
+<li><a href="#" class="hover:text-cyanoptic transition-colors">Cura dei capi 3L</a></li>
+<li><a href="#" class="hover:text-cyanoptic transition-colors">Contatti</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-chalk/40 gap-4">
+<p>©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
+<p>Milano / Dolomiti</p>
+</div>
+</footer>
 
-  <!-- QUICK VIEW MODAL -->
-  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/60 backdrop-blur-sm p-4">
-    <div class="bg-chalk rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-mist relative grid grid-cols-1 md:grid-cols-2">
-      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
+<!-- QUICK VIEW MODAL -->
+<div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/60 backdrop-blur-sm p-4">
+<div class="bg-chalk rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-mist relative grid grid-cols-1 md:grid-cols-2">
+<button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
 
-      <div id="qv-visual" class="bg-mist/40 flex items-center justify-center p-8 min-h-[260px]"></div>
+<div id="qv-visual" class="bg-mist/40 flex items-center justify-center p-8 min-h-[260px] overflow-hidden"></div>
 
-      <div class="p-6 flex flex-col justify-between">
-        <div>
-          <span id="qv-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-full mb-3"></span>
-          <h3 id="qv-name" class="font-display font-bold text-2xl text-graphite leading-tight"></h3>
-          <p id="qv-price" class="font-display font-semibold text-lg text-graphite/80 mt-1 mb-3"></p>
-          <p id="qv-desc" class="text-xs text-graphite/65 leading-relaxed mb-5"></p>
+<div class="p-6 flex flex-col justify-between">
+<div>
+<span id="qv-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-full mb-3"></span>
+<h3 id="qv-name" class="font-display font-bold text-2xl text-graphite leading-tight"></h3>
+<p id="qv-price" class="font-display font-semibold text-lg text-graphite/80 mt-1 mb-3"></p>
+<p id="qv-desc" class="text-xs text-graphite/65 leading-relaxed mb-5"></p>
 
-          <!-- Color Picker -->
-          <div class="mb-4">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Colore</p>
-            <div id="qv-colors" class="flex items-center gap-2"></div>
-          </div>
+<div class="mb-4">
+<p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Colore</p>
+<div id="qv-colors" class="flex flex-wrap items-center gap-2"></div>
+</div>
 
-          <!-- Size Picker -->
-          <div class="mb-6">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Taglia</p>
-            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
+<div class="mb-6">
+<p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Taglia</p>
+<div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+</div>
+</div>
 
-        <button onclick="addSelectedToCart()" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors">
-          Aggiungi al carrello
-        </button>
-      </div>
-    </div>
-  </div>
+<button onclick="addSelectedToCart()" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors">
+Aggiungi al carrello
+</button>
+</div>
+</div>
+</div>
 
-  <!-- CART DRAWER -->
-  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-graphite/50 backdrop-blur-sm hidden"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-chalk border-l border-mist shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-5 border-b border-mist flex items-center justify-between">
-      <h3 class="font-display font-bold text-lg text-graphite">Il tuo carrello</h3>
-      <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-mist/60 text-graphite">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
+<!-- CART DRAWER -->
+<div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-graphite/50 backdrop-blur-sm hidden"></div>
+<aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-chalk border-l border-mist shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+<div class="p-5 border-b border-mist flex items-center justify-between">
+<h3 class="font-display font-bold text-lg text-graphite">Il tuo carrello</h3>
+<button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-mist/60 text-graphite">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
 
-    <!-- Free Shipping Progress -->
-    <div class="px-5 py-3 bg-white border-b border-mist">
-      <p id="shipping-text" class="text-xs text-graphite/75 mb-2">Aggiungi <strong>150€</strong> per la spedizione gratuita.</p>
-      <div class="w-full h-1.5 bg-mist rounded-full overflow-hidden">
-        <div id="shipping-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
-      </div>
-    </div>
+<div class="px-5 py-3 bg-white border-b border-mist">
+<p id="shipping-text" class="text-xs text-graphite/75 mb-2">Aggiungi <strong>150€</strong> per la spedizione gratuita.</p>
+<div class="w-full h-1.5 bg-mist rounded-full overflow-hidden">
+<div id="shipping-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
+</div>
+</div>
 
-    <!-- Cart Items -->
-    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
-      <p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>
-    </div>
+<div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>
+</div>
 
-    <!-- Cart Footer -->
-    <div class="p-5 border-t border-mist bg-white">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-xs font-semibold uppercase tracking-wider text-graphite/60">Subtotale</span>
-        <span id="cart-subtotal" class="font-display font-bold text-xl text-graphite">0,00 €</span>
-      </div>
-      <button onclick="checkout()" class="w-full bg-graphite text-chalk py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-cobalt transition-colors">
-        Procedi al checkout
-      </button>
-    </div>
-  </aside>
+<div class="p-5 border-t border-mist bg-white">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-graphite/60">Subtotale</span>
+<span id="cart-subtotal" class="font-display font-bold text-xl text-graphite">0,00 €</span>
+</div>
+<button onclick="checkout()" class="w-full bg-graphite text-chalk py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-cobalt transition-colors">
+Procedi al checkout
+</button>
+</div>
+</aside>
 
-  <script>
-    const products = [
-      {
-        id: 1,
-        name: "Apex 3L Shell Jacket",
-        category: "giacche",
-        tag: "GlacierShield 28K",
-        price: 349,
-        desc: "Guscio alpino 3 strati ultraleggero con cerniere YKK AquaGuard e cappuccio compatibile con casco.",
-        colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 2,
-        name: "Nordic Anorak Pro",
-        category: "giacche",
-        tag: "Antivento",
-        price: 279,
-        desc: "Anorak tecnico mezza zip con tasca frontale a marsupio impermeabile e ventilazione sottoascellare.",
-        colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 3,
-        name: "Velocity Trail Shoe V2",
-        category: "trail",
-        tag: "Suola Grip+",
-        price: 169,
-        desc: "Scarpa da trail running reattiva con piastra stabilizzante e tasselli da 5 mm per fango e roccia.",
-        colors: [{ name: "Gesso / Cobalto", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
-        sizes: ["40", "41", "42", "43", "44", "45"]
-      },
-      {
-        id: 4,
-        name: "Ridge Run Shorts 5\"",
-        category: "trail",
-        tag: "Ultralight 95g",
-        price: 79,
-        desc: "Pantaloncini tecnici a doppia costruzione con slip integrato e tasca posteriore per gel e smartphone.",
-        colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 5,
-        name: "Glacier Merino Midlayer",
-        category: "termici",
-        tag: "Termoregolante",
-        price: 139,
-        desc: "Secondo strato ibrido in lana merino e pannelli anti-abrasione sulle spalle. Calore costante senza sudore.",
-        colors: [{ name: "Nebbia", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 6,
-        name: "ThermoGrid Fleece Zip",
-        category: "termici",
-        tag: "Traspirante",
-        price: 119,
-        desc: "Pile tecnico a griglia interna per intrappolare l'aria calda e favorire la rapida asciugatura in salita.",
-        colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Gesso", hex: "#F6F7F4" }],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 7,
-        name: "Summit Pack 24L",
-        category: "zaini",
-        tag: "Ripstop 100%",
-        price: 149,
-        desc: "Zaino tecnico da giornata con schienale traspirante, porta bastoncini e tasca per sacca idrica.",
-        colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Grafite", hex: "#16191D" }],
-        sizes: ["Unica"]
-      },
-      {
-        id: 8,
-        name: "FastPack Vest 12L",
-        category: "zaini",
-        tag: "Ultra Trail",
-        price: 129,
-        desc: "Gilet da trail running aderente con due flask da 500 ml inclusi e accesso rapido agli accessori.",
-        colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
-        sizes: ["S/M", "L/XL"]
-      }
-    ];
+<!-- PIN MODAL (3 CLIC SUL LOGO) -->
+<div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/75 backdrop-blur-sm p-4">
+<div class="bg-white rounded-2xl max-w-xs w-full p-6 border border-mist shadow-2xl text-center">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-cobalt mb-1">RUN Database Control</p>
+<h3 class="font-display font-bold text-xl text-graphite mb-4">Inserisci Password</h3>
+<input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+onkeydown="if(event.key==='Enter') verifyAdminPin()"
+class="w-full text-center tracking-[0.5em] text-xl font-bold border border-mist rounded-xl py-3 mb-3 focus:outline-none focus:border-cobalt" />
+<p id="pin-error" class="text-xs text-red-600 mb-3 hidden">Password errata.</p>
+<div class="flex gap-2">
+<button onclick="closePinModal()" class="flex-1 py-2.5 rounded-full border border-mist text-xs font-bold uppercase text-graphite">Annulla</button>
+<button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold uppercase">Entra</button>
+</div>
+</div>
+</div>
 
-    let cart = [];
-    let currentFilter = 'tutti';
-    let searchQuery = '';
-    let activeProduct = null;
-    let selectedColor = '';
-    let selectedSize = '';
+<!-- ADMIN DATABASE STUDIO MODAL -->
+<div id="admin-modal" class="fixed inset-0 z-50 hidden bg-graphite/80 backdrop-blur-sm overflow-y-auto p-2 sm:p-6">
+<div class="max-w-4xl mx-auto bg-chalk rounded-2xl border border-mist shadow-2xl overflow-hidden my-4">
+<!-- Header -->
+<div class="bg-graphite text-chalk px-6 py-4 flex items-center justify-between">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] text-cyanoptic font-bold">Supabase Live Studio</span>
+<h2 class="font-display font-bold text-lg">Gestione Sito &amp; Database</h2>
+</div>
+<div class="flex items-center gap-3">
+<span id="db-status-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-cyanoptic">Connesso</span>
+<button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-cobalt flex items-center justify-center text-white">✕</button>
+</div>
+</div>
 
-    function getProductIcon(cat) {
-      if (cat === 'giacche') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
-      if (cat === 'trail') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15h18"/></svg>`;
-      if (cat === 'termici') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
-      return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
-    }
+<!-- Tabs -->
+<div class="flex border-b border-mist bg-white px-4 overflow-x-auto no-scrollbar">
+<button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt shrink-0">Catalogo Prodotti</button>
+<button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Testi &amp; Hero</button>
+<button onclick="switchAdminTab('theme')" id="tab-btn-theme" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Colori &amp; Logo</button>
+<button onclick="switchAdminTab('promo')" id="tab-btn-promo" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Promozioni</button>
+<button onclick="switchAdminTab('media')" id="tab-btn-media" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Carica Immagini</button>
+</div>
 
-    function renderProducts() {
-      const grid = document.getElementById('product-grid');
-      const filtered = products.filter(p => {
-        const matchCat = currentFilter === 'tutti' || p.category === currentFilter;
-        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            p.tag.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchSearch;
-      });
+<!-- Tab Contents -->
+<div class="p-6 space-y-6">
+<!-- TAB 1: PRODUCTS -->
+<div id="admin-tab-products" class="space-y-6">
+<div class="bg-white p-5 rounded-xl border border-mist space-y-4">
+<h3 class="font-display font-bold text-base text-graphite" id="prod-form-title">Aggiungi Nuovo Prodotto</h3>
+<input type="hidden" id="edit-prod-id" />
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input id="edit-prod-name" type="text" placeholder="Nome prodotto (es. Apex 3L Shell)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+<select id="edit-prod-cat" class="border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+<option value="giacche">Giacche Shell</option>
+<option value="trail">Trail Running</option>
+<option value="termici">Strati Termici</option>
+<option value="zaini">Zaini</option>
+</select>
+<input id="edit-prod-tag" type="text" placeholder="Badge / Tag (es. GlacierShield 28K)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+<input id="edit-prod-price" type="number" placeholder="Prezzo € (es. 299)" class="border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<textarea id="edit-prod-desc" rows="2" placeholder="Descrizione breve..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">URL Immagine o Carica File</label>
+<div class="flex gap-2">
+<input id="edit-prod-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+<label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">
+Upload
+<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'edit-prod-img')" />
+</label>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Taglie (separate da virgola)</label>
+<input id="edit-prod-sizes" type="text" value="S, M, L, XL" class="w-full border border-mist rounded-lg px-3 py-2 text-xs" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colori (formato: Nome:#Hex, es. Gesso:#E8EAE6, Cobalto:#2537FF)</label>
+<input id="edit-prod-colors" type="text" value="Grafite:#16191D, Cobalto:#2537FF" class="w-full border border-mist rounded-lg px-3 py-2 text-xs" />
+</div>
+<div class="flex gap-2">
+<button onclick="saveProductToDB()" class="bg-cobalt text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-graphite">Salva Prodotto nel DB</button>
+<button onclick="resetProductForm()" class="border border-mist px-4 py-2.5 rounded-full text-xs font-bold uppercase text-graphite/70">Pulisci</button>
+</div>
+</div>
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato per questa ricerca.</p>`;
-        return;
-      }
+<div class="bg-white p-5 rounded-xl border border-mist">
+<h3 class="font-display font-bold text-base text-graphite mb-3">Prodotti nel Database</h3>
+<div id="admin-products-list" class="divide-y divide-mist"></div>
+</div>
+</div>
 
-      grid.innerHTML = filtered.map(p => `
-        <article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
-          <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
-            <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white border border-mist text-graphite px-2.5 py-1 rounded-full">${p.tag}</span>
-            <div class="transform group-hover:scale-110 transition-transform duration-300">
-              ${getProductIcon(p.category)}
-            </div>
-            <span class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-cobalt text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
-              Quick View
-            </span>
-          </div>
-          <div class="p-4 flex flex-col gap-2">
-            <div class="flex items-start justify-between gap-2">
-              <h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-display font-bold text-base text-graphite group-hover:text-cobalt transition-colors leading-snug">${p.name}</h3>
-              <span class="font-display font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
-            </div>
-            <div class="flex items-center justify-between pt-2">
-              <div class="flex items-center gap-1.5">
-                ${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}
-              </div>
-              <button onclick="openQuickView(${p.id})" class="text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">
-                Scegli taglia +
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
+<!-- TAB 2: SECTIONS & TEXTS -->
+<div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
+<h3 class="font-display font-bold text-base text-graphite">Modifica Hero &amp; Titoli</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Badge Hero</label>
+<input id="adm-hero-badge" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label>
+<input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Riga 1</label>
+<input id="adm-hero-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Evidenziato</label>
+<input id="adm-hero-highlight" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Hero</label>
+<textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto 1</label>
+<input id="adm-hero-btn1" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto 2</label>
+<input id="adm-hero-btn2" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero (opzionale)</label>
+<div class="flex gap-2">
+<input id="adm-hero-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+<label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+Upload
+<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-hero-img')" />
+</label>
+</div>
+</div>
+<button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Testi nel DB</button>
+</div>
 
-    function filterProducts(cat) {
-      currentFilter = cat;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.classList.add('bg-graphite', 'text-chalk');
-          btn.classList.remove('border', 'border-mist', 'text-graphite');
-        } else {
-          btn.classList.remove('bg-graphite', 'text-chalk');
-          btn.classList.add('border', 'border-mist', 'text-graphite');
-        }
-      });
-      renderProducts();
-    }
+<!-- TAB 3: THEME & LOGO -->
+<div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
+<h3 class="font-display font-bold text-base text-graphite">Colori Globali &amp; Logo</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label>
+<input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label>
+<input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL (o carica nuovo file)</label>
+<div class="flex gap-2">
+<input id="adm-logo-url" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+<label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+Carica Logo
+<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-logo-url')" />
+</label>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+<div>
+<label class="block text-[10px] font-bold uppercase mb-1">Sfondo (Chalk)</label>
+<input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" />
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase mb-1">Testo (Graphite)</label>
+<input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" />
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase mb-1">Bordi (Mist)</label>
+<input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" />
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase mb-1">Primario (Cobalt)</label>
+<input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" />
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase mb-1">Accento (Cyan)</label>
+<input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" />
+</div>
+</div>
+<button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori &amp; Logo</button>
+</div>
 
-    function toggleSearch() {
-      const bar = document.getElementById('search-bar');
-      bar.classList.toggle('hidden');
-      if (!bar.classList.contains('hidden')) {
-        document.getElementById('search-input').focus();
-      }
-    }
+<!-- TAB 4: PROMOTIONS -->
+<div id="admin-tab-promo" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
+<h3 class="font-display font-bold text-base text-graphite">Barra Annunci &amp; Spedizione Gratuita</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Barra Annunci</label>
+<input id="adm-promo-text" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Evidenziato (Cyan)</label>
+<input id="adm-promo-high" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Soglia Spedizione Gratuita (€)</label>
+<input id="adm-promo-ship" type="number" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Codice Sconto</label>
+<input id="adm-promo-code" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+</div>
+</div>
+<button onclick="savePromoToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Promozione</button>
+</div>
 
-    function handleSearch(val) {
-      searchQuery = val;
-      renderProducts();
-    }
+<!-- TAB 5: MEDIA GALLERY -->
+<div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
+<h3 class="font-display font-bold text-base text-graphite">Carica Immagini su Supabase Storage</h3>
+<p class="text-xs text-graphite/65">Carica foto prodotti, logo o banner nel bucket <code>site-assets</code> e copia il link pubblico.</p>
+<input type="file" accept="image/*" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
+<div id="uploaded-media-result" class="hidden p-3 bg-chalk rounded-xl border border-mist space-y-2">
+<p class="text-xs font-bold text-cobalt">Immagine caricata! Copia questo link:</p>
+<input id="uploaded-media-url" type="text" readonly onclick="this.select()" class="w-full bg-white border border-mist rounded px-3 py-1.5 text-xs font-mono" />
+</div>
+</div>
+</div>
+</div>
+</div>
 
-    function openQuickView(id) {
-      activeProduct = products.find(p => p.id === id);
-      selectedColor = activeProduct.colors[0].name;
-      selectedSize = activeProduct.sizes[0];
+<script>
+// ==========================================
+// 1. CONFIGURAZIONE SUPABASE
+// ==========================================
+const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-      document.getElementById('qv-tag').textContent = activeProduct.tag;
-      document.getElementById('qv-name').textContent = activeProduct.name;
-      document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
-      document.getElementById('qv-desc').textContent = activeProduct.desc;
-      document.getElementById('qv-visual').innerHTML = getProductIcon(activeProduct.category);
+const ADMIN_PIN = '0000';
+let FREE_SHIPPING_THRESHOLD = 150;
+let activePromoId = null;
 
-      renderQuickViewOptions();
-      const modal = document.getElementById('quickview-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+// Dati iniziali di fallback (usati se il DB è ancora vuoto)
+let products = [
+{
+id: 1,
+name: "Apex 3L Shell Jacket",
+category: "giacche",
+tag: "GlacierShield 28K",
+price: 349,
+desc: "Guscio alpino 3 strati ultraleggero con cerniere YKK AquaGuard e cappuccio compatibile con casco.",
+image_url: "",
+colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
+sizes: ["S", "M", "L", "XL"]
+},
+{
+id: 2,
+name: "Nordic Anorak Pro",
+category: "giacche",
+tag: "Antivento",
+price: 279,
+desc: "Anorak tecnico mezza zip con tasca frontale a marsupio impermeabile e ventilazione sottoascellare.",
+image_url: "",
+colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
+sizes: ["S", "M", "L", "XL"]
+},
+{
+id: 3,
+name: "Velocity Trail Shoe V2",
+category: "trail",
+tag: "Suola Grip+",
+price: 169,
+desc: "Scarpa da trail running reattiva con piastra stabilizzante e tasselli da 5 mm per fango e roccia.",
+image_url: "",
+colors: [{ name: "Gesso / Cobalto", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
+sizes: ["40", "41", "42", "43", "44", "45"]
+},
+{
+id: 4,
+name: "Ridge Run Shorts 5\"",
+category: "trail",
+tag: "Ultralight 95g",
+price: 79,
+desc: "Pantaloncini tecnici a doppia costruzione con slip integrato e tasca posteriore per gel e smartphone.",
+image_url: "",
+colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
+sizes: ["S", "M", "L", "XL"]
+},
+{
+id: 5,
+name: "Glacier Merino Midlayer",
+category: "termici",
+tag: "Termoregolante",
+price: 139,
+desc: "Secondo strato ibrido in lana merino e pannelli anti-abrasione sulle spalle. Calore costante senza sudore.",
+image_url: "",
+colors: [{ name: "Nebbia", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
+sizes: ["S", "M", "L", "XL"]
+},
+{
+id: 6,
+name: "ThermoGrid Fleece Zip",
+category: "termici",
+tag: "Traspirante",
+price: 119,
+desc: "Pile tecnico a griglia interna per intrappolare l'aria calda e favorire la rapida asciugatura in salita.",
+image_url: "",
+colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Gesso", hex: "#F6F7F4" }],
+sizes: ["S", "M", "L", "XL"]
+},
+{
+id: 7,
+name: "Summit Pack 24L",
+category: "zaini",
+tag: "Ripstop 100%",
+price: 149,
+desc: "Zaino tecnico da giornata con schienale traspirante, porta bastoncini e tasca per sacca idrica.",
+image_url: "",
+colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Grafite", hex: "#16191D" }],
+sizes: ["Unica"]
+},
+{
+id: 8,
+name: "FastPack Vest 12L",
+category: "zaini",
+tag: "Ultra Trail",
+price: 129,
+desc: "Gilet da trail running aderente con due flask da 500 ml inclusi e accesso rapido agli accessori.",
+image_url: "",
+colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
+sizes: ["S/M", "L/XL"]
+}
+];
 
-    function renderQuickViewOptions() {
-      document.getElementById('qv-colors').innerHTML = activeProduct.colors.map(c => `
-        <button onclick="selectedColor='${c.name}'; renderQuickViewOptions()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${selectedColor === c.name ? 'border-cobalt bg-cobalt/10 text-cobalt font-semibold' : 'border-mist text-graphite/70'}">
-          <span class="w-3 h-3 rounded-full border border-graphite/20" style="background:${c.hex}"></span>
-          ${c.name}
-        </button>
-      `).join('');
+let cart = JSON.parse(localStorage.getItem('run_glacier_cart') || '[]');
+let currentFilter = 'tutti';
+let searchQuery = '';
+let activeProduct = null;
+let selectedColor = '';
+let selectedSize = '';
 
-      document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `
-        <button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">
-          ${s}
-        </button>
-      `).join('');
-    }
+// ==========================================
+// 2. TRIPLO CLIC SUL LOGO + PASSWORD 0000
+// ==========================================
+let logoClickCount = 0;
+let logoClickTimer = null;
 
-    function closeQuickView() {
-      const modal = document.getElementById('quickview-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+function handleLogoTripleClick(e) {
+e.preventDefault();
+logoClickCount++;
+clearTimeout(logoClickTimer);
 
-    function addSelectedToCart() {
-      const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          id: activeProduct.id,
-          name: activeProduct.name,
-          price: activeProduct.price,
-          color: selectedColor,
-          size: selectedSize,
-          category: activeProduct.category,
-          qty: 1
-        });
-      }
-      closeQuickView();
-      renderCart();
-      toggleCart(true);
-    }
+if (logoClickCount >= 3) {
+logoClickCount = 0;
+openPinModal();
+return;
+}
+logoClickTimer = setTimeout(() => {
+logoClickCount = 0;
+}, 650);
+}
 
-    function updateQty(key, delta) {
-      const item = cart.find(i => i.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.key !== key);
-      }
-      renderCart();
-    }
+function openPinModal() {
+const modal = document.getElementById('pin-modal');
+const input = document.getElementById('admin-pin-input');
+document.getElementById('pin-error').classList.add('hidden');
+input.value = '';
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+setTimeout(() => input.focus(), 50);
+}
 
-    function renderCart() {
-      const badge = document.getElementById('cart-badge');
-      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
-      badge.textContent = totalItems;
+function closePinModal() {
+const modal = document.getElementById('pin-modal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
 
-      const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
-      document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
+function verifyAdminPin() {
+const val = document.getElementById('admin-pin-input').value.trim();
+if (val === ADMIN_PIN) {
+closePinModal();
+openAdminPanel();
+} else {
+document.getElementById('pin-error').classList.remove('hidden');
+}
+}
 
-      // Free shipping bar (150€)
-      const pct = Math.min((subtotal / 150) * 100, 100);
-      document.getElementById('shipping-bar').style.width = `${pct}%`;
-      const shipText = document.getElementById('shipping-text');
-      if (subtotal >= 150) {
-        shipText.innerHTML = `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`;
-      } else {
-        shipText.innerHTML = `Aggiungi <strong>${(150 - subtotal).toFixed(0)}€</strong> per la spedizione gratuita.`;
-      }
+function openAdminPanel() {
+populateAdminForms();
+document.getElementById('admin-modal').classList.remove('hidden');
+}
 
-      const container = document.getElementById('cart-items');
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`;
-        return;
-      }
+function closeAdminPanel() {
+document.getElementById('admin-modal').classList.add('hidden');
+}
 
-      container.innerHTML = cart.map(item => `
-        <div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
-          <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0">
-            <span class="scale-50">${getProductIcon(item.category)}</span>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4>
-              <button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button>
-            </div>
-            <p class="text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center border border-mist rounded-full">
-                <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button>
-                <span class="text-xs font-semibold px-2">${item.qty}</span>
-                <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button>
-              </div>
-              <span class="text-sm font-bold text-graphite">${item.price * item.qty} €</span>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
+function switchAdminTab(tab) {
+['products', 'sections', 'theme', 'promo', 'media'].forEach(t => {
+document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+const btn = document.getElementById(`tab-btn-${t}`);
+if (t === tab) {
+btn.classList.add('border-cobalt', 'text-cobalt');
+btn.classList.remove('border-transparent', 'text-graphite/60');
+} else {
+btn.classList.remove('border-cobalt', 'text-cobalt');
+btn.classList.add('border-transparent', 'text-graphite/60');
+}
+});
+}
 
-    function toggleCart(open) {
-      const drawer = document.getElementById('cart-drawer');
-      const overlay = document.getElementById('cart-overlay');
-      if (open) {
-        overlay.classList.remove('hidden');
-        drawer.classList.remove('translate-x-full');
-      } else {
-        overlay.classList.add('hidden');
-        drawer.classList.add('translate-x-full');
-      }
-    }
+// ==========================================
+// 3. SINCRONIZZAZIONE LETTURA DA SUPABASE
+// ==========================================
+async function loadAllFromSupabase() {
+try {
+// A. Tema e Colori
+const { data: theme } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
+if (theme) {
+document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
+document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
+document.documentElement.style.setProperty('--color-mist', theme.color_mist);
+document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
+document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
 
-    function checkout() {
-      if (cart.length === 0) return;
-      alert("Grazie per l'ordine su RUN! (Demo frontend: nessun addebito effettuato.)");
-      cart = [];
-      renderCart();
-      toggleCart(false);
-    }
+document.getElementById('nav-brand-name').textContent = theme.brand_name;
+document.getElementById('nav-brand-sub').textContent = theme.brand_subtitle;
+document.getElementById('footer-brand-name').textContent = theme.brand_name;
+document.getElementById('footer-brand-sub').textContent = theme.brand_subtitle;
 
-    function subscribeNewsletter(e) {
-      e.preventDefault();
-      document.getElementById('newsletter-email').value = '';
-      document.getElementById('newsletter-msg').classList.remove('hidden');
-    }
+if (theme.logo_url) {
+const navLogo = document.getElementById('nav-logo-img');
+const footLogo = document.getElementById('footer-logo-img');
+navLogo.src = theme.logo_url;
+footLogo.src = theme.logo_url;
+navLogo.style.display = 'block';
+footLogo.style.display = 'block';
+}
+}
 
-    renderProducts();
-  </script>
+// B. Sezioni (Hero & Catalogo)
+const { data: sections } = await sb.from('site_sections').select('*');
+if (sections && sections.length) {
+const hero = sections.find(s => s.section_key === 'hero');
+if (hero) {
+if (hero.badge_text) document.getElementById('hero-badge').textContent = hero.badge_text;
+if (hero.title) document.getElementById('hero-title').textContent = hero.title;
+if (hero.highlight_text) document.getElementById('hero-highlight').textContent = hero.highlight_text;
+if (hero.subtitle) document.getElementById('hero-subtitle').textContent = hero.subtitle;
+if (hero.primary_btn_label) document.getElementById('hero-btn-1').textContent = hero.primary_btn_label;
+if (hero.secondary_btn_label) document.getElementById('hero-btn-2').textContent = hero.secondary_btn_label;
+if (hero.image_url) {
+const bg = document.getElementById('hero-bg-img');
+bg.src = hero.image_url;
+bg.classList.remove('hidden');
+}
+}
+const catSec = sections.find(s => s.section_key === 'catalog_header');
+if (catSec && catSec.title) {
+document.getElementById('catalog-title').textContent = catSec.title;
+}
+}
+
+// C. Promozioni
+const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
+if (promo) {
+activePromoId = promo.id;
+document.getElementById('promo-text').textContent = promo.announcement_text;
+document.getElementById('promo-highlight').textContent = promo.announcement_highlight || '';
+FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
+renderCart();
+}
+
+// D. Prodotti + Varianti
+const { data: dbProducts, error: prodErr } = await sb
+.from('products')
+.select('*, product_variants(*)')
+.eq('visible', true)
+.order('sort_order', { ascending: true });
+
+if (!prodErr && dbProducts && dbProducts.length > 0) {
+products = dbProducts.map(p => ({
+id: p.id,
+name: p.name,
+category: p.category,
+tag: p.tag || '',
+price: Number(p.price),
+desc: p.description || '',
+image_url: p.image_url || '',
+colors: (p.product_variants && p.product_variants.length)
+? p.product_variants.map(v => ({ name: v.color_name, hex: v.color_hex }))
+: [{ name: 'Grafite', hex: '#16191D' }],
+sizes: (p.product_variants && p.product_variants[0]?.sizes) || ['S', 'M', 'L', 'XL']
+}));
+renderProducts();
+}
+} catch (err) {
+console.warn('Modalità fallback locale attiva:', err);
+}
+}
+
+// ==========================================
+// 4. SCRITTURA E UPLOAD SU SUPABASE (ADMIN)
+// ==========================================
+function populateAdminForms() {
+// Popola lista prodotti
+const list = document.getElementById('admin-products-list');
+list.innerHTML = products.map(p => `
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-display font-bold text-sm text-graphite truncate">${p.name} <span class="text-cobalt">(${p.price}€)</span></p>
+<p class="text-[11px] text-graphite/55 uppercase">${p.category} • ${p.tag}</p>
+</div>
+<div class="flex gap-2 shrink-0">
+<button onclick="editProductInForm(${p.id})" class="px-3 py-1 rounded-full border border-mist text-xs font-bold hover:border-cobalt">Modifica</button>
+<button onclick="deleteProductFromDB(${p.id})" class="px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-white">Elimina</button>
+</div>
+</div>
+`).join('');
+
+// Popola campi testi e tema correnti
+document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
+document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent.trim();
+document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent.trim();
+document.getElementById('adm-hero-subtitle').value = document.getElementById('hero-subtitle').textContent.trim();
+document.getElementById('adm-hero-btn1').value = document.getElementById('hero-btn-1').textContent.trim();
+document.getElementById('adm-hero-btn2').value = document.getElementById('hero-btn-2').textContent.trim();
+document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent.trim();
+document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
+
+document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent.trim();
+document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent.trim();
+document.getElementById('adm-logo-url').value = document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png';
+
+const styles = getComputedStyle(document.documentElement);
+document.getElementById('adm-col-chalk').value = styles.getPropertyValue('--color-chalk').trim() || '#F6F7F4';
+document.getElementById('adm-col-graphite').value = styles.getPropertyValue('--color-graphite').trim() || '#16191D';
+document.getElementById('adm-col-mist').value = styles.getPropertyValue('--color-mist').trim() || '#DCE1E6';
+document.getElementById('adm-col-cobalt').value = styles.getPropertyValue('--color-cobalt').trim() || '#2537FF';
+document.getElementById('adm-col-cyan').value = styles.getPropertyValue('--color-cyanoptic').trim() || '#00E5FF';
+
+document.getElementById('adm-promo-text').value = document.getElementById('promo-text').textContent.trim();
+document.getElementById('adm-promo-high').value = document.getElementById('promo-highlight').textContent.trim();
+document.getElementById('adm-promo-ship').value = FREE_SHIPPING_THRESHOLD;
+}
+
+function editProductInForm(id) {
+const p = products.find(x => x.id === id);
+if (!p) return;
+document.getElementById('prod-form-title').textContent = `Modifica: ${p.name}`;
+document.getElementById('edit-prod-id').value = p.id;
+document.getElementById('edit-prod-name').value = p.name;
+document.getElementById('edit-prod-cat').value = p.category;
+document.getElementById('edit-prod-tag').value = p.tag;
+document.getElementById('edit-prod-price').value = p.price;
+document.getElementById('edit-prod-desc').value = p.desc;
+document.getElementById('edit-prod-img').value = p.image_url || '';
+document.getElementById('edit-prod-sizes').value = p.sizes.join(', ');
+document.getElementById('edit-prod-colors').value = p.colors.map(c => `${c.name}:${c.hex}`).join(', ');
+}
+
+function resetProductForm() {
+document.getElementById('prod-form-title').textContent = 'Aggiungi Nuovo Prodotto';
+document.getElementById('edit-prod-id').value = '';
+document.getElementById('edit-prod-name').value = '';
+document.getElementById('edit-prod-tag').value = '';
+document.getElementById('edit-prod-price').value = '';
+document.getElementById('edit-prod-desc').value = '';
+document.getElementById('edit-prod-img').value = '';
+}
+
+async function saveProductToDB() {
+const idVal = document.getElementById('edit-prod-id').value;
+const payload = {
+name: document.getElementById('edit-prod-name').value.trim(),
+category: document.getElementById('edit-prod-cat').value,
+tag: document.getElementById('edit-prod-tag').value.trim(),
+price: Number(document.getElementById('edit-prod-price').value),
+description: document.getElementById('edit-prod-desc').value.trim(),
+image_url: document.getElementById('edit-prod-img').value.trim(),
+visible: true
+};
+
+if (!payload.name || !payload.price) {
+alert('Inserisci almeno nome e prezzo del prodotto.');
+return;
+}
+
+const sizesArr = document.getElementById('edit-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
+const colorsArr = document.getElementById('edit-prod-colors').value.split(',').map(pair => {
+const [name, hex] = pair.split(':').map(x => x.trim());
+return { name: name || 'Standard', hex: hex || '#16191D' };
+});
+
+let productId = idVal ? Number(idVal) : null;
+
+if (productId) {
+const { error } = await sb.from('products').update(payload).eq('id', productId);
+if (error) return alert('Errore salvataggio Supabase: ' + error.message);
+await sb.from('product_variants').delete().eq('product_id', productId);
+} else {
+const { data, error } = await sb.from('products').insert(payload).select().single();
+if (error) return alert('Errore inserimento Supabase: ' + error.message);
+productId = data.id;
+}
+
+const variantsPayload = colorsArr.map(c => ({
+product_id: productId,
+color_name: c.name,
+color_hex: c.hex,
+sizes: sizesArr.length ? sizesArr : ['Unica']
+}));
+await sb.from('product_variants').insert(variantsPayload);
+
+resetProductForm();
+await loadAllFromSupabase();
+populateAdminForms();
+alert('Prodotto salvato nel database!');
+}
+
+async function deleteProductFromDB(id) {
+if (!confirm('Eliminare definitivamente questo prodotto dal database?')) return;
+const { error } = await sb.from('products').delete().eq('id', id);
+if (error) return alert('Errore eliminazione: ' + error.message);
+products = products.filter(p => p.id !== id);
+renderProducts();
+populateAdminForms();
+}
+
+async function saveSectionsToDB() {
+const heroPayload = {
+section_key: 'hero',
+badge_text: document.getElementById('adm-hero-badge').value,
+title: document.getElementById('adm-hero-title').value,
+highlight_text: document.getElementById('adm-hero-highlight').value,
+subtitle: document.getElementById('adm-hero-subtitle').value,
+primary_btn_label: document.getElementById('adm-hero-btn1').value,
+secondary_btn_label: document.getElementById('adm-hero-btn2').value,
+image_url: document.getElementById('adm-hero-img').value
+};
+const catPayload = {
+section_key: 'catalog_header',
+title: document.getElementById('adm-cat-title').value
+};
+
+const { error } = await sb.from('site_sections').upsert([heroPayload, catPayload]);
+if (error) return alert('Errore salvataggio testi: ' + error.message);
+await loadAllFromSupabase();
+alert('Testi aggiornati nel database!');
+}
+
+async function saveThemeToDB() {
+const themePayload = {
+id: 1,
+brand_name: document.getElementById('adm-brand-name').value,
+brand_subtitle: document.getElementById('adm-brand-sub').value,
+logo_url: document.getElementById('adm-logo-url').value,
+color_chalk: document.getElementById('adm-col-chalk').value,
+color_graphite: document.getElementById('adm-col-graphite').value,
+color_mist: document.getElementById('adm-col-mist').value,
+color_cobalt: document.getElementById('adm-col-cobalt').value,
+color_cyanoptic: document.getElementById('adm-col-cyan').value
+};
+const { error } = await sb.from('site_theme').upsert(themePayload);
+if (error) return alert('Errore salvataggio tema: ' + error.message);
+await loadAllFromSupabase();
+alert('Colori e logo aggiornati!');
+}
+
+async function savePromoToDB() {
+const promoPayload = {
+active: true,
+announcement_text: document.getElementById('adm-promo-text').value,
+announcement_highlight: document.getElementById('adm-promo-high').value,
+free_shipping_threshold: Number(document.getElementById('adm-promo-ship').value) || 150,
+promo_code: document.getElementById('adm-promo-code').value
+};
+if (activePromoId) promoPayload.id = activePromoId;
+const { error } = await sb.from('promotions').upsert(promoPayload);
+if (error) return alert('Errore salvataggio promo: ' + error.message);
+await loadAllFromSupabase();
+alert('Promozione aggiornata!');
+}
+
+async function uploadFileToSupabaseStorage(file) {
+const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
+const { error } = await sb.storage.from('site-assets').upload(cleanName, file, { upsert: true });
+if (error) {
+alert('Errore upload immagine (verifica bucket site-assets): ' + error.message);
+return null;
+}
+const { data } = sb.storage.from('site-assets').getPublicUrl(cleanName);
+return data.publicUrl;
+}
+
+async function uploadImageToField(inputEl, targetInputId) {
+const file = inputEl.files[0];
+if (!file) return;
+const url = await uploadFileToSupabaseStorage(file);
+if (url) document.getElementById(targetInputId).value = url;
+}
+
+async function uploadStandaloneMedia(inputEl) {
+const file = inputEl.files[0];
+if (!file) return;
+const url = await uploadFileToSupabaseStorage(file);
+if (url) {
+document.getElementById('uploaded-media-url').value = url;
+document.getElementById('uploaded-media-result').classList.remove('hidden');
+}
+}
+
+// ==========================================
+// 5. RENDER CATALOGO, QUICK VIEW & CARRELLO
+// ==========================================
+function getProductIcon(cat) {
+if (cat === 'giacche') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
+if (cat === 'trail') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15h18"/></svg>`;
+if (cat === 'termici') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
+return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
+}
+
+function renderProductMedia(p, isLarge = false) {
+if (p.image_url) {
+return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'}" />`;
+}
+return `<div class="transform group-hover:scale-110 transition-transform duration-300">${getProductIcon(p.category)}</div>`;
+}
+
+function renderProducts() {
+const grid = document.getElementById('product-grid');
+const filtered = products.filter(p => {
+const matchCat = currentFilter === 'tutti' || p.category === currentFilter;
+const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+(p.tag || '').toLowerCase().includes(searchQuery.toLowerCase());
+return matchCat && matchSearch;
+});
+
+if (filtered.length === 0) {
+grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato per questa ricerca.</p>`;
+return;
+}
+
+grid.innerHTML = filtered.map(p => `
+<article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
+<div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
+${p.tag ? `<span class="absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider bg-white border border-mist text-graphite px-2.5 py-1 rounded-full">${p.tag}</span>` : ''}
+${renderProductMedia(p, false)}
+<span class="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-cobalt text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
+Quick View
+</span>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-display font-bold text-base text-graphite group-hover:text-cobalt transition-colors leading-snug">${p.name}</h3>
+<span class="font-display font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-1.5">
+${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}
+</div>
+<button onclick="openQuickView(${p.id})" class="text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">
+Scegli taglia +
+</button>
+</div>
+</div>
+</article>
+`).join('');
+}
+
+function filterProducts(cat) {
+currentFilter = cat;
+document.querySelectorAll('.filter-btn').forEach(btn => {
+if (btn.dataset.cat === cat) {
+btn.classList.add('bg-graphite', 'text-chalk');
+btn.classList.remove('border', 'border-mist', 'text-graphite');
+} else {
+btn.classList.remove('bg-graphite', 'text-chalk');
+btn.classList.add('border', 'border-mist', 'text-graphite');
+}
+});
+renderProducts();
+}
+
+function toggleSearch() {
+const bar = document.getElementById('search-bar');
+bar.classList.toggle('hidden');
+if (!bar.classList.contains('hidden')) document.getElementById('search-input').focus();
+}
+
+function handleSearch(val) {
+searchQuery = val;
+renderProducts();
+}
+
+function openQuickView(id) {
+activeProduct = products.find(p => p.id === id);
+if (!activeProduct) return;
+selectedColor = activeProduct.colors[0].name;
+selectedSize = activeProduct.sizes[0];
+
+document.getElementById('qv-tag').textContent = activeProduct.tag;
+document.getElementById('qv-name').textContent = activeProduct.name;
+document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
+document.getElementById('qv-desc').textContent = activeProduct.desc;
+document.getElementById('qv-visual').innerHTML = renderProductMedia(activeProduct, true);
+
+renderQuickViewOptions();
+const modal = document.getElementById('quickview-modal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+
+function renderQuickViewOptions() {
+document.getElementById('qv-colors').innerHTML = activeProduct.colors.map(c => `
+<button onclick="selectedColor='${c.name}'; renderQuickViewOptions()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${selectedColor === c.name ? 'border-cobalt bg-cobalt/10 text-cobalt font-semibold' : 'border-mist text-graphite/70'}">
+<span class="w-3 h-3 rounded-full border border-graphite/20" style="background:${c.hex}"></span>
+${c.name}
+</button>
+`).join('');
+
+document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `
+<button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">
+${s}
+</button>
+`).join('');
+}
+
+function closeQuickView() {
+const modal = document.getElementById('quickview-modal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+
+function persistCart() {
+localStorage.setItem('run_glacier_cart', JSON.stringify(cart));
+}
+
+function addSelectedToCart() {
+const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
+const existing = cart.find(item => item.key === key);
+if (existing) {
+existing.qty += 1;
+} else {
+cart.push({
+key,
+id: activeProduct.id,
+name: activeProduct.name,
+price: activeProduct.price,
+color: selectedColor,
+size: selectedSize,
+category: activeProduct.category,
+qty: 1
+});
+}
+persistCart();
+closeQuickView();
+renderCart();
+toggleCart(true);
+}
+
+function updateQty(key, delta) {
+const item = cart.find(i => i.key === key);
+if (!item) return;
+item.qty += delta;
+if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+persistCart();
+renderCart();
+}
+
+function renderCart() {
+const badge = document.getElementById('cart-badge');
+badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+
+const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
+
+const pct = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
+document.getElementById('shipping-bar').style.width = `${pct}%`;
+const shipText = document.getElementById('shipping-text');
+if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+shipText.innerHTML = `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`;
+} else {
+shipText.innerHTML = `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(0)}€</strong> per la spedizione gratuita.`;
+}
+
+const container = document.getElementById('cart-items');
+if (cart.length === 0) {
+container.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`;
+return;
+}
+
+container.innerHTML = cart.map(item => `
+<div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
+<div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0">
+<span class="scale-50">${getProductIcon(item.category)}</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4>
+<button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button>
+</div>
+<p class="text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center border border-mist rounded-full">
+<button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button>
+<span class="text-xs font-semibold px-2">${item.qty}</span>
+<button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button>
+</div>
+<span class="text-sm font-bold text-graphite">${item.price * item.qty} €</span>
+</div>
+</div>
+</div>
+`).join('');
+}
+
+function toggleCart(open) {
+const drawer = document.getElementById('cart-drawer');
+const overlay = document.getElementById('cart-overlay');
+if (open) {
+overlay.classList.remove('hidden');
+drawer.classList.remove('translate-x-full');
+} else {
+overlay.classList.add('hidden');
+drawer.classList.add('translate-x-full');
+}
+}
+
+function checkout() {
+if (cart.length === 0) return;
+alert("Grazie per l'ordine su RUN! (Demo frontend: nessun addebito effettuato.)");
+cart = [];
+persistCart();
+renderCart();
+toggleCart(false);
+}
+
+function subscribeNewsletter(e) {
+e.preventDefault();
+document.getElementById('newsletter-email').value = '';
+document.getElementById('newsletter-msg').classList.remove('hidden');
+}
+
+// Avvio iniziale
+renderProducts();
+renderCart();
+loadAllFromSupabase();
+</script>
 </body>
 </html>

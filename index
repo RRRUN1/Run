@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUN — Glacier Systems | Technical Outdoor Apparel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chalk: '#F6F7F4',
+            graphite: '#16191D',
+            mist: '#DCE1E6',
+            cobalt: '#2537FF',
+            cyanoptic: '#00E5FF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F6F7F4;
+      color: #16191D;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(22, 25, 29, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 25, 29, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4">
+    Spedizione gratuita sopra i 150€ &nbsp;•&nbsp; Nuova collezione <span class="text-cyanoptic">Glacier Systems FW26</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-chalk/90 backdrop-blur-md border-b border-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <img
+          src="logo-run.png"
+          alt="RUN Logo"
+          class="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+          style="filter: brightness(0);"
+          onerror="this.style.display='none'"
+        />
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-bold text-xl tracking-tight text-graphite">RUN</span>
+          <span class="text-[9px] tracking-[0.22em] uppercase text-cobalt font-semibold">Glacier Systems</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-graphite/80">
+        <a href="#catalogo" onclick="filterProducts('tutti')" class="hover:text-cobalt transition-colors">Collezione</a>
+        <a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cobalt transition-colors">Giacche</a>
+        <a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cobalt transition-colors">Trail</a>
+        <a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cobalt transition-colors">Zaini</a>
+        <a href="#tecnologia" class="hover:text-cobalt transition-colors">Tecnologia</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Search Toggle -->
+        <button onclick="toggleSearch()" aria-label="Cerca" class="p-2 rounded-full hover:bg-mist/60 transition-colors text-graphite">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-graphite text-chalk px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Carrello</span>
+          <span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div id="search-bar" class="hidden border-t border-mist bg-chalk px-4 sm:px-6 lg:px-8 py-3">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-graphite/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Cerca giacche shell, scarpe da trail, zaini..."
+          class="w-full bg-transparent text-sm text-graphite placeholder-graphite/40 focus:outline-none"
+        />
+        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-graphite/60 hover:text-graphite">Chiudi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden grid-bg border-b border-mist">
+    <!-- Topographic SVG Accent -->
+    <svg class="absolute right-0 top-0 h-full w-full md:w-2/3 pointer-events-none opacity-80" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M800 120C680 140 590 220 520 320C450 420 360 510 210 560" stroke="#DCE1E6" stroke-width="1.5"/>
+      <path d="M800 170C700 190 620 260 560 350C500 440 410 520 280 580" stroke="#DCE1E6" stroke-width="1.5"/>
+      <path d="M800 220C710 245 645 305 595 385C545 465 465 540 350 600" stroke="#2537FF" stroke-width="1.5" stroke-opacity="0.35"/>
+      <path d="M800 275C725 300 675 350 630 420C585 490 520 555 420 600" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.45"/>
+      <circle cx="595" cy="385" r="4" fill="#2537FF"/>
+      <circle cx="520" cy="320" r="3" fill="#16191D"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 border border-mist bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6">
+          <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+          Drop 04 / Alta Quota &amp; Urban Trail
+        </div>
+        <h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.96] text-graphite mb-6">
+          Ingegneria alpina.<br />
+          <span class="text-cobalt">Zero peso superfluo.</span>
+        </h1>
+        <p class="text-graphite/70 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
+          Capi tecnici progettati per muoversi veloci tra creste ghiacciate e asfalto urbano.
+          Tessuti traspiranti 3-strati, cuciture termosaldate e silhouette essenziali.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#catalogo" class="bg-cobalt text-white px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-graphite transition-colors">
+            Esplora il catalogo
+          </a>
+          <a href="#tecnologia" class="border border-graphite/25 text-graphite px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:border-cobalt hover:text-cobalt transition-colors bg-white/50">
+            Scopri i materiali
+          </a>
+        </div>
+      </div>
+
+      <!-- Mini Specs Strip -->
+      <div class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
+        <div>
+          <p class="font-display font-bold text-2xl text-graphite">28K mm</p>
+          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Colonna d'acqua</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-graphite">215 g</p>
+          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Peso medio shell</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-graphite">100%</p>
+          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Nylon riciclato</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-cobalt">-15°C</p>
+          <p class="text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">Testato in quota</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt mb-2">Archivio Tecnico</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-buttons">
+        <button data-cat="tutti" onclick="filterProducts('tutti')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
+        <button data-cat="giacche" onclick="filterProducts('giacche')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Giacche Shell</button>
+        <button data-cat="trail" onclick="filterProducts('trail')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Trail Running</button>
+        <button data-cat="termici" onclick="filterProducts('termici')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Strati Termici</button>
+        <button data-cat="zaini" onclick="filterProducts('zaini')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Zaini</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <!-- TECH FEATURES BANNER -->
+  <section id="tecnologia" class="bg-white border-y border-mist py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="flex gap-4">
+        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-graphite mb-1">Membrana 3L GlacierShield</h3>
+          <p class="text-sm text-graphite/65 leading-relaxed">Barriera antivento e impermeabile fino a 28.000 mm con traspirabilità ottimizzata per salite ad alta intensità.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-graphite mb-1">Costruzione Ultralight</h3>
+          <p class="text-sm text-graphite/65 leading-relaxed">Ogni cucitura è nastrata a ultrasuoni per ridurre l'ingombro e massimizzare la comprimibilità nello zaino.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-10 h-10 rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-graphite mb-1">Garanzia &amp; Riparazione</h3>
+          <p class="text-sm text-graphite/65 leading-relaxed">Programma di riparazione gratuita per cerniere e nastrature sui capi della linea RUN Glacier Systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-graphite text-chalk py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <img
+            src="logo-run.png"
+            alt="RUN Logo"
+            class="h-9 w-auto object-contain"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <p class="font-display font-bold text-2xl tracking-tight leading-none">RUN</p>
+            <p class="text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Glacier Systems</p>
+          </div>
+        </div>
+        <p class="text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
+          Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
+        </p>
+        <form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
+          <input id="newsletter-email" type="email" required placeholder="La tua email" class="flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-chalk placeholder-chalk/40 focus:outline-none focus:border-cyanoptic" />
+          <button type="submit" class="bg-cobalt hover:bg-cyanoptic hover:text-graphite text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
+            Iscriviti
+          </button>
+        </form>
+        <p id="newsletter-msg" class="text-xs text-cyanoptic mt-2 hidden">Grazie! Sei iscritto ai prossimi drop RUN.</p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
+        <ul class="space-y-2.5 text-sm text-chalk/75">
+          <li><a href="#catalogo" onclick="filterProducts('giacche')" class="hover:text-cyanoptic transition-colors">Giacche Shell</a></li>
+          <li><a href="#catalogo" onclick="filterProducts('trail')" class="hover:text-cyanoptic transition-colors">Trail Running</a></li>
+          <li><a href="#catalogo" onclick="filterProducts('termici')" class="hover:text-cyanoptic transition-colors">Strati Termici</a></li>
+          <li><a href="#catalogo" onclick="filterProducts('zaini')" class="hover:text-cyanoptic transition-colors">Zaini &amp; Gear</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
+        <ul class="space-y-2.5 text-sm text-chalk/75">
+          <li><a href="#" class="hover:text-cyanoptic transition-colors">Spedizioni &amp; Resi</a></li>
+          <li><a href="#" class="hover:text-cyanoptic transition-colors">Guida alle taglie</a></li>
+          <li><a href="#" class="hover:text-cyanoptic transition-colors">Cura dei capi 3L</a></li>
+          <li><a href="#" class="hover:text-cyanoptic transition-colors">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-chalk/40 gap-4">
+      <p>© 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
+      <p>Milano / Dolomiti</p>
+    </div>
+  </footer>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/60 backdrop-blur-sm p-4">
+    <div class="bg-chalk rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-mist relative grid grid-cols-1 md:grid-cols-2">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="qv-visual" class="bg-mist/40 flex items-center justify-center p-8 min-h-[260px]"></div>
+
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <span id="qv-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest text-cobalt bg-cobalt/10 px-2.5 py-1 rounded-full mb-3"></span>
+          <h3 id="qv-name" class="font-display font-bold text-2xl text-graphite leading-tight"></h3>
+          <p id="qv-price" class="font-display font-semibold text-lg text-graphite/80 mt-1 mb-3"></p>
+          <p id="qv-desc" class="text-xs text-graphite/65 leading-relaxed mb-5"></p>
+
+          <!-- Color Picker -->
+          <div class="mb-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Colore</p>
+            <div id="qv-colors" class="flex items-center gap-2"></div>
+          </div>
+
+          <!-- Size Picker -->
+          <div class="mb-6">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2">Taglia</p>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button onclick="addSelectedToCart()" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors">
+          Aggiungi al carrello
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-graphite/50 backdrop-blur-sm hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-chalk border-l border-mist shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-mist flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg text-graphite">Il tuo carrello</h3>
+      <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-mist/60 text-graphite">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-5 py-3 bg-white border-b border-mist">
+      <p id="shipping-text" class="text-xs text-graphite/75 mb-2">Aggiungi <strong>150€</strong> per la spedizione gratuita.</p>
+      <div class="w-full h-1.5 bg-mist rounded-full overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="p-5 border-t border-mist bg-white">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-graphite/60">Subtotale</span>
+        <span id="cart-subtotal" class="font-display font-bold text-xl text-graphite">0,00 €</span>
+      </div>
+      <button onclick="checkout()" class="w-full bg-graphite text-chalk py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-cobalt transition-colors">
+        Procedi al checkout
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Apex 3L Shell Jacket",
+        category: "giacche",
+        tag: "GlacierShield 28K",
+        price: 349,
+        desc: "Guscio alpino 3 strati ultraleggero con cerniere YKK AquaGuard e cappuccio compatibile con casco.",
+        colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        name: "Nordic Anorak Pro",
+        category: "giacche",
+        tag: "Antivento",
+        price: 279,
+        desc: "Anorak tecnico mezza zip con tasca frontale a marsupio impermeabile e ventilazione sottoascellare.",
+        colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Grafite", hex: "#16191D" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 3,
+        name: "Velocity Trail Shoe V2",
+        category: "trail",
+        tag: "Suola Grip+",
+        price: 169,
+        desc: "Scarpa da trail running reattiva con piastra stabilizzante e tasselli da 5 mm per fango e roccia.",
+        colors: [{ name: "Gesso / Cobalto", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      },
+      {
+        id: 4,
+        name: "Ridge Run Shorts 5\"",
+        category: "trail",
+        tag: "Ultralight 95g",
+        price: 79,
+        desc: "Pantaloncini tecnici a doppia costruzione con slip integrato e tasca posteriore per gel e smartphone.",
+        colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 5,
+        name: "Glacier Merino Midlayer",
+        category: "termici",
+        tag: "Termoregolante",
+        price: 139,
+        desc: "Secondo strato ibrido in lana merino e pannelli anti-abrasione sulle spalle. Calore costante senza sudore.",
+        colors: [{ name: "Nebbia", hex: "#DCE1E6" }, { name: "Grafite", hex: "#16191D" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 6,
+        name: "ThermoGrid Fleece Zip",
+        category: "termici",
+        tag: "Traspirante",
+        price: 119,
+        desc: "Pile tecnico a griglia interna per intrappolare l'aria calda e favorire la rapida asciugatura in salita.",
+        colors: [{ name: "Cobalto", hex: "#2537FF" }, { name: "Gesso", hex: "#F6F7F4" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 7,
+        name: "Summit Pack 24L",
+        category: "zaini",
+        tag: "Ripstop 100%",
+        price: 149,
+        desc: "Zaino tecnico da giornata con schienale traspirante, porta bastoncini e tasca per sacca idrica.",
+        colors: [{ name: "Gesso", hex: "#E8EAE6" }, { name: "Grafite", hex: "#16191D" }],
+        sizes: ["Unica"]
+      },
+      {
+        id: 8,
+        name: "FastPack Vest 12L",
+        category: "zaini",
+        tag: "Ultra Trail",
+        price: 129,
+        desc: "Gilet da trail running aderente con due flask da 500 ml inclusi e accesso rapido agli accessori.",
+        colors: [{ name: "Grafite", hex: "#16191D" }, { name: "Cobalto", hex: "#2537FF" }],
+        sizes: ["S/M", "L/XL"]
+      }
+    ];
+
+    let cart = [];
+    let currentFilter = 'tutti';
+    let searchQuery = '';
+    let activeProduct = null;
+    let selectedColor = '';
+    let selectedSize = '';
+
+    function getProductIcon(cat) {
+      if (cat === 'giacche') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
+      if (cat === 'trail') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15h18"/></svg>`;
+      if (cat === 'termici') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
+      return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = products.filter(p => {
+        const matchCat = currentFilter === 'tutti' || p.category === currentFilter;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            p.tag.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm">Nessun prodotto trovato per questa ricerca.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
+          <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
+            <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white border border-mist text-graphite px-2.5 py-1 rounded-full">${p.tag}</span>
+            <div class="transform group-hover:scale-110 transition-transform duration-300">
+              ${getProductIcon(p.category)}
+            </div>
+            <span class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-cobalt text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
+              Quick View
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-display font-bold text-base text-graphite group-hover:text-cobalt transition-colors leading-snug">${p.name}</h3>
+              <span class="font-display font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-1.5">
+                ${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}
+              </div>
+              <button onclick="openQuickView(${p.id})" class="text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">
+                Scegli taglia +
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProducts(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-graphite', 'text-chalk');
+          btn.classList.remove('border', 'border-mist', 'text-graphite');
+        } else {
+          btn.classList.remove('bg-graphite', 'text-chalk');
+          btn.classList.add('border', 'border-mist', 'text-graphite');
+        }
+      });
+      renderProducts();
+    }
+
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input').focus();
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    function openQuickView(id) {
+      activeProduct = products.find(p => p.id === id);
+      selectedColor = activeProduct.colors[0].name;
+      selectedSize = activeProduct.sizes[0];
+
+      document.getElementById('qv-tag').textContent = activeProduct.tag;
+      document.getElementById('qv-name').textContent = activeProduct.name;
+      document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
+      document.getElementById('qv-desc').textContent = activeProduct.desc;
+      document.getElementById('qv-visual').innerHTML = getProductIcon(activeProduct.category);
+
+      renderQuickViewOptions();
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderQuickViewOptions() {
+      document.getElementById('qv-colors').innerHTML = activeProduct.colors.map(c => `
+        <button onclick="selectedColor='${c.name}'; renderQuickViewOptions()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${selectedColor === c.name ? 'border-cobalt bg-cobalt/10 text-cobalt font-semibold' : 'border-mist text-graphite/70'}">
+          <span class="w-3 h-3 rounded-full border border-graphite/20" style="background:${c.hex}"></span>
+          ${c.name}
+        </button>
+      `).join('');
+
+      document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `
+        <button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">
+          ${s}
+        </button>
+      `).join('');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addSelectedToCart() {
+      const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: activeProduct.id,
+          name: activeProduct.name,
+          price: activeProduct.price,
+          color: selectedColor,
+          size: selectedSize,
+          category: activeProduct.category,
+          qty: 1
+        });
+      }
+      closeQuickView();
+      renderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      badge.textContent = totalItems;
+
+      const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2).replace('.', ',')} €`;
+
+      // Free shipping bar (150€)
+      const pct = Math.min((subtotal / 150) * 100, 100);
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      const shipText = document.getElementById('shipping-text');
+      if (subtotal >= 150) {
+        shipText.innerHTML = `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>`;
+      } else {
+        shipText.innerHTML = `Aggiungi <strong>${(150 - subtotal).toFixed(0)}€</strong> per la spedizione gratuita.`;
+      }
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12">Il tuo carrello è vuoto.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
+          <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0">
+            <span class="scale-50">${getProductIcon(item.category)}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-display font-bold text-sm text-graphite truncate">${item.name}</h4>
+              <button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button>
+            </div>
+            <p class="text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center border border-mist rounded-full">
+                <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button>
+                <span class="text-xs font-semibold px-2">${item.qty}</span>
+                <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button>
+              </div>
+              <span class="text-sm font-bold text-graphite">${item.price * item.qty} €</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      alert("Grazie per l'ordine su RUN! (Demo frontend: nessun addebito effettuato.)");
+      cart = [];
+      renderCart();
+      toggleCart(false);
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>

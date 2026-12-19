@@ -124,6 +124,16 @@ body {
 
 <!-- HERO SECTION -->
 <section class="relative overflow-hidden grid-bg border-b border-mist">
+  <video
+    id="hero-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+    onerror="handleHeroVideoError()"
+  ></video>
   <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
   <svg class="absolute right-0 top-0 h-full w-full md:w-2/3 pointer-events-none opacity-80" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M800 120C680 140 590 220 520 320C450 420 360 510 210 560" stroke="#DCE1E6" stroke-width="1.5"/>
@@ -410,10 +420,18 @@ body {
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto 2</label><input id="adm-hero-btn2" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfondo Hero</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Hero (tutti i formati / fallback immagine)</label>
+          <div class="flex gap-2">
+            <input id="adm-hero-video" type="text" placeholder="https://... (lascia vuoto per immagine)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+            <label class="cursor-pointer bg-cobalt text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-graphite">Upload Video<input type="file" accept="video/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-video')" /></label>
+          </div>
+          <p id="adm-hero-video-status" class="text-[11px] text-graphite/55 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero (fallback o alternativa fissa)</label>
           <div class="flex gap-2">
             <input id="adm-hero-img" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
-            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-hero-img')" /></label>
+            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-img')" /></label>
           </div>
         </div>
         <div class="pt-3 border-t border-mist">
@@ -479,10 +497,10 @@ body {
 
       <!-- TAB 6: MEDIA -->
       <div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Carica Immagini su Supabase Storage</h3>
-        <input type="file" accept="image/*" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
+        <h3 class="font-display font-bold text-base text-graphite">Carica Immagini o Video su Supabase Storage</h3>
+        <input type="file" accept="image/*,video/*" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
         <div id="uploaded-media-result" class="hidden p-3 bg-chalk rounded-xl border border-mist space-y-2">
-          <p class="text-xs font-bold text-cobalt">Immagine caricata! Copia questo link:</p>
+          <p class="text-xs font-bold text-cobalt">File caricato! Copia questo link:</p>
           <input id="uploaded-media-url" type="text" readonly onclick="this.select()" class="w-full bg-white border border-mist rounded px-3 py-1.5 text-xs font-mono" />
         </div>
       </div>
@@ -498,6 +516,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
 let activePromoId = null;
+let heroVideoUrl = '';
 
 const SUBCATEGORIES = {
   uomo: [
@@ -597,6 +616,39 @@ function switchAdminTab(tab) {
   });
 }
 
+function applyHeroMedia(videoUrl, imageUrl) {
+  heroVideoUrl = (videoUrl || '').trim();
+  const videoEl = document.getElementById('hero-bg-video');
+  const imgEl = document.getElementById('hero-bg-img');
+
+  if (heroVideoUrl) {
+    videoEl.src = heroVideoUrl;
+    videoEl.classList.remove('hidden');
+    videoEl.load();
+    videoEl.play().catch(() => {});
+    imgEl.classList.add('hidden');
+  } else {
+    videoEl.pause();
+    videoEl.removeAttribute('src');
+    videoEl.load();
+    videoEl.classList.add('hidden');
+    if (imageUrl) {
+      imgEl.src = imageUrl;
+      imgEl.classList.remove('hidden');
+    } else {
+      imgEl.src = '';
+      imgEl.classList.add('hidden');
+    }
+  }
+}
+
+function handleHeroVideoError() {
+  const videoEl = document.getElementById('hero-bg-video');
+  const imgEl = document.getElementById('hero-bg-img');
+  videoEl.classList.add('hidden');
+  if (imgEl.getAttribute('src')) imgEl.classList.remove('hidden');
+}
+
 function setLogoSrcWithCacheBust(url) {
   if (!url) return;
   const clean = url.split('?')[0];
@@ -652,9 +704,16 @@ function applySectionToDOM(sec) {
     document.getElementById('hero-btn-2').textContent = btn2;
     document.getElementById('hero-btn-2').classList.toggle('hidden', !btn2);
 
-    const bg = document.getElementById('hero-bg-img');
-    if (sec.image_url) { bg.src = sec.image_url; bg.classList.remove('hidden'); }
-    else { bg.src = ''; bg.classList.add('hidden'); }
+    const imgUrl = (sec.image_url || '').trim();
+    const imgEl = document.getElementById('hero-bg-img');
+    if (imgUrl) imgEl.src = imgUrl;
+    else imgEl.src = '';
+    applyHeroMedia(heroVideoUrl, imgUrl);
+  }
+  if (sec.section_key === 'hero_video') {
+    const vidUrl = (sec.image_url || sec.subtitle || '').trim();
+    const imgUrl = (document.getElementById('hero-bg-img').getAttribute('src') || '').trim();
+    applyHeroMedia(vidUrl, imgUrl);
   }
   if (sec.section_key === 'catalog_header') {
     document.getElementById('catalog-title').textContent = sec.title ?? '';
@@ -722,7 +781,11 @@ async function loadAllFromSupabase() {
     if (theme) applyThemeToDOM(theme);
 
     const { data: sections } = await sb.from('site_sections').select('*');
-    if (sections && sections.length) sections.forEach(applySectionToDOM);
+    if (sections && sections.length) {
+      const heroVid = sections.find(s => s.section_key === 'hero_video');
+      if (heroVid) heroVideoUrl = (heroVid.image_url || heroVid.subtitle || '').trim();
+      sections.forEach(applySectionToDOM);
+    }
 
     const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
     if (promo) applyPromoToDOM(promo);
@@ -788,6 +851,7 @@ function populateAdminForms() {
   document.getElementById('adm-hero-btn1').value = document.getElementById('hero-btn-1').textContent;
   document.getElementById('adm-hero-btn2').value = document.getElementById('hero-btn-2').textContent;
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
+  document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
 
   document.getElementById('adm-specs-editor').innerHTML = heroSpecs.map((s, i) => `
@@ -904,6 +968,7 @@ async function saveSectionsToDB() {
     label: document.getElementById(`spec-lbl-${i}`).value,
     accent: document.getElementById(`spec-acc-${i}`).checked
   }));
+  const videoUrl = document.getElementById('adm-hero-video').value.trim();
   const rows = [
     {
       section_key: 'hero',
@@ -915,6 +980,7 @@ async function saveSectionsToDB() {
       secondary_btn_label: document.getElementById('adm-hero-btn2').value,
       image_url: document.getElementById('adm-hero-img').value.trim()
     },
+    { section_key: 'hero_video', image_url: videoUrl, subtitle: videoUrl },
     { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value },
     { section_key: 'hero_specs', subtitle: JSON.stringify(heroSpecs) }
   ];
@@ -922,7 +988,7 @@ async function saveSectionsToDB() {
   if (error) return alert('Errore salvataggio: ' + error.message);
   rows.forEach(applySectionToDOM);
   renderHeroSpecs();
-  alert('Hero e Specs salvati in tempo reale!');
+  alert('Hero, Video e Specs salvati in tempo reale!');
 }
 
 async function saveTechAndFooterToDB() {
@@ -980,16 +1046,41 @@ async function savePromoToDB() {
   alert('Promozione aggiornata in tempo reale!');
 }
 
-async function uploadFileToSupabaseStorage(file) {
+async function uploadFileToSupabaseStorage(file, statusElId = '') {
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
   const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
-  const { error } = await sb.storage.from('site-assets').upload(cleanName, file, { upsert: true });
-  if (error) { alert('Errore upload: ' + error.message); return null; }
+  const statusEl = statusElId ? document.getElementById(statusElId) : null;
+  if (statusEl) {
+    statusEl.textContent = `Caricamento ${(file.size / (1024 * 1024)).toFixed(1)} MB (${ext || 'file'})...`;
+    statusEl.classList.remove('hidden');
+  }
+  const { error } = await sb.storage.from('site-assets').upload(cleanName, file, {
+    contentType: file.type || 'application/octet-stream',
+    upsert: true
+  });
+  if (error) {
+    if (statusEl) statusEl.textContent = 'Errore upload: ' + error.message;
+    alert('Errore upload: ' + error.message);
+    return null;
+  }
+  if (statusEl) statusEl.textContent = 'Upload completato. Ricordati di cliccare Salva Hero & Specs.';
   return sb.storage.from('site-assets').getPublicUrl(cleanName).data.publicUrl;
 }
 async function uploadImageToField(inputEl, targetInputId) {
   const file = inputEl.files[0]; if (!file) return;
   const url = await uploadFileToSupabaseStorage(file);
   if (url) document.getElementById(targetInputId).value = url;
+}
+async function uploadMediaToField(inputEl, targetInputId) {
+  const file = inputEl.files[0]; if (!file) return;
+  const statusId = targetInputId === 'adm-hero-video' ? 'adm-hero-video-status' : '';
+  const url = await uploadFileToSupabaseStorage(file, statusId);
+  if (url) {
+    document.getElementById(targetInputId).value = url;
+    if (targetInputId === 'adm-hero-video') {
+      applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim());
+    }
+  }
 }
 async function uploadLogoAndSave(inputEl) {
   const file = inputEl.files[0]; if (!file) return;

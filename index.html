@@ -139,19 +139,18 @@ body {
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
         <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
           </svg>
         </button>
 
-        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-chalk text-graphite px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt hover:text-white transition-colors typo-subtitle">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <button onclick="toggleCart(true)" aria-label="Carrello" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
           </svg>
-          <span class="hidden sm:inline">Carrello</span>
-          <span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 bg-cobalt text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">0</span>
         </button>
       </div>
     </div>
@@ -1796,7 +1795,12 @@ function updateQty(key, d) {
   persistCart(); renderCart();
 }
 function renderCart() {
-  document.getElementById('cart-badge').textContent = cart.reduce((a, i) => a + i.qty, 0);
+  const totalQty = cart.reduce((a, i) => a + i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  if (badge) {
+    badge.textContent = totalQty;
+    badge.classList.toggle('hidden', totalQty === 0);
+  }
   const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
   document.getElementById('cart-subtotal').textContent = `${sub.toFixed(2).replace('.', ',')} €`;
   document.getElementById('shipping-bar').style.width = `${Math.min((sub / FREE_SHIPPING_THRESHOLD) * 100, 100)}%`;

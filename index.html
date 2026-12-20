@@ -175,8 +175,8 @@ body {
   </nav>
 </aside>
 
-<!-- HERO BANNER SECTION (pulito: logo orientabile, tasto Acquista ora al centro, didascalia orientabile) -->
-<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex flex-col justify-between">
+<!-- HERO BANNER SECTION (logo, didascalia e tasto Acquista ora raggruppati in basso con intervallo da DB) -->
+<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex items-end">
   <video
     id="hero-bg-video"
     autoplay
@@ -190,21 +190,25 @@ body {
   ></video>
   <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
-  <!-- Logo fisso sul video (orientamento: sinistra / centro / destra) -->
-  <div id="hero-logo-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 flex justify-start">
-    <img id="hero-fixed-logo" src="" alt="" class="h-12 sm:h-16 w-auto object-contain drop-shadow" />
-  </div>
+  <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
+    <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
+      <!-- Logo fisso sul banner -->
+      <div id="hero-logo-wrap" class="hidden flex justify-start">
+        <img id="hero-fixed-logo" src="" alt="" class="h-12 sm:h-16 w-auto object-contain drop-shadow" />
+      </div>
 
-  <!-- Tasto Acquista ora al centro -->
-  <div id="hero-cta-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
-    <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle bg-chalk text-graphite px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] hover:bg-cobalt hover:text-white transition-colors shadow-xl">
-      Acquista ora
-    </a>
-  </div>
+      <!-- Didascalia sul banner -->
+      <div id="hero-caption-wrap" class="hidden flex justify-start">
+        <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
+      </div>
 
-  <!-- Didascalia sul video (orientamento: sinistra / centro / destra) -->
-  <div id="hero-caption-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 flex justify-start">
-    <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
+      <!-- Tasto Acquista ora (sempre allineato al centro in basso, vicino a logo e didascalia) -->
+      <div id="hero-cta-wrap" class="hidden flex items-center justify-center">
+        <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle bg-chalk text-graphite px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] hover:bg-cobalt hover:text-white transition-colors shadow-xl">
+          Acquista ora
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -438,7 +442,7 @@ body {
 
       <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo, CTA Centrale &amp; Didascalia</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo, CTA &amp; Didascalia (in basso)</h3>
         <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner (tutti i formati / fallback immagine)</label>
@@ -474,17 +478,6 @@ body {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-mist">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto Centrale (vuoto = nascosto)</label>
-            <input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto Centrale</label>
-            <input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-        </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
           <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner (vuoto = nascosta)</label>
@@ -497,6 +490,21 @@ body {
               <option value="center">Centrale</option>
               <option value="right">Destra</option>
             </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto Acquista ora</label>
+            <input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto</label>
+            <input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Distanza Tra Elementi (px)</label>
+            <input id="adm-hero-overlay-gap" type="number" min="0" max="120" step="1" placeholder="12" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
@@ -681,7 +689,8 @@ let heroOverlayConfig = {
   caption: '',
   caption_align: 'left',
   cta_label: 'Acquista ora',
-  cta_href: '#catalogo'
+  cta_href: '#catalogo',
+  overlay_gap_px: 12
 };
 
 let headerConfig = {
@@ -860,14 +869,22 @@ function applyAlignClasses(wrapEl, align) {
 
 function applyHeroOverlayToDOM(cfg) {
   if (!cfg) return;
+  const rawGap = Number(cfg.overlay_gap_px);
+  const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
+
   heroOverlayConfig = {
     logo_url: (cfg.logo_url || '').trim(),
     logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'left',
     caption: (cfg.caption || '').trim(),
     caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
     cta_label: (cfg.cta_label ?? 'Acquista ora').trim(),
-    cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo'
+    cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo',
+    overlay_gap_px: gapPx
   };
+
+  const box = document.getElementById('hero-overlay-box');
+  const stack = document.getElementById('hero-bottom-stack');
+  stack.style.gap = `${gapPx}px`;
 
   const logoWrap = document.getElementById('hero-logo-wrap');
   const logoEl = document.getElementById('hero-fixed-logo');
@@ -878,16 +895,6 @@ function applyHeroOverlayToDOM(cfg) {
   } else {
     logoEl.src = '';
     logoWrap.classList.add('hidden');
-  }
-
-  const ctaWrap = document.getElementById('hero-cta-wrap');
-  const ctaBtn = document.getElementById('hero-buy-btn');
-  if (heroOverlayConfig.cta_label) {
-    ctaBtn.textContent = heroOverlayConfig.cta_label;
-    ctaBtn.href = heroOverlayConfig.cta_href;
-    ctaWrap.classList.remove('hidden');
-  } else {
-    ctaWrap.classList.add('hidden');
   }
 
   const capWrap = document.getElementById('hero-caption-wrap');
@@ -906,6 +913,19 @@ function applyHeroOverlayToDOM(cfg) {
     capEl.textContent = '';
     capWrap.classList.add('hidden');
   }
+
+  const ctaWrap = document.getElementById('hero-cta-wrap');
+  const ctaBtn = document.getElementById('hero-buy-btn');
+  if (heroOverlayConfig.cta_label) {
+    ctaBtn.textContent = heroOverlayConfig.cta_label;
+    ctaBtn.href = heroOverlayConfig.cta_href;
+    ctaWrap.classList.remove('hidden');
+  } else {
+    ctaWrap.classList.add('hidden');
+  }
+
+  const hasAny = Boolean(heroOverlayConfig.logo_url || heroOverlayConfig.caption || heroOverlayConfig.cta_label);
+  box.classList.toggle('hidden', !hasAny);
 }
 
 function applyPageBackgroundToDOM(cfg) {
@@ -1211,6 +1231,7 @@ function populateAdminForms() {
   document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
   document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
   document.getElementById('adm-hero-caption-align').value = heroOverlayConfig.caption_align || 'left';
+  document.getElementById('adm-hero-overlay-gap').value = heroOverlayConfig.overlay_gap_px ?? 12;
 
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
   document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
@@ -1313,13 +1334,16 @@ async function deleteProductFromDB(id) {
 
 async function saveSectionsToDB() {
   const videoUrl = document.getElementById('adm-hero-video').value.trim();
+  const rawGap = Number(document.getElementById('adm-hero-overlay-gap').value);
+  const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
   const overlayPayload = {
     logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),
     logo_align: document.getElementById('adm-hero-logo-align').value,
     cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
     cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo',
     caption: document.getElementById('adm-hero-overlay-caption').value.trim(),
-    caption_align: document.getElementById('adm-hero-caption-align').value
+    caption_align: document.getElementById('adm-hero-caption-align').value,
+    overlay_gap_px: gapPx
   };
   const rows = [
     { section_key: 'hero', image_url: document.getElementById('adm-hero-img').value.trim() },

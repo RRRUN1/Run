@@ -72,7 +72,7 @@ tailwind.config = {
   --font-title: 'Space Grotesk', sans-serif;
   --font-subtitle: 'Inter', sans-serif;
   --font-description: 'Inter', sans-serif;
-  --header-blur: 14px;
+  --header-blur: 0px;
 }
 html.first-boot-loading body {
   opacity: 0;
@@ -89,11 +89,13 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Header trasparente sopra il video: nessuna sfocatura sul video, solo vetro sull'header */
+/* Header trasparente al 100%: nessun riquadro, nessun blur, nessun bordo */
 #main-header.header-glass {
-  background-color: rgba(11, 13, 16, 0.14) !important;
-  backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
-  -webkit-backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 </style>
 </head>
@@ -111,7 +113,7 @@ body {
 <!-- HERO + HEADER OVERLAY WRAPPER -->
 <div class="relative">
   <!-- NAVBAR -->
-  <header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
+  <header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-transparent transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
       <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
       <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
@@ -155,9 +157,9 @@ body {
     </div>
 
     <!-- Search Bar Dropdown -->
-    <div id="search-bar" style="background-color: rgba(11, 13, 16, 0.72);" class="hidden border-t border-white/10 px-4 sm:px-6 lg:px-8 py-3 backdrop-blur-md">
+    <div id="search-bar" style="background-color: transparent;" class="hidden px-4 sm:px-6 lg:px-8 py-3">
       <div class="max-w-7xl mx-auto flex items-center gap-3">
-        <svg class="w-4 h-4 text-chalk/55" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-chalk/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>
         <input
@@ -165,9 +167,9 @@ body {
           type="text"
           oninput="handleSearch(this.value)"
           placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
-          class="w-full bg-transparent text-sm text-chalk placeholder-chalk/45 focus:outline-none typo-description"
+          class="w-full bg-transparent text-sm text-chalk placeholder-chalk/60 focus:outline-none typo-description"
         />
-        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/70 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/80 hover:text-cyanoptic typo-subtitle">Chiudi</button>
       </div>
     </div>
   </header>
@@ -477,7 +479,7 @@ body {
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfocatura Vetro Header (px)</label>
-            <input id="adm-header-blur" type="number" min="0" max="48" step="1" placeholder="14" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+            <input id="adm-header-blur" type="number" min="0" max="48" step="1" placeholder="0" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
@@ -598,7 +600,7 @@ body {
         <div class="flex flex-wrap items-center gap-4 p-3 bg-chalk rounded-xl border border-mist">
           <label class="flex items-center gap-2.5 cursor-pointer select-none">
             <input id="adm-header-transparent" type="checkbox" class="w-4 h-4 accent-cobalt" />
-            <span class="text-xs font-bold uppercase tracking-wider text-graphite">Header Trasparente con Blur Video</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-graphite">Header Trasparente al 100%</span>
           </label>
           <button type="button" onclick="clearHeaderColor()" class="px-3 py-1 rounded-full bg-white border border-mist text-[11px] font-bold text-graphite/75 hover:border-cobalt">Azzera Colore Header</button>
         </div>
@@ -765,7 +767,7 @@ let heroOverlayConfig = {
   cta_bg_color: '#F6F7F4',
   cta_text_color: '#16191D',
   overlay_gap_px: 12,
-  header_blur_px: 14
+  header_blur_px: 0
 };
 
 let headerConfig = {
@@ -948,7 +950,7 @@ function applyHeroOverlayToDOM(cfg) {
   const rawGap = Number(cfg.overlay_gap_px);
   const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
   const rawBlur = Number(cfg.header_blur_px);
-  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 14;
+  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
 
   heroOverlayConfig = {
     logo_url: (cfg.logo_url || '').trim(),
@@ -1164,11 +1166,13 @@ function applyThemeToDOM(theme) {
   const searchEl = document.getElementById('search-bar');
   if (isTransparent || !hasCustomColor) {
     headerEl.classList.add('header-glass');
-    headerEl.style.backgroundColor = '';
-    searchEl.style.backgroundColor = 'rgba(11, 13, 16, 0.72)';
+    headerEl.style.backgroundColor = 'transparent';
+    headerEl.style.borderColor = 'transparent';
+    searchEl.style.backgroundColor = 'transparent';
   } else {
     headerEl.classList.remove('header-glass');
     headerEl.style.backgroundColor = theme.header_bg_color;
+    headerEl.style.borderColor = '';
     searchEl.style.backgroundColor = theme.header_bg_color;
   }
   document.getElementById('mobile-menu-drawer').style.backgroundColor = hasCustomColor ? theme.header_bg_color : '#0B0D10';
@@ -1349,7 +1353,7 @@ function populateAdminForms() {
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
   document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
-  document.getElementById('adm-header-blur').value = heroOverlayConfig.header_blur_px ?? 14;
+  document.getElementById('adm-header-blur').value = heroOverlayConfig.header_blur_px ?? 0;
 
   document.getElementById('adm-hero-overlay-logo').value = heroOverlayConfig.logo_url || '';
   document.getElementById('adm-hero-logo-align').value = heroOverlayConfig.logo_align || 'center';
@@ -1471,7 +1475,7 @@ async function saveSectionsToDB() {
   const rawGap = Number(document.getElementById('adm-hero-overlay-gap').value);
   const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
   const rawBlur = Number(document.getElementById('adm-header-blur').value);
-  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 14;
+  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
 
   const overlayPayload = {
     logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),

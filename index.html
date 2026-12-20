@@ -91,12 +91,12 @@ body {
       </div>
     </div>
 
-    <!-- Nav Links -->
-    <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-chalk/85 typo-subtitle">
-      <a href="#catalogo" onclick="selectMacro('uomo')" class="hover:text-cyanoptic transition-colors">Uomo</a>
-      <a href="#catalogo" onclick="selectMacro('donna')" class="hover:text-cyanoptic transition-colors">Donna</a>
-      <a href="#catalogo" onclick="selectMacro('bambino')" class="hover:text-cyanoptic transition-colors">Bambino</a>
-      <a href="#catalogo" onclick="selectMacro('sport')" class="hover:text-cyanoptic transition-colors">Sport</a>
+    <!-- Nav Links (Categorie più grandi) -->
+    <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
+      <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
+      <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
+      <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
+      <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
     </nav>
 
     <!-- Actions -->
@@ -584,7 +584,7 @@ let typographyConfig = {
   title_font: 'Space Grotesk',
   subtitle_font: 'Inter',
   description_font: 'Inter',
-  custom_fonts: [] // [{ name, url }]
+  custom_fonts: []
 };
 
 const SUBCATEGORIES = {

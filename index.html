@@ -97,8 +97,8 @@ body {
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- NAVBAR (FISSA, NERA, NON TRASPARENTE) -->
-<header id="main-header" style="background-color: var(--color-header-bg, #0B0D10);" class="sticky top-0 z-40 text-chalk border-b border-white/10">
+<!-- NAVBAR (Nera o Trasparente da DB) -->
+<header id="main-header" style="background-color: var(--color-header-bg, #0B0D10);" class="sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
     <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
@@ -175,8 +175,8 @@ body {
   </nav>
 </aside>
 
-<!-- HERO BANNER SECTION (pulito: niente reticolo, niente strisce, solo logo fisso e didascalia dal DB) -->
-<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex items-end">
+<!-- HERO BANNER SECTION (pulito: logo orientabile, tasto Acquista ora al centro, didascalia orientabile) -->
+<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex flex-col justify-between">
   <video
     id="hero-bg-video"
     autoplay
@@ -190,11 +190,21 @@ body {
   ></video>
   <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
-  <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <div class="inline-flex flex-col items-start gap-2.5 max-w-xl">
-      <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
-      <p id="hero-fixed-caption" class="hidden typo-description text-sm sm:text-base text-white drop-shadow"></p>
-    </div>
+  <!-- Logo fisso sul video (orientamento: sinistra / centro / destra) -->
+  <div id="hero-logo-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 flex justify-start">
+    <img id="hero-fixed-logo" src="" alt="" class="h-12 sm:h-16 w-auto object-contain drop-shadow" />
+  </div>
+
+  <!-- Tasto Acquista ora al centro -->
+  <div id="hero-cta-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
+    <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle bg-chalk text-graphite px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] hover:bg-cobalt hover:text-white transition-colors shadow-xl">
+      Acquista ora
+    </a>
+  </div>
+
+  <!-- Didascalia sul video (orientamento: sinistra / centro / destra) -->
+  <div id="hero-caption-wrap" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 flex justify-start">
+    <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
   </div>
 </section>
 
@@ -428,7 +438,7 @@ body {
 
       <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo Fisso &amp; Didascalia</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo, CTA Centrale &amp; Didascalia</h3>
         <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner (tutti i formati / fallback immagine)</label>
@@ -445,8 +455,9 @@ body {
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-img')" /></label>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-mist">
-          <div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo Fisso sul Banner (vuoto = nascosto)</label>
             <div class="flex gap-2">
               <input id="adm-hero-overlay-logo" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
@@ -454,10 +465,41 @@ body {
             </div>
           </div>
           <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento Logo</label>
+            <select id="adm-hero-logo-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="left">Sinistra</option>
+              <option value="center">Centrale</option>
+              <option value="right">Destra</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-mist">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto Centrale (vuoto = nascosto)</label>
+            <input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto Centrale</label>
+            <input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner (vuoto = nascosta)</label>
             <input id="adm-hero-overlay-caption" type="text" placeholder="Scrivi didascalia..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento Didascalia</label>
+            <select id="adm-hero-caption-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="left">Sinistra</option>
+              <option value="center">Centrale</option>
+              <option value="right">Destra</option>
+            </select>
+          </div>
         </div>
+
         <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Banner</button>
       </div>
 
@@ -475,11 +517,15 @@ body {
 
       <!-- TAB 4: THEME, BACKGROUND, FONTS & LOGO -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
-        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header Nero &amp; Logo</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header &amp; Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = rimosso)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
+        <label class="flex items-center gap-2.5 p-3 bg-chalk rounded-xl border border-mist cursor-pointer select-none">
+          <input id="adm-header-transparent" type="checkbox" class="w-4 h-4 accent-cobalt" />
+          <span class="text-xs font-bold uppercase tracking-wider text-graphite">Header Trasparente (da Database)</span>
+        </label>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL</label>
           <div class="flex gap-2">
@@ -631,7 +677,15 @@ let pageBgConfig = {
 
 let heroOverlayConfig = {
   logo_url: '',
-  caption: ''
+  logo_align: 'left',
+  caption: '',
+  caption_align: 'left',
+  cta_label: 'Acquista ora',
+  cta_href: '#catalogo'
+};
+
+let headerConfig = {
+  transparent: false
 };
 
 const SUBCATEGORIES = {
@@ -695,7 +749,8 @@ function saveLocalCache() {
       products,
       pageBg: pageBgConfig,
       typography: typographyConfig,
-      heroOverlay: heroOverlayConfig
+      heroOverlay: heroOverlayConfig,
+      headerConfig
     }));
   } catch (_) {}
 }
@@ -705,6 +760,7 @@ function hydrateFromLocalCache() {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return false;
     const c = JSON.parse(raw);
+    if (c.headerConfig) headerConfig = { ...headerConfig, ...c.headerConfig };
     if (c.theme) { cachedTheme = c.theme; applyThemeToDOM(c.theme); }
     if (c.pageBg) applyPageBackgroundToDOM(c.pageBg);
     if (c.typography) applyTypographyToDOM(c.typography);
@@ -795,33 +851,61 @@ function getFontFormat(url) {
   return 'truetype';
 }
 
+function applyAlignClasses(wrapEl, align) {
+  wrapEl.classList.remove('justify-start', 'justify-center', 'justify-end');
+  if (align === 'center') wrapEl.classList.add('justify-center');
+  else if (align === 'right') wrapEl.classList.add('justify-end');
+  else wrapEl.classList.add('justify-start');
+}
+
 function applyHeroOverlayToDOM(cfg) {
   if (!cfg) return;
   heroOverlayConfig = {
     logo_url: (cfg.logo_url || '').trim(),
-    caption: (cfg.caption || '').trim()
+    logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'left',
+    caption: (cfg.caption || '').trim(),
+    caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
+    cta_label: (cfg.cta_label ?? 'Acquista ora').trim(),
+    cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo'
   };
-  const box = document.getElementById('hero-overlay-box');
-  const logoEl = document.getElementById('hero-fixed-logo');
-  const capEl = document.getElementById('hero-fixed-caption');
 
+  const logoWrap = document.getElementById('hero-logo-wrap');
+  const logoEl = document.getElementById('hero-fixed-logo');
   if (heroOverlayConfig.logo_url) {
     logoEl.src = heroOverlayConfig.logo_url;
-    logoEl.classList.remove('hidden');
+    applyAlignClasses(logoWrap, heroOverlayConfig.logo_align);
+    logoWrap.classList.remove('hidden');
   } else {
     logoEl.src = '';
-    logoEl.classList.add('hidden');
+    logoWrap.classList.add('hidden');
   }
 
+  const ctaWrap = document.getElementById('hero-cta-wrap');
+  const ctaBtn = document.getElementById('hero-buy-btn');
+  if (heroOverlayConfig.cta_label) {
+    ctaBtn.textContent = heroOverlayConfig.cta_label;
+    ctaBtn.href = heroOverlayConfig.cta_href;
+    ctaWrap.classList.remove('hidden');
+  } else {
+    ctaWrap.classList.add('hidden');
+  }
+
+  const capWrap = document.getElementById('hero-caption-wrap');
+  const capEl = document.getElementById('hero-fixed-caption');
   if (heroOverlayConfig.caption) {
     capEl.textContent = heroOverlayConfig.caption;
-    capEl.classList.remove('hidden');
+    capEl.classList.remove('text-left', 'text-center', 'text-right');
+    capEl.classList.add(
+      heroOverlayConfig.caption_align === 'center' ? 'text-center'
+      : heroOverlayConfig.caption_align === 'right' ? 'text-right'
+      : 'text-left'
+    );
+    applyAlignClasses(capWrap, heroOverlayConfig.caption_align);
+    capWrap.classList.remove('hidden');
   } else {
     capEl.textContent = '';
-    capEl.classList.add('hidden');
+    capWrap.classList.add('hidden');
   }
-
-  box.classList.toggle('hidden', !heroOverlayConfig.logo_url && !heroOverlayConfig.caption);
 }
 
 function applyPageBackgroundToDOM(cfg) {
@@ -931,9 +1015,23 @@ function applyThemeToDOM(theme) {
   if (theme.color_graphite) document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
   const headerBg = theme.header_bg_color || '#0B0D10';
   document.documentElement.style.setProperty('--color-header-bg', headerBg);
-  document.getElementById('main-header').style.backgroundColor = headerBg;
-  document.getElementById('search-bar').style.backgroundColor = headerBg;
+
+  const isTransparent = Boolean(theme.header_transparent ?? headerConfig.transparent);
+  headerConfig.transparent = isTransparent;
+
+  const headerEl = document.getElementById('main-header');
+  const searchEl = document.getElementById('search-bar');
+  if (isTransparent) {
+    headerEl.style.backgroundColor = 'rgba(11, 13, 16, 0.22)';
+    headerEl.classList.add('backdrop-blur-md');
+    searchEl.style.backgroundColor = 'rgba(11, 13, 16, 0.85)';
+  } else {
+    headerEl.style.backgroundColor = headerBg;
+    headerEl.classList.remove('backdrop-blur-md');
+    searchEl.style.backgroundColor = headerBg;
+  }
   document.getElementById('mobile-menu-drawer').style.backgroundColor = headerBg;
+
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
@@ -965,6 +1063,13 @@ function applySectionToDOM(sec) {
   }
   if (sec.section_key === 'hero_overlay' && sec.subtitle) {
     try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
+  }
+  if (sec.section_key === 'header_config' && sec.subtitle) {
+    try {
+      const hc = JSON.parse(sec.subtitle);
+      headerConfig = { ...headerConfig, ...hc };
+      applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent });
+    } catch (_) {}
   }
   if (sec.section_key === 'catalog_header') {
     document.getElementById('catalog-title').textContent = sec.title ?? '';
@@ -1007,12 +1112,18 @@ async function loadAllFromSupabase() {
       sb.from('products').select('*, product_variants(*)').eq('visible', true).order('id', { ascending: true })
     ]);
 
-    if (themeRes.data) { cachedTheme = themeRes.data; applyThemeToDOM(themeRes.data); }
     if (sectionsRes.data && sectionsRes.data.length) {
       cachedSections = sectionsRes.data;
       const heroVid = sectionsRes.data.find(s => s.section_key === 'hero_video');
       if (heroVid) heroVideoUrl = (heroVid.image_url || heroVid.subtitle || '').trim();
       sectionsRes.data.forEach(applySectionToDOM);
+    }
+    if (themeRes.data) {
+      cachedTheme = themeRes.data;
+      if (typeof themeRes.data.header_transparent === 'boolean') {
+        headerConfig.transparent = themeRes.data.header_transparent;
+      }
+      applyThemeToDOM(themeRes.data);
     }
     if (promoRes.data) { cachedPromo = promoRes.data; applyPromoToDOM(promoRes.data); }
     if (!prodRes.error && prodRes.data) {
@@ -1095,7 +1206,11 @@ function populateAdminForms() {
   document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
   document.getElementById('adm-hero-overlay-logo').value = heroOverlayConfig.logo_url || '';
+  document.getElementById('adm-hero-logo-align').value = heroOverlayConfig.logo_align || 'left';
+  document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? 'Acquista ora';
+  document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
   document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
+  document.getElementById('adm-hero-caption-align').value = heroOverlayConfig.caption_align || 'left';
 
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
   document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
@@ -1104,6 +1219,7 @@ function populateAdminForms() {
 
   document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent;
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
+  document.getElementById('adm-header-transparent').checked = Boolean(headerConfig.transparent);
   document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
 
   const styles = getComputedStyle(document.documentElement);
@@ -1199,7 +1315,11 @@ async function saveSectionsToDB() {
   const videoUrl = document.getElementById('adm-hero-video').value.trim();
   const overlayPayload = {
     logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),
-    caption: document.getElementById('adm-hero-overlay-caption').value.trim()
+    logo_align: document.getElementById('adm-hero-logo-align').value,
+    cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
+    cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo',
+    caption: document.getElementById('adm-hero-overlay-caption').value.trim(),
+    caption_align: document.getElementById('adm-hero-caption-align').value
   };
   const rows = [
     { section_key: 'hero', image_url: document.getElementById('adm-hero-img').value.trim() },
@@ -1237,12 +1357,14 @@ async function saveFooterToDB() {
 async function saveThemeToDB() {
   const logoUrl = document.getElementById('adm-logo-url').value.trim();
   const headerBg = document.getElementById('adm-col-header').value;
+  const headerTransparent = document.getElementById('adm-header-transparent').checked;
   const payload = {
     id: 1,
     brand_name: document.getElementById('adm-brand-name').value,
     brand_subtitle: document.getElementById('adm-brand-sub').value,
     logo_url: logoUrl,
     header_bg_color: headerBg,
+    header_transparent: headerTransparent,
     color_chalk: document.getElementById('adm-col-chalk').value,
     color_graphite: document.getElementById('adm-col-graphite').value,
     color_mist: document.getElementById('adm-col-mist').value,
@@ -1250,11 +1372,14 @@ async function saveThemeToDB() {
     color_cyanoptic: document.getElementById('adm-col-cyan').value
   };
   let { error } = await sb.from('site_theme').upsert(payload);
-  if (error && error.message.includes('header_bg_color')) {
+  if (error && (error.message.includes('header_bg_color') || error.message.includes('header_transparent'))) {
     delete payload.header_bg_color;
+    delete payload.header_transparent;
     ({ error } = await sb.from('site_theme').upsert(payload));
   }
   if (error) return alert('Errore salvataggio tema: ' + error.message);
+
+  headerConfig = { transparent: headerTransparent };
 
   const bgPayload = {
     bg_color: document.getElementById('adm-col-pagebg').value,
@@ -1283,12 +1408,13 @@ async function saveThemeToDB() {
 
   const secRows = [
     { section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) },
-    { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) }
+    { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) },
+    { section_key: 'header_config', subtitle: JSON.stringify(headerConfig) }
   ];
   const { error: secErr } = await sb.from('site_sections').upsert(secRows);
-  if (secErr) return alert('Errore salvataggio sfondo/font: ' + secErr.message);
+  if (secErr) return alert('Errore salvataggio sfondo/font/header: ' + secErr.message);
 
-  cachedTheme = { ...payload, header_bg_color: headerBg };
+  cachedTheme = { ...payload, header_bg_color: headerBg, header_transparent: headerTransparent };
   secRows.forEach(r => {
     const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
     if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);

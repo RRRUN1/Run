@@ -110,107 +110,113 @@ body {
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- HERO + HEADER OVERLAY WRAPPER -->
-<div class="relative">
-  <!-- NAVBAR -->
-  <header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-transparent transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-      <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
-      <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
-        <img
-          id="nav-logo-img"
-          src="logo-run.png"
-          alt="RUN Logo"
-          class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
-          onerror="this.style.display='none'"
-        />
-        <div class="flex flex-col leading-none">
-          <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
-          <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Glacier Systems</span>
-        </div>
-      </div>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
-        <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
-        <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
-        <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
-        <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-          </svg>
-        </button>
-
-        <button onclick="toggleCart(true)" aria-label="Carrello" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 bg-cobalt text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">0</span>
-        </button>
+<!-- NAVBAR FISSA (non si abbassa durante lo scroll) -->
+<header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent transition-colors duration-200 mt-8 sm:mt-8" style="top: 0;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+    <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
+    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+      <img
+        id="nav-logo-img"
+        src="logo-run.png"
+        alt="RUN Logo"
+        class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="flex flex-col leading-none">
+        <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
+        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Glacier Systems</span>
       </div>
     </div>
 
-    <!-- Search Bar Dropdown -->
-    <div id="search-bar" style="background-color: transparent;" class="hidden px-4 sm:px-6 lg:px-8 py-3">
-      <div class="max-w-7xl mx-auto flex items-center gap-3">
-        <svg class="w-4 h-4 text-chalk/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Desktop Nav Links -->
+    <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
+      <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
+      <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
+      <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
+      <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
+    </nav>
+
+    <!-- Actions: Cerca, Profilo, Carrello -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>
-        <input
-          id="search-input"
-          type="text"
-          oninput="handleSearch(this.value)"
-          placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
-          class="w-full bg-transparent text-sm text-chalk placeholder-chalk/60 focus:outline-none typo-description"
-        />
-        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/80 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+      </button>
+
+      <!-- Icona Profilo (Accedi / Registrati) -->
+      <button onclick="openAuthModal()" aria-label="Profilo" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span id="auth-dot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-cyanoptic border border-graphite"></span>
+      </button>
+
+      <!-- Icona Carrello (senza box, senza scritta, numeretto visibile solo se > 0) -->
+      <button onclick="toggleCart(true)" aria-label="Carrello" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 bg-cobalt text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar Dropdown -->
+  <div id="search-bar" style="background-color: transparent;" class="hidden px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center gap-3">
+      <svg class="w-4 h-4 text-chalk/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+      </svg>
+      <input
+        id="search-input"
+        type="text"
+        oninput="handleSearch(this.value)"
+        placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
+        class="w-full bg-transparent text-sm text-chalk placeholder-chalk/60 focus:outline-none typo-description"
+      />
+      <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/80 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BANNER SECTION -->
+<section class="relative overflow-hidden bg-graphite pt-20 sm:pt-24 min-h-[68vh] sm:min-h-[78vh] md:min-h-[86vh] border-b border-mist flex items-end">
+  <video
+    id="hero-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
+    onerror="handleHeroVideoError()"
+  ></video>
+  <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
+
+  <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
+    <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
+      <!-- Logo fisso OR Scritta alternativa sul banner -->
+      <div id="hero-logo-wrap" class="hidden w-full flex justify-center">
+        <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
+        <span id="hero-fixed-text" class="hidden w-full text-center text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
+      </div>
+
+      <!-- Didascalia sul banner -->
+      <div id="hero-caption-wrap" class="hidden w-full flex justify-start">
+        <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
+      </div>
+
+      <!-- Tasto Acquista ora -->
+      <div id="hero-cta-wrap" class="hidden w-full flex items-center justify-center">
+        <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
+          Acquista ora
+        </a>
       </div>
     </div>
-  </header>
-
-  <!-- HERO BANNER SECTION -->
-  <section class="relative overflow-hidden bg-graphite -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-[68vh] sm:min-h-[78vh] md:min-h-[86vh] border-b border-mist flex items-end">
-    <video
-      id="hero-bg-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
-      onerror="handleHeroVideoError()"
-    ></video>
-    <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
-
-    <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
-      <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
-        <!-- Logo fisso OR Scritta alternativa sul banner -->
-        <div id="hero-logo-wrap" class="hidden w-full flex justify-center">
-          <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
-          <span id="hero-fixed-text" class="hidden w-full text-center text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
-        </div>
-
-        <!-- Didascalia sul banner -->
-        <div id="hero-caption-wrap" class="hidden w-full flex justify-start">
-          <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
-        </div>
-
-        <!-- Tasto Acquista ora -->
-        <div id="hero-cta-wrap" class="hidden w-full flex items-center justify-center">
-          <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
-            Acquista ora
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <!-- MOBILE LEFT DRAWER MENU -->
 <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
@@ -230,23 +236,23 @@ body {
 
 <!-- CATALOG SECTION -->
 <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-  <div class="flex flex-col gap-5 mb-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-      <div>
-        <p id="catalog-badge" class="typo-subtitle text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt mb-2">Archivio Tecnico</p>
-        <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Collezione Glacier</h2>
-      </div>
-
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 typo-subtitle" id="macro-buttons">
-        <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
-        <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
-        <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Donna</button>
-        <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Bambino</button>
-        <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Sport</button>
-      </div>
+  <div class="flex flex-col items-start gap-5 mb-10">
+    <!-- Titolo a sinistra -->
+    <div class="text-left">
+      <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Scopri i nostri prodotti</h2>
     </div>
 
-    <div id="sub-buttons" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-mist/70 typo-subtitle"></div>
+    <!-- Tutte le categorie subito sotto -->
+    <div class="flex flex-wrap items-center gap-2 typo-subtitle" id="macro-buttons">
+      <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
+      <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
+      <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Donna</button>
+      <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Bambino</button>
+      <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Sport</button>
+    </div>
+
+    <!-- Sottocategorie -->
+    <div id="sub-buttons" class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 border-t border-mist/70 typo-subtitle"></div>
   </div>
 
   <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -306,6 +312,57 @@ body {
     <p id="footer-location">Milano / Dolomiti</p>
   </div>
 </footer>
+
+<!-- AUTH MODAL (ACCEDI / REGISTRATI / PROFILO) -->
+<div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/70 backdrop-blur-sm p-4">
+  <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-mist shadow-2xl relative">
+    <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-chalk text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">✕</button>
+
+    <!-- Vista Utente NON Loggato -->
+    <div id="auth-logged-out-view">
+      <div class="flex border-b border-mist mb-5">
+        <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt typo-subtitle">Accedi</button>
+        <button id="auth-tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/55 typo-subtitle">Registrati</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="auth-name-wrap" class="hidden">
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Nome e Cognome</label>
+          <input id="auth-name" type="text" placeholder="Mario Rossi" class="w-full border border-mist rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cobalt typo-description" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Email</label>
+          <input id="auth-email" type="email" required placeholder="nome@esempio.it" class="w-full border border-mist rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cobalt typo-description" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Minimo 6 caratteri" class="w-full border border-mist rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cobalt typo-description" />
+        </div>
+        <p id="auth-message" class="hidden text-xs rounded-lg px-3 py-2 typo-description"></p>
+        <button id="auth-submit-btn" type="submit" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors typo-subtitle">
+          Accedi
+        </button>
+      </form>
+    </div>
+
+    <!-- Vista Utente Loggato -->
+    <div id="auth-logged-in-view" class="hidden text-center space-y-4 py-2">
+      <div class="w-14 h-14 mx-auto rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-cobalt typo-subtitle">Account Cliente</p>
+        <h3 id="auth-user-name" class="typo-title font-bold text-xl text-graphite mt-1">Utente</h3>
+        <p id="auth-user-email" class="typo-description text-xs text-graphite/60 mt-0.5"></p>
+      </div>
+      <button onclick="handleLogout()" class="w-full border border-mist hover:border-red-500 hover:text-red-600 text-graphite py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors typo-subtitle">
+        Esci dall'account
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- QUICK VIEW MODAL -->
 <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/60 backdrop-blur-sm p-4">
@@ -737,6 +794,8 @@ let heroVideoUrl = '';
 let cachedTheme = null;
 let cachedSections = [];
 let cachedPromo = null;
+let authMode = 'login';
+let currentUser = null;
 
 const DEFAULT_FONTS = ['Space Grotesk', 'Inter', 'Syne', 'JetBrains Mono', 'Cormorant Garamond'];
 
@@ -826,6 +885,121 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 
+// --- AUTENTICAZIONE CLIENTI (Supabase Auth) ---
+function updateHeaderOffset() {
+  const promo = document.getElementById('top-promo-bar');
+  const header = document.getElementById('main-header');
+  if (!promo || !header) return;
+  const scrollY = window.scrollY || 0;
+  const promoH = promo.offsetHeight || 34;
+  header.style.marginTop = '0px';
+  header.style.top = scrollY < promoH ? `${promoH - scrollY}px` : '0px';
+}
+window.addEventListener('scroll', updateHeaderOffset, { passive: true });
+window.addEventListener('resize', updateHeaderOffset);
+
+function openAuthModal() {
+  updateAuthUI();
+  const m = document.getElementById('auth-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeAuthModal() {
+  const m = document.getElementById('auth-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function switchAuthTab(mode) {
+  authMode = mode;
+  const isLogin = mode === 'login';
+  document.getElementById('auth-tab-login').classList.toggle('border-cobalt', isLogin);
+  document.getElementById('auth-tab-login').classList.toggle('text-cobalt', isLogin);
+  document.getElementById('auth-tab-login').classList.toggle('border-transparent', !isLogin);
+  document.getElementById('auth-tab-login').classList.toggle('text-graphite/55', !isLogin);
+
+  document.getElementById('auth-tab-register').classList.toggle('border-cobalt', !isLogin);
+  document.getElementById('auth-tab-register').classList.toggle('text-cobalt', !isLogin);
+  document.getElementById('auth-tab-register').classList.toggle('border-transparent', isLogin);
+  document.getElementById('auth-tab-register').classList.toggle('text-graphite/55', isLogin);
+
+  document.getElementById('auth-name-wrap').classList.toggle('hidden', isLogin);
+  document.getElementById('auth-submit-btn').textContent = isLogin ? 'Accedi' : 'Crea Account';
+  const msg = document.getElementById('auth-message');
+  msg.classList.add('hidden');
+}
+function showAuthMsg(text, isError = false) {
+  const msg = document.getElementById('auth-message');
+  msg.textContent = text;
+  msg.className = `text-xs rounded-lg px-3 py-2 typo-description ${isError ? 'bg-red-50 text-red-600' : 'bg-cobalt/10 text-cobalt'}`;
+  msg.classList.remove('hidden');
+}
+function updateAuthUI() {
+  const dot = document.getElementById('auth-dot');
+  const outView = document.getElementById('auth-logged-out-view');
+  const inView = document.getElementById('auth-logged-in-view');
+  if (currentUser) {
+    dot.classList.remove('hidden');
+    outView.classList.add('hidden');
+    inView.classList.remove('hidden');
+    const displayName = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
+    document.getElementById('auth-user-name').textContent = displayName;
+    document.getElementById('auth-user-email').textContent = currentUser.email;
+  } else {
+    dot.classList.add('hidden');
+    outView.classList.remove('hidden');
+    inView.classList.add('hidden');
+  }
+}
+async function handleAuthSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const fullName = document.getElementById('auth-name').value.trim();
+  const btn = document.getElementById('auth-submit-btn');
+  btn.disabled = true;
+
+  try {
+    if (authMode === 'login') {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showAuthMsg('Credenziali non valide: ' + error.message, true);
+      currentUser = data.user;
+      updateAuthUI();
+    } else {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName } }
+      });
+      if (error) return showAuthMsg('Errore registrazione: ' + error.message, true);
+      if (data.session) {
+        currentUser = data.user;
+        updateAuthUI();
+      } else {
+        showAuthMsg('Registrazione completata! Controlla la tua email per confermare l\'account.', false);
+      }
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function handleLogout() {
+  await sb.auth.signOut();
+  currentUser = null;
+  updateAuthUI();
+}
+async function initAuthSession() {
+  try {
+    const { data } = await sb.auth.getSession();
+    currentUser = data?.session?.user || null;
+    updateAuthUI();
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      updateAuthUI();
+    });
+  } catch (_) {}
+}
+
+// --- CACHE & CORE ---
 function saveLocalCache() {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
@@ -1215,8 +1389,8 @@ function applySectionToDOM(sec) {
       applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent });
     } catch (_) {}
   }
-  if (sec.section_key === 'catalog_header') {
-    document.getElementById('catalog-title').textContent = sec.title ?? '';
+  if (sec.section_key === 'catalog_header' && sec.title) {
+    document.getElementById('catalog-title').textContent = sec.title;
   }
   if (sec.section_key === 'footer_config' && sec.subtitle) {
     try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {}
@@ -1235,6 +1409,7 @@ function applyPromoToDOM(promo) {
   document.getElementById('promo-text').textContent = promo.announcement_text ?? '';
   document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? '';
   FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
+  updateHeaderOffset();
   renderCart();
 }
 
@@ -1860,6 +2035,8 @@ renderFooterConfig();
 renderSubButtons();
 renderProducts();
 renderCart();
+updateHeaderOffset();
+initAuthSession();
 loadAllFromSupabase();
 subscribeRealtime();
 </script>

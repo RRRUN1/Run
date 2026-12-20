@@ -89,9 +89,9 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Header trasparente con sfocatura che richiama il video banner */
+/* Header trasparente sopra il video: nessuna sfocatura sul video, solo vetro sull'header */
 #main-header.header-glass {
-  background-color: transparent !important;
+  background-color: rgba(11, 13, 16, 0.14) !important;
   backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
   -webkit-backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
 }
@@ -103,72 +103,113 @@ body {
 <div id="page-fixed-bg" class="hidden fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"></div>
 
 <!-- TOP ANNOUNCEMENT BAR -->
-<div id="top-promo-bar" class="bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4 border-b border-white/10">
+<div id="top-promo-bar" class="relative z-40 bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4 border-b border-white/10">
   <span id="promo-text" class="typo-subtitle">Spedizione gratuita sopra i 150€ &nbsp;•&nbsp; Nuova collezione</span>
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- NAVBAR (Trasparente con blur del video di default o colore da DB) -->
-<header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-    <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
-      <img
-        id="nav-logo-img"
-        src="logo-run.png"
-        alt="RUN Logo"
-        class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
-        onerror="this.style.display='none'"
-      />
-      <div class="flex flex-col leading-none">
-        <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
-        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Glacier Systems</span>
+<!-- HERO + HEADER OVERLAY WRAPPER (così l'header trasparente sta sopra il video banner fin dall'inizio) -->
+<div class="relative">
+  <!-- NAVBAR (Trasparente con blur del video di default o colore da DB) -->
+  <header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
+      <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+        <img
+          id="nav-logo-img"
+          src="logo-run.png"
+          alt="RUN Logo"
+          class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
+          onerror="this.style.display='none'"
+        />
+        <div class="flex flex-col leading-none">
+          <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
+          <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Glacier Systems</span>
+        </div>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
+        <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
+        <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
+        <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
+        <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+          </svg>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-chalk text-graphite px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt hover:text-white transition-colors typo-subtitle">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Carrello</span>
+          <span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
       </div>
     </div>
 
-    <!-- Desktop Nav Links -->
-    <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
-      <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
-      <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
-      <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
-      <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
-    </nav>
-
-    <!-- Actions -->
-    <div class="flex items-center gap-3">
-      <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+    <!-- Search Bar Dropdown -->
+    <div id="search-bar" style="background-color: rgba(11, 13, 16, 0.72);" class="hidden border-t border-white/10 px-4 sm:px-6 lg:px-8 py-3 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-chalk/55" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>
-      </button>
-
-      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-chalk text-graphite px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-cobalt hover:text-white transition-colors typo-subtitle">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-        </svg>
-        <span class="hidden sm:inline">Carrello</span>
-        <span id="cart-badge" class="bg-cobalt text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-      </button>
+        <input
+          id="search-input"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
+          class="w-full bg-transparent text-sm text-chalk placeholder-chalk/45 focus:outline-none typo-description"
+        />
+        <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/70 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Search Bar Dropdown -->
-  <div id="search-bar" style="background-color: rgba(11, 13, 16, 0.85);" class="hidden border-t border-white/10 px-4 sm:px-6 lg:px-8 py-3 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto flex items-center gap-3">
-      <svg class="w-4 h-4 text-chalk/55" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
-      </svg>
-      <input
-        id="search-input"
-        type="text"
-        oninput="handleSearch(this.value)"
-        placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
-        class="w-full bg-transparent text-sm text-chalk placeholder-chalk/45 focus:outline-none typo-description"
-      />
-      <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/70 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+  <!-- HERO BANNER SECTION (video nitido a tutta altezza, parte anche sotto l'header trasparente) -->
+  <section class="relative overflow-hidden bg-graphite -mt-20 sm:-mt-24 pt-20 sm:pt-24 min-h-[68vh] sm:min-h-[78vh] md:min-h-[86vh] border-b border-mist flex items-end">
+    <video
+      id="hero-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
+      onerror="handleHeroVideoError()"
+    ></video>
+    <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
+
+    <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
+      <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
+        <!-- Logo fisso OR Scritta alternativa sul banner -->
+        <div id="hero-logo-wrap" class="hidden flex justify-start">
+          <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
+          <span id="hero-fixed-text" class="hidden text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
+        </div>
+
+        <!-- Didascalia sul banner -->
+        <div id="hero-caption-wrap" class="hidden flex justify-start">
+          <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
+        </div>
+
+        <!-- Tasto Acquista ora (orientamento e colore box da DB) -->
+        <div id="hero-cta-wrap" class="hidden flex items-center justify-center">
+          <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
+            Acquista ora
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
-</header>
+  </section>
+</div>
 
 <!-- MOBILE LEFT DRAWER MENU (solo mobile) -->
 <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
@@ -185,47 +226,6 @@ body {
     <a href="#catalogo" onclick="selectMacro('sport'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Sport</a>
   </nav>
 </aside>
-
-<!-- HERO BANNER SECTION (logo o scritta alternativa, didascalia e tasto Acquista ora in basso con intervallo da DB) -->
-<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex items-end">
-  <video
-    id="hero-bg-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="auto"
-    class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
-    onerror="handleHeroVideoError()"
-  ></video>
-  <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
-
-  <!-- Layer di sfocatura coerente con l'header trasparente -->
-  <div id="hero-blur-tint" class="hidden absolute inset-0 pointer-events-none" style="backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);"></div>
-
-  <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
-    <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
-      <!-- Logo fisso OR Scritta alternativa sul banner -->
-      <div id="hero-logo-wrap" class="hidden flex justify-start">
-        <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
-        <span id="hero-fixed-text" class="hidden text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
-      </div>
-
-      <!-- Didascalia sul banner -->
-      <div id="hero-caption-wrap" class="hidden flex justify-start">
-        <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
-      </div>
-
-      <!-- Tasto Acquista ora (orientamento e colore box da DB) -->
-      <div id="hero-cta-wrap" class="hidden flex items-center justify-center">
-        <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
-          Acquista ora
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- CATALOG SECTION -->
 <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -476,7 +476,7 @@ body {
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfocatura Header / Video (px)</label>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfocatura Vetro Header (px)</label>
             <input id="adm-header-blur" type="number" min="0" max="48" step="1" placeholder="14" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
@@ -968,12 +968,6 @@ function applyHeroOverlayToDOM(cfg) {
   };
 
   document.documentElement.style.setProperty('--header-blur', `${blurPx}px`);
-  const blurTint = document.getElementById('hero-blur-tint');
-  if (blurTint) {
-    blurTint.style.backdropFilter = blurPx > 0 ? `blur(${Math.round(blurPx * 0.35)}px)` : 'none';
-    blurTint.style.webkitBackdropFilter = blurPx > 0 ? `blur(${Math.round(blurPx * 0.35)}px)` : 'none';
-    blurTint.classList.toggle('hidden', blurPx <= 0);
-  }
 
   const box = document.getElementById('hero-overlay-box');
   const stack = document.getElementById('hero-bottom-stack');
@@ -1165,7 +1159,7 @@ function applyThemeToDOM(theme) {
   const searchEl = document.getElementById('search-bar');
   if (isTransparent || !hasCustomColor) {
     headerEl.classList.add('header-glass');
-    headerEl.style.backgroundColor = 'transparent';
+    headerEl.style.backgroundColor = '';
     searchEl.style.backgroundColor = 'rgba(11, 13, 16, 0.72)';
   } else {
     headerEl.classList.remove('header-glass');

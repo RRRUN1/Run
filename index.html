@@ -26,6 +26,9 @@
         if (c.typography.subtitle_font) r.setProperty('--font-subtitle', `'${c.typography.subtitle_font.replace(/'/g, '')}', 'Inter', sans-serif`);
         if (c.typography.description_font) r.setProperty('--font-description', `'${c.typography.description_font.replace(/'/g, '')}', 'Inter', sans-serif`);
       }
+      if (c.heroOverlay && typeof c.heroOverlay.header_blur_px === 'number') {
+        r.setProperty('--header-blur', `${c.heroOverlay.header_blur_px}px`);
+      }
     } else {
       document.documentElement.classList.add('first-boot-loading');
     }
@@ -62,13 +65,14 @@ tailwind.config = {
   --color-chalk: #F6F7F4;
   --color-page-bg: #F6F7F4;
   --color-graphite: #16191D;
-  --color-header-bg: #0B0D10;
+  --color-header-bg: transparent;
   --color-mist: #DCE1E6;
   --color-cobalt: #2537FF;
   --color-cyanoptic: #00E5FF;
   --font-title: 'Space Grotesk', sans-serif;
   --font-subtitle: 'Inter', sans-serif;
   --font-description: 'Inter', sans-serif;
+  --header-blur: 14px;
 }
 html.first-boot-loading body {
   opacity: 0;
@@ -84,6 +88,13 @@ body {
 .typo-description { font-family: var(--font-description) !important; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Header trasparente con sfocatura che richiama il video banner */
+#main-header.header-glass {
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--header-blur, 14px)) saturate(135%);
+}
 </style>
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
@@ -97,8 +108,8 @@ body {
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- NAVBAR (Nera o Trasparente da DB) -->
-<header id="main-header" style="background-color: var(--color-header-bg, #0B0D10);" class="sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
+<!-- NAVBAR (Trasparente con blur del video di default o colore da DB) -->
+<header id="main-header" class="header-glass sticky top-0 z-40 text-chalk border-b border-white/10 transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
     <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
@@ -142,7 +153,7 @@ body {
   </div>
 
   <!-- Search Bar Dropdown -->
-  <div id="search-bar" style="background-color: var(--color-header-bg, #0B0D10);" class="hidden border-t border-white/10 px-4 sm:px-6 lg:px-8 py-3">
+  <div id="search-bar" style="background-color: rgba(11, 13, 16, 0.85);" class="hidden border-t border-white/10 px-4 sm:px-6 lg:px-8 py-3 backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex items-center gap-3">
       <svg class="w-4 h-4 text-chalk/55" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
@@ -161,7 +172,7 @@ body {
 
 <!-- MOBILE LEFT DRAWER MENU (solo mobile) -->
 <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
-<aside id="mobile-menu-drawer" style="background-color: var(--color-header-bg, #0B0D10);" class="md:hidden fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] text-chalk border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+<aside id="mobile-menu-drawer" style="background-color: #0B0D10;" class="md:hidden fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] text-chalk border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
   <div class="px-5 h-20 border-b border-white/10 flex items-center justify-between">
     <span class="typo-title font-bold text-xl tracking-tight text-chalk">Menu</span>
     <button onclick="toggleMobileMenu(false)" aria-label="Chiudi menu" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cobalt text-chalk flex items-center justify-center">✕</button>
@@ -175,7 +186,7 @@ body {
   </nav>
 </aside>
 
-<!-- HERO BANNER SECTION (logo, didascalia e tasto Acquista ora raggruppati in basso con intervallo da DB) -->
+<!-- HERO BANNER SECTION (logo o scritta alternativa, didascalia e tasto Acquista ora in basso con intervallo da DB) -->
 <section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex items-end">
   <video
     id="hero-bg-video"
@@ -190,11 +201,15 @@ body {
   ></video>
   <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
+  <!-- Layer di sfocatura coerente con l'header trasparente -->
+  <div id="hero-blur-tint" class="hidden absolute inset-0 pointer-events-none" style="backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);"></div>
+
   <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
     <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
-      <!-- Logo fisso sul banner -->
+      <!-- Logo fisso OR Scritta alternativa sul banner -->
       <div id="hero-logo-wrap" class="hidden flex justify-start">
-        <img id="hero-fixed-logo" src="" alt="" class="h-12 sm:h-16 w-auto object-contain drop-shadow" />
+        <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
+        <span id="hero-fixed-text" class="hidden text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
       </div>
 
       <!-- Didascalia sul banner -->
@@ -202,9 +217,9 @@ body {
         <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
       </div>
 
-      <!-- Tasto Acquista ora (sempre allineato al centro in basso, vicino a logo e didascalia) -->
+      <!-- Tasto Acquista ora (orientamento e colore box da DB) -->
       <div id="hero-cta-wrap" class="hidden flex items-center justify-center">
-        <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle bg-chalk text-graphite px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] hover:bg-cobalt hover:text-white transition-colors shadow-xl">
+        <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
           Acquista ora
         </a>
       </div>
@@ -442,7 +457,7 @@ body {
 
       <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo, CTA &amp; Didascalia (in basso)</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo/Scritta, CTA &amp; Didascalia</h3>
         <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner (tutti i formati / fallback immagine)</label>
@@ -452,32 +467,62 @@ body {
           </div>
           <p id="adm-hero-video-status" class="text-[11px] text-graphite/55 mt-1 hidden"></p>
         </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Banner (fallback o alternativa fissa)</label>
-          <div class="flex gap-2">
-            <input id="adm-hero-img" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
-            <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-img')" /></label>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
-          <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo Fisso sul Banner (vuoto = nascosto)</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Banner (fallback)</label>
             <div class="flex gap-2">
-              <input id="adm-hero-overlay-logo" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
-              <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-overlay-logo')" /></label>
+              <input id="adm-hero-img" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+              <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-img')" /></label>
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento Logo</label>
-            <select id="adm-hero-logo-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
-              <option value="left">Sinistra</option>
-              <option value="center">Centrale</option>
-              <option value="right">Destra</option>
-            </select>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sfocatura Header / Video (px)</label>
+            <input id="adm-header-blur" type="number" min="0" max="48" step="1" placeholder="14" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
 
+        <!-- Logo OR Scritta alternativa -->
+        <div class="p-4 bg-chalk rounded-xl border border-mist space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo Fisso sul Banner (vuoto = usa scritta)</label>
+              <div class="flex gap-2">
+                <input id="adm-hero-overlay-logo" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs bg-white" />
+                <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-overlay-logo')" /></label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento Logo/Scritta</label>
+              <select id="adm-hero-logo-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="left">Sinistra</option>
+                <option value="center">Centrale</option>
+                <option value="right">Destra</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Scritta Alternativa al Logo</label>
+              <input id="adm-hero-overlay-text" type="text" placeholder="Es. GLACIER FW26" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Font Scritta</label>
+              <select id="adm-hero-text-font" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="Space Grotesk">Space Grotesk</option>
+                <option value="Inter">Inter</option>
+                <option value="Syne">Syne</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Cormorant Garamond">Cormorant Garamond</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Scritta</label>
+              <input id="adm-hero-text-color" type="color" value="#FFFFFF" class="w-full h-10 rounded cursor-pointer bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Didascalia -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
           <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner (vuoto = nascosta)</label>
@@ -493,15 +538,35 @@ body {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
+        <!-- Tasto Acquista ora -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2 border-t border-mist">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto Acquista ora</label>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto</label>
             <input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto</label>
             <input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento</label>
+            <select id="adm-hero-cta-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="center">Centrale</option>
+              <option value="left">Sinistra</option>
+              <option value="right">Destra</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Box</label>
+            <input id="adm-hero-cta-bg" type="color" value="#F6F7F4" class="w-full h-10 rounded cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Testo</label>
+            <input id="adm-hero-cta-color" type="color" value="#16191D" class="w-full h-10 rounded cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Distanza Tra Elementi (px)</label>
             <input id="adm-hero-overlay-gap" type="number" min="0" max="120" step="1" placeholder="12" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
@@ -530,10 +595,13 @@ body {
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = rimosso)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
-        <label class="flex items-center gap-2.5 p-3 bg-chalk rounded-xl border border-mist cursor-pointer select-none">
-          <input id="adm-header-transparent" type="checkbox" class="w-4 h-4 accent-cobalt" />
-          <span class="text-xs font-bold uppercase tracking-wider text-graphite">Header Trasparente (da Database)</span>
-        </label>
+        <div class="flex flex-wrap items-center gap-4 p-3 bg-chalk rounded-xl border border-mist">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="adm-header-transparent" type="checkbox" class="w-4 h-4 accent-cobalt" />
+            <span class="text-xs font-bold uppercase tracking-wider text-graphite">Header Trasparente con Blur Video</span>
+          </label>
+          <button type="button" onclick="clearHeaderColor()" class="px-3 py-1 rounded-full bg-white border border-mist text-[11px] font-bold text-graphite/75 hover:border-cobalt">Azzera Colore Header</button>
+        </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo URL</label>
           <div class="flex gap-2">
@@ -544,7 +612,7 @@ body {
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-7 gap-3">
           <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo Sito</label><input id="adm-col-pagebg" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
-          <div><label class="block text-[10px] font-bold uppercase mb-1">Header</label><input id="adm-col-header" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Header (opz.)</label><input id="adm-col-header" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Chalk</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Graphite</label><input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Mist</label><input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
@@ -645,7 +713,7 @@ body {
       <!-- TAB 6: MEDIA -->
       <div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Carica Immagini, Video o Font su Supabase Storage</h3>
-        <input type="file" accept="image/*,video/*,.woff2,.woff,.ttf,.otf" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
+        <input type="file" accept="image/*,video/*,.woff2,.woff,.ttf,.otf" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
         <div id="uploaded-media-result" class="hidden p-3 bg-chalk rounded-xl border border-mist space-y-2">
           <p class="text-xs font-bold text-cobalt">File caricato! Copia questo link:</p>
           <input id="uploaded-media-url" type="text" readonly onclick="this.select()" class="w-full bg-white border border-mist rounded px-3 py-1.5 text-xs font-mono" />
@@ -686,15 +754,23 @@ let pageBgConfig = {
 let heroOverlayConfig = {
   logo_url: '',
   logo_align: 'left',
+  overlay_text: '',
+  overlay_text_font: 'Space Grotesk',
+  overlay_text_color: '#FFFFFF',
   caption: '',
   caption_align: 'left',
   cta_label: 'Acquista ora',
   cta_href: '#catalogo',
-  overlay_gap_px: 12
+  cta_align: 'center',
+  cta_bg_color: '#F6F7F4',
+  cta_text_color: '#16191D',
+  overlay_gap_px: 12,
+  header_blur_px: 14
 };
 
 let headerConfig = {
-  transparent: false
+  transparent: true,
+  custom_color_set: false
 };
 
 const SUBCATEGORIES = {
@@ -871,16 +947,33 @@ function applyHeroOverlayToDOM(cfg) {
   if (!cfg) return;
   const rawGap = Number(cfg.overlay_gap_px);
   const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
+  const rawBlur = Number(cfg.header_blur_px);
+  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 14;
 
   heroOverlayConfig = {
     logo_url: (cfg.logo_url || '').trim(),
     logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'left',
+    overlay_text: (cfg.overlay_text || '').trim(),
+    overlay_text_font: cfg.overlay_text_font || 'Space Grotesk',
+    overlay_text_color: cfg.overlay_text_color || '#FFFFFF',
     caption: (cfg.caption || '').trim(),
     caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
     cta_label: (cfg.cta_label ?? 'Acquista ora').trim(),
     cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo',
-    overlay_gap_px: gapPx
+    cta_align: ['left', 'center', 'right'].includes(cfg.cta_align) ? cfg.cta_align : 'center',
+    cta_bg_color: cfg.cta_bg_color || '#F6F7F4',
+    cta_text_color: cfg.cta_text_color || '#16191D',
+    overlay_gap_px: gapPx,
+    header_blur_px: blurPx
   };
+
+  document.documentElement.style.setProperty('--header-blur', `${blurPx}px`);
+  const blurTint = document.getElementById('hero-blur-tint');
+  if (blurTint) {
+    blurTint.style.backdropFilter = blurPx > 0 ? `blur(${Math.round(blurPx * 0.35)}px)` : 'none';
+    blurTint.style.webkitBackdropFilter = blurPx > 0 ? `blur(${Math.round(blurPx * 0.35)}px)` : 'none';
+    blurTint.classList.toggle('hidden', blurPx <= 0);
+  }
 
   const box = document.getElementById('hero-overlay-box');
   const stack = document.getElementById('hero-bottom-stack');
@@ -888,12 +981,25 @@ function applyHeroOverlayToDOM(cfg) {
 
   const logoWrap = document.getElementById('hero-logo-wrap');
   const logoEl = document.getElementById('hero-fixed-logo');
+  const textEl = document.getElementById('hero-fixed-text');
+  applyAlignClasses(logoWrap, heroOverlayConfig.logo_align);
+
   if (heroOverlayConfig.logo_url) {
     logoEl.src = heroOverlayConfig.logo_url;
-    applyAlignClasses(logoWrap, heroOverlayConfig.logo_align);
+    logoEl.classList.remove('hidden');
+    textEl.classList.add('hidden');
+    logoWrap.classList.remove('hidden');
+  } else if (heroOverlayConfig.overlay_text) {
+    textEl.textContent = heroOverlayConfig.overlay_text;
+    textEl.style.fontFamily = `'${heroOverlayConfig.overlay_text_font.replace(/'/g, '')}', 'Space Grotesk', sans-serif`;
+    textEl.style.color = heroOverlayConfig.overlay_text_color;
+    textEl.classList.remove('hidden');
+    logoEl.classList.add('hidden');
     logoWrap.classList.remove('hidden');
   } else {
     logoEl.src = '';
+    logoEl.classList.add('hidden');
+    textEl.classList.add('hidden');
     logoWrap.classList.add('hidden');
   }
 
@@ -919,12 +1025,15 @@ function applyHeroOverlayToDOM(cfg) {
   if (heroOverlayConfig.cta_label) {
     ctaBtn.textContent = heroOverlayConfig.cta_label;
     ctaBtn.href = heroOverlayConfig.cta_href;
+    ctaBtn.style.backgroundColor = heroOverlayConfig.cta_bg_color;
+    ctaBtn.style.color = heroOverlayConfig.cta_text_color;
+    applyAlignClasses(ctaWrap, heroOverlayConfig.cta_align);
     ctaWrap.classList.remove('hidden');
   } else {
     ctaWrap.classList.add('hidden');
   }
 
-  const hasAny = Boolean(heroOverlayConfig.logo_url || heroOverlayConfig.caption || heroOverlayConfig.cta_label);
+  const hasAny = Boolean(heroOverlayConfig.logo_url || heroOverlayConfig.overlay_text || heroOverlayConfig.caption || heroOverlayConfig.cta_label);
   box.classList.toggle('hidden', !hasAny);
 }
 
@@ -1029,28 +1138,41 @@ function setLogoSrcWithCacheBust(url) {
 }
 function previewLogo(url) { if (url && url.trim()) setLogoSrcWithCacheBust(url.trim()); }
 
+function clearHeaderColor() {
+  headerConfig.custom_color_set = false;
+  headerConfig.transparent = true;
+  document.getElementById('adm-header-transparent').checked = true;
+  applyThemeToDOM({ ...(cachedTheme || {}), header_bg_color: '', header_transparent: true });
+}
+
 function applyThemeToDOM(theme) {
   if (!theme) return;
   if (theme.color_chalk) document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
   if (theme.color_graphite) document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
-  const headerBg = theme.header_bg_color || '#0B0D10';
-  document.documentElement.style.setProperty('--color-header-bg', headerBg);
 
-  const isTransparent = Boolean(theme.header_transparent ?? headerConfig.transparent);
+  const hasCustomColor = Boolean(theme.header_bg_color && theme.header_bg_color.trim() && theme.header_bg_color !== 'transparent');
+  if (hasCustomColor) {
+    headerConfig.custom_color_set = true;
+    document.documentElement.style.setProperty('--color-header-bg', theme.header_bg_color);
+  }
+
+  const isTransparent = typeof theme.header_transparent === 'boolean'
+    ? theme.header_transparent
+    : (headerConfig.transparent ?? !hasCustomColor);
   headerConfig.transparent = isTransparent;
 
   const headerEl = document.getElementById('main-header');
   const searchEl = document.getElementById('search-bar');
-  if (isTransparent) {
-    headerEl.style.backgroundColor = 'rgba(11, 13, 16, 0.22)';
-    headerEl.classList.add('backdrop-blur-md');
-    searchEl.style.backgroundColor = 'rgba(11, 13, 16, 0.85)';
+  if (isTransparent || !hasCustomColor) {
+    headerEl.classList.add('header-glass');
+    headerEl.style.backgroundColor = 'transparent';
+    searchEl.style.backgroundColor = 'rgba(11, 13, 16, 0.72)';
   } else {
-    headerEl.style.backgroundColor = headerBg;
-    headerEl.classList.remove('backdrop-blur-md');
-    searchEl.style.backgroundColor = headerBg;
+    headerEl.classList.remove('header-glass');
+    headerEl.style.backgroundColor = theme.header_bg_color;
+    searchEl.style.backgroundColor = theme.header_bg_color;
   }
-  document.getElementById('mobile-menu-drawer').style.backgroundColor = headerBg;
+  document.getElementById('mobile-menu-drawer').style.backgroundColor = hasCustomColor ? theme.header_bg_color : '#0B0D10';
 
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
@@ -1205,6 +1327,9 @@ function syncFontSelects() {
       document.getElementById(`adm-font-${key}-custom`).value = current;
     }
   });
+  const textFontSel = document.getElementById('adm-hero-text-font');
+  textFontSel.innerHTML = optionsHtml;
+  textFontSel.value = allNames.includes(heroOverlayConfig.overlay_text_font) ? heroOverlayConfig.overlay_text_font : 'Space Grotesk';
 }
 
 function populateAdminForms() {
@@ -1225,12 +1350,21 @@ function populateAdminForms() {
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
   document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
+  document.getElementById('adm-header-blur').value = heroOverlayConfig.header_blur_px ?? 14;
+
   document.getElementById('adm-hero-overlay-logo').value = heroOverlayConfig.logo_url || '';
   document.getElementById('adm-hero-logo-align').value = heroOverlayConfig.logo_align || 'left';
-  document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? 'Acquista ora';
-  document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
+  document.getElementById('adm-hero-overlay-text').value = heroOverlayConfig.overlay_text || '';
+  document.getElementById('adm-hero-text-color').value = heroOverlayConfig.overlay_text_color || '#FFFFFF';
+
   document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
   document.getElementById('adm-hero-caption-align').value = heroOverlayConfig.caption_align || 'left';
+
+  document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? 'Acquista ora';
+  document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
+  document.getElementById('adm-hero-cta-align').value = heroOverlayConfig.cta_align || 'center';
+  document.getElementById('adm-hero-cta-bg').value = heroOverlayConfig.cta_bg_color || '#F6F7F4';
+  document.getElementById('adm-hero-cta-color').value = heroOverlayConfig.cta_text_color || '#16191D';
   document.getElementById('adm-hero-overlay-gap').value = heroOverlayConfig.overlay_gap_px ?? 12;
 
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
@@ -1245,7 +1379,8 @@ function populateAdminForms() {
 
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
-  document.getElementById('adm-col-header').value = styles.getPropertyValue('--color-header-bg').trim() || '#0B0D10';
+  const curHeader = styles.getPropertyValue('--color-header-bg').trim();
+  document.getElementById('adm-col-header').value = (curHeader && curHeader !== 'transparent') ? curHeader : '#0B0D10';
   document.getElementById('adm-col-chalk').value = styles.getPropertyValue('--color-chalk').trim() || '#F6F7F4';
   document.getElementById('adm-col-graphite').value = styles.getPropertyValue('--color-graphite').trim() || '#16191D';
   document.getElementById('adm-col-mist').value = styles.getPropertyValue('--color-mist').trim() || '#DCE1E6';
@@ -1336,14 +1471,24 @@ async function saveSectionsToDB() {
   const videoUrl = document.getElementById('adm-hero-video').value.trim();
   const rawGap = Number(document.getElementById('adm-hero-overlay-gap').value);
   const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
+  const rawBlur = Number(document.getElementById('adm-header-blur').value);
+  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 14;
+
   const overlayPayload = {
     logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),
     logo_align: document.getElementById('adm-hero-logo-align').value,
-    cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
-    cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo',
+    overlay_text: document.getElementById('adm-hero-overlay-text').value.trim(),
+    overlay_text_font: document.getElementById('adm-hero-text-font').value,
+    overlay_text_color: document.getElementById('adm-hero-text-color').value,
     caption: document.getElementById('adm-hero-overlay-caption').value.trim(),
     caption_align: document.getElementById('adm-hero-caption-align').value,
-    overlay_gap_px: gapPx
+    cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
+    cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo',
+    cta_align: document.getElementById('adm-hero-cta-align').value,
+    cta_bg_color: document.getElementById('adm-hero-cta-bg').value,
+    cta_text_color: document.getElementById('adm-hero-cta-color').value,
+    overlay_gap_px: gapPx,
+    header_blur_px: blurPx
   };
   const rows = [
     { section_key: 'hero', image_url: document.getElementById('adm-hero-img').value.trim() },
@@ -1380,8 +1525,8 @@ async function saveFooterToDB() {
 
 async function saveThemeToDB() {
   const logoUrl = document.getElementById('adm-logo-url').value.trim();
-  const headerBg = document.getElementById('adm-col-header').value;
   const headerTransparent = document.getElementById('adm-header-transparent').checked;
+  const headerBg = headerTransparent && !headerConfig.custom_color_set ? '' : document.getElementById('adm-col-header').value;
   const payload = {
     id: 1,
     brand_name: document.getElementById('adm-brand-name').value,
@@ -1403,7 +1548,7 @@ async function saveThemeToDB() {
   }
   if (error) return alert('Errore salvataggio tema: ' + error.message);
 
-  headerConfig = { transparent: headerTransparent };
+  headerConfig = { transparent: headerTransparent, custom_color_set: Boolean(headerBg) };
 
   const bgPayload = {
     bg_color: document.getElementById('adm-col-pagebg').value,

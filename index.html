@@ -32,6 +32,7 @@ tailwind.config = {
 <style>
 :root {
   --color-chalk: #F6F7F4;
+  --color-page-bg: #F6F7F4;
   --color-graphite: #16191D;
   --color-header-bg: #0B0D10;
   --color-mist: #DCE1E6;
@@ -42,7 +43,7 @@ tailwind.config = {
   --font-description: 'Inter', sans-serif;
 }
 body {
-  background-color: var(--color-chalk);
+  background-color: var(--color-page-bg);
   color: var(--color-graphite);
   font-family: var(--font-description);
 }
@@ -66,6 +67,9 @@ body {
 </style>
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
+
+<!-- SFONDO FISSO GLOBALE (dietro al sito, non intralcia il banner Hero) -->
+<div id="page-fixed-bg" class="hidden fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"></div>
 
 <!-- TOP ANNOUNCEMENT BAR -->
 <div id="top-promo-bar" class="bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4 border-b border-white/10">
@@ -135,8 +139,8 @@ body {
   </div>
 </header>
 
-<!-- HERO SECTION -->
-<section class="relative overflow-hidden grid-bg border-b border-mist">
+<!-- HERO SECTION (isolata con bg-chalk così il video/immagine banner non viene intralciato dallo sfondo fisso) -->
+<section class="relative overflow-hidden bg-chalk grid-bg border-b border-mist">
   <video
     id="hero-bg-video"
     autoplay
@@ -455,9 +459,9 @@ body {
         <button onclick="saveFooterToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Footer</button>
       </div>
 
-      <!-- TAB 4: THEME, FONTS & LOGO -->
+      <!-- TAB 4: THEME, BACKGROUND, FONTS & LOGO -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
-        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Header Nero &amp; Logo</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header Nero &amp; Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = rimosso)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
@@ -470,13 +474,29 @@ body {
           </div>
           <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" onerror="this.style.display='none'" />
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-7 gap-3">
+          <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo Sito</label><input id="adm-col-pagebg" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Header</label><input id="adm-col-header" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Chalk</label><input id="adm-col-chalk" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Graphite</label><input id="adm-col-graphite" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Mist</label><input id="adm-col-mist" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Cobalt</label><input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Cyan</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
+        </div>
+
+        <!-- SFONDO FISSO PAGINA -->
+        <div class="p-3.5 bg-chalk rounded-xl border border-mist space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-[11px] font-bold uppercase text-graphite/75">Immagine di Sfondo Fissa Sito (non intralcia il video/immagine banner)</label>
+            <div class="flex gap-2">
+              <label class="cursor-pointer bg-graphite text-chalk px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cobalt">
+                Upload
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-page-bg-img')" />
+              </label>
+              <button type="button" onclick="removePageBackgroundImage()" class="px-3 py-1.5 rounded-full bg-red-50 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-white">Rimuovi</button>
+            </div>
+          </div>
+          <input id="adm-page-bg-img" type="text" placeholder="URL immagine sfondo fissa (vuoto = nessun sfondo)" oninput="previewPageBg(this.value)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
         </div>
 
         <div class="pt-4 border-t border-mist space-y-4">
@@ -540,7 +560,7 @@ body {
           </div>
         </div>
 
-        <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Font &amp; Logo</button>
+        <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Sfondo, Font &amp; Logo</button>
       </div>
 
       <!-- TAB 5: PROMO -->
@@ -585,6 +605,11 @@ let typographyConfig = {
   subtitle_font: 'Inter',
   description_font: 'Inter',
   custom_fonts: []
+};
+
+let pageBgConfig = {
+  bg_color: '#F6F7F4',
+  bg_image_url: ''
 };
 
 const SUBCATEGORIES = {
@@ -685,6 +710,32 @@ function getFontFormat(url) {
   if (clean.endsWith('.woff')) return 'woff';
   if (clean.endsWith('.otf')) return 'opentype';
   return 'truetype';
+}
+
+function applyPageBackgroundToDOM(cfg) {
+  if (!cfg) return;
+  pageBgConfig = {
+    bg_color: cfg.bg_color || pageBgConfig.bg_color || '#F6F7F4',
+    bg_image_url: (cfg.bg_image_url || '').trim()
+  };
+  document.documentElement.style.setProperty('--color-page-bg', pageBgConfig.bg_color);
+  const bgLayer = document.getElementById('page-fixed-bg');
+  if (pageBgConfig.bg_image_url) {
+    bgLayer.style.backgroundImage = `url('${pageBgConfig.bg_image_url}')`;
+    bgLayer.classList.remove('hidden');
+  } else {
+    bgLayer.style.backgroundImage = '';
+    bgLayer.classList.add('hidden');
+  }
+}
+
+function previewPageBg(url) {
+  applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: url });
+}
+
+function removePageBackgroundImage() {
+  document.getElementById('adm-page-bg-img').value = '';
+  applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: '' });
 }
 
 function applyTypographyToDOM(cfg) {
@@ -819,6 +870,9 @@ function applySectionToDOM(sec) {
   }
   if (sec.section_key === 'typography_config' && sec.subtitle) {
     try { applyTypographyToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
+  }
+  if (sec.section_key === 'page_background' && sec.subtitle) {
+    try { applyPageBackgroundToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
   }
 }
 
@@ -961,12 +1015,14 @@ function populateAdminForms() {
   document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
 
   const styles = getComputedStyle(document.documentElement);
+  document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
   document.getElementById('adm-col-header').value = styles.getPropertyValue('--color-header-bg').trim() || '#0B0D10';
   document.getElementById('adm-col-chalk').value = styles.getPropertyValue('--color-chalk').trim() || '#F6F7F4';
   document.getElementById('adm-col-graphite').value = styles.getPropertyValue('--color-graphite').trim() || '#16191D';
   document.getElementById('adm-col-mist').value = styles.getPropertyValue('--color-mist').trim() || '#DCE1E6';
   document.getElementById('adm-col-cobalt').value = styles.getPropertyValue('--color-cobalt').trim() || '#2537FF';
   document.getElementById('adm-col-cyan').value = styles.getPropertyValue('--color-cyanoptic').trim() || '#00E5FF';
+  document.getElementById('adm-page-bg-img').value = pageBgConfig.bg_image_url || '';
 
   syncFontSelects();
 
@@ -1111,6 +1167,11 @@ async function saveThemeToDB() {
   }
   if (error) return alert('Errore salvataggio tema: ' + error.message);
 
+  const bgPayload = {
+    bg_color: document.getElementById('adm-col-pagebg').value,
+    bg_image_url: document.getElementById('adm-page-bg-img').value.trim()
+  };
+
   const titleFont = document.getElementById('adm-font-title-custom').value.trim() || document.getElementById('adm-font-title-select').value;
   const subtitleFont = document.getElementById('adm-font-subtitle-custom').value.trim() || document.getElementById('adm-font-subtitle-select').value;
   const descFont = document.getElementById('adm-font-desc-custom').value.trim() || document.getElementById('adm-font-desc-select').value;
@@ -1130,16 +1191,18 @@ async function saveThemeToDB() {
     description_font: descFont,
     custom_fonts: customFonts
   };
-  const { error: typoErr } = await sb.from('site_sections').upsert({
-    section_key: 'typography_config',
-    subtitle: JSON.stringify(typoPayload)
-  });
-  if (typoErr) return alert('Errore salvataggio font: ' + typoErr.message);
 
+  const { error: secErr } = await sb.from('site_sections').upsert([
+    { section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) },
+    { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) }
+  ]);
+  if (secErr) return alert('Errore salvataggio sfondo/font: ' + secErr.message);
+
+  applyPageBackgroundToDOM(bgPayload);
   applyTypographyToDOM(typoPayload);
   applyThemeToDOM({ ...payload, header_bg_color: headerBg });
   syncFontSelects();
-  alert('Colori, Header, Font e Logo aggiornati in tempo reale!');
+  alert('Colori, Sfondo, Header, Font e Logo aggiornati in tempo reale!');
 }
 
 async function savePromoToDB() {
@@ -1190,6 +1253,9 @@ async function uploadMediaToField(inputEl, targetInputId) {
     document.getElementById(targetInputId).value = url;
     if (targetInputId === 'adm-hero-video') {
       applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim());
+    }
+    if (targetInputId === 'adm-page-bg-img') {
+      previewPageBg(url);
     }
   }
 }
@@ -1375,6 +1441,7 @@ function subscribeNewsletter(e) {
   document.getElementById('newsletter-msg').classList.remove('hidden');
 }
 
+applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);
 renderHeroSpecs();
 renderFooterConfig();

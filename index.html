@@ -82,12 +82,6 @@ body {
 .typo-title { font-family: var(--font-title) !important; }
 .typo-subtitle { font-family: var(--font-subtitle) !important; }
 .typo-description { font-family: var(--font-description) !important; }
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(22, 25, 29, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 25, 29, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
@@ -181,50 +175,26 @@ body {
   </nav>
 </aside>
 
-<!-- HERO SECTION -->
-<section class="relative overflow-hidden bg-chalk grid-bg border-b border-mist">
+<!-- HERO BANNER SECTION (pulito: niente reticolo, niente strisce, solo logo fisso e didascalia dal DB) -->
+<section class="relative overflow-hidden bg-graphite min-h-[58vh] sm:min-h-[68vh] md:min-h-[76vh] border-b border-mist flex items-end">
   <video
     id="hero-bg-video"
     autoplay
     muted
     loop
     playsinline
-    preload="metadata"
-    class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+    webkit-playsinline
+    preload="auto"
+    class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none"
     onerror="handleHeroVideoError()"
   ></video>
-  <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
-  <svg class="absolute right-0 top-0 h-full w-full md:w-2/3 pointer-events-none opacity-80" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M800 120C680 140 590 220 520 320C450 420 360 510 210 560" stroke="#DCE1E6" stroke-width="1.5"/>
-    <path d="M800 170C700 190 620 260 560 350C500 440 410 520 280 580" stroke="#DCE1E6" stroke-width="1.5"/>
-    <path d="M800 220C710 245 645 305 595 385C545 465 465 540 350 600" stroke="#2537FF" stroke-width="1.5" stroke-opacity="0.35"/>
-    <path d="M800 275C725 300 675 350 630 420C585 490 520 555 420 600" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.45"/>
-    <circle cx="595" cy="385" r="4" fill="#2537FF"/>
-    <circle cx="520" cy="320" r="3" fill="#16191D"/>
-  </svg>
+  <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
-    <div class="max-w-2xl">
-      <div id="hero-badge-wrap" class="inline-flex items-center gap-2 border border-mist bg-white/90 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] mb-6 typo-subtitle">
-        <span class="w-2 h-2 rounded-full bg-cobalt"></span>
-        <span id="hero-badge">Drop 04 / Alta Quota &amp; Urban Trail</span>
-      </div>
-      <h1 class="typo-title font-bold text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.96] text-graphite mb-6">
-        <span id="hero-title">Ingegneria alpina.</span><br />
-        <span id="hero-highlight" class="text-cobalt">Zero peso superfluo.</span>
-      </h1>
-      <p id="hero-subtitle" class="typo-description text-graphite/70 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
-        Capi tecnici progettati per muoversi veloci tra creste ghiacciate e asfalto urbano.
-        Tessuti traspiranti 3-strati, cuciture termosaldate e silhouette essenziali.
-      </p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a id="hero-btn-1" href="#catalogo" class="typo-subtitle bg-cobalt text-white px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-graphite transition-colors">
-          Esplora il catalogo
-        </a>
-      </div>
+  <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="inline-flex flex-col items-start gap-2.5 max-w-xl">
+      <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
+      <p id="hero-fixed-caption" class="hidden typo-description text-sm sm:text-base text-white drop-shadow"></p>
     </div>
-
-    <div id="hero-specs" class="mt-16 pt-8 border-t border-mist grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl"></div>
   </div>
 </section>
 
@@ -458,17 +428,10 @@ body {
 
       <!-- TAB 2: HERO & SPECS -->
       <div id="admin-tab-sections" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
-        <h3 class="font-display font-bold text-base text-graphite">Hero, Titoli &amp; Mini Specs (vuoto = rimosso)</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Badge Hero</label><input id="adm-hero-badge" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Riga 1</label><input id="adm-hero-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Hero Evidenziato</label><input id="adm-hero-highlight" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-        </div>
-        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo / Descrizione Hero</label><textarea id="adm-hero-subtitle" rows="2" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea></div>
-        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Tasto Principale</label><input id="adm-hero-btn1" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+        <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo Fisso &amp; Didascalia</h3>
+        <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Hero (tutti i formati / fallback immagine)</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner (tutti i formati / fallback immagine)</label>
           <div class="flex gap-2">
             <input id="adm-hero-video" type="text" placeholder="https://... (lascia vuoto per immagine)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-cobalt text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-graphite">Upload Video<input type="file" accept="video/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-video')" /></label>
@@ -476,17 +439,26 @@ body {
           <p id="adm-hero-video-status" class="text-[11px] text-graphite/55 mt-1 hidden"></p>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Hero (fallback o alternativa fissa)</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Immagine Sfondo Banner (fallback o alternativa fissa)</label>
           <div class="flex gap-2">
             <input id="adm-hero-img" type="text" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-img')" /></label>
           </div>
         </div>
-        <div class="pt-3 border-t border-mist">
-          <p class="text-[11px] font-bold uppercase text-graphite/60 mb-2">Mini Specs (Valore | Etichetta)</p>
-          <div id="adm-specs-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-mist">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Logo Fisso sul Banner (vuoto = nascosto)</label>
+            <div class="flex gap-2">
+              <input id="adm-hero-overlay-logo" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+              <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-overlay-logo')" /></label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner (vuoto = nascosta)</label>
+            <input id="adm-hero-overlay-caption" type="text" placeholder="Scrivi didascalia..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
+          </div>
         </div>
-        <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Hero &amp; Specs</button>
+        <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Banner</button>
       </div>
 
       <!-- TAB 3: FOOTER -->
@@ -657,6 +629,11 @@ let pageBgConfig = {
   bg_image_url: ''
 };
 
+let heroOverlayConfig = {
+  logo_url: '',
+  caption: ''
+};
+
 const SUBCATEGORIES = {
   uomo: [
     { key: 'giacche', label: 'Giacche' },
@@ -687,13 +664,6 @@ const SUBCATEGORIES = {
   ]
 };
 
-let heroSpecs = [
-  { value: '28K mm', label: "Colonna d'acqua", accent: false },
-  { value: '215 g', label: 'Peso medio shell', accent: false },
-  { value: '100%', label: 'Nylon riciclato', accent: false },
-  { value: '-15°C', label: 'Testato in quota', accent: true }
-];
-
 let footerConfig = {
   desc: 'Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.',
   copyright: '©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.',
@@ -716,7 +686,6 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 
-// Cache locale per apertura istantanea senza flash
 function saveLocalCache() {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
@@ -725,7 +694,8 @@ function saveLocalCache() {
       promo: cachedPromo,
       products,
       pageBg: pageBgConfig,
-      typography: typographyConfig
+      typography: typographyConfig,
+      heroOverlay: heroOverlayConfig
     }));
   } catch (_) {}
 }
@@ -738,6 +708,7 @@ function hydrateFromLocalCache() {
     if (c.theme) { cachedTheme = c.theme; applyThemeToDOM(c.theme); }
     if (c.pageBg) applyPageBackgroundToDOM(c.pageBg);
     if (c.typography) applyTypographyToDOM(c.typography);
+    if (c.heroOverlay) applyHeroOverlayToDOM(c.heroOverlay);
     if (Array.isArray(c.sections)) {
       cachedSections = c.sections;
       const heroVid = c.sections.find(s => s.section_key === 'hero_video');
@@ -756,7 +727,6 @@ function revealApp() {
   document.documentElement.classList.remove('first-boot-loading');
 }
 
-// Mobile left drawer menu
 function toggleMobileMenu(open) {
   const overlay = document.getElementById('mobile-menu-overlay');
   const drawer = document.getElementById('mobile-menu-drawer');
@@ -765,7 +735,6 @@ function toggleMobileMenu(open) {
   drawer.classList.toggle('-translate-x-full', !open);
 }
 
-// Logo click: Mobile 1 clic = menu laterale nero | 3 clic rapidi = Admin DB
 let logoClickCount = 0, logoClickTimer = null, mobileSingleTimer = null;
 function handleLogoClick(e) {
   e.preventDefault();
@@ -826,6 +795,35 @@ function getFontFormat(url) {
   return 'truetype';
 }
 
+function applyHeroOverlayToDOM(cfg) {
+  if (!cfg) return;
+  heroOverlayConfig = {
+    logo_url: (cfg.logo_url || '').trim(),
+    caption: (cfg.caption || '').trim()
+  };
+  const box = document.getElementById('hero-overlay-box');
+  const logoEl = document.getElementById('hero-fixed-logo');
+  const capEl = document.getElementById('hero-fixed-caption');
+
+  if (heroOverlayConfig.logo_url) {
+    logoEl.src = heroOverlayConfig.logo_url;
+    logoEl.classList.remove('hidden');
+  } else {
+    logoEl.src = '';
+    logoEl.classList.add('hidden');
+  }
+
+  if (heroOverlayConfig.caption) {
+    capEl.textContent = heroOverlayConfig.caption;
+    capEl.classList.remove('hidden');
+  } else {
+    capEl.textContent = '';
+    capEl.classList.add('hidden');
+  }
+
+  box.classList.toggle('hidden', !heroOverlayConfig.logo_url && !heroOverlayConfig.caption);
+}
+
 function applyPageBackgroundToDOM(cfg) {
   if (!cfg) return;
   pageBgConfig = {
@@ -843,10 +841,7 @@ function applyPageBackgroundToDOM(cfg) {
   }
 }
 
-function previewPageBg(url) {
-  applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: url });
-}
-
+function previewPageBg(url) { applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: url }); }
 function removePageBackgroundImage() {
   document.getElementById('adm-page-bg-img').value = '';
   applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: '' });
@@ -873,16 +868,26 @@ function applyTypographyToDOM(cfg) {
   root.setProperty('--font-description', `'${typographyConfig.description_font.replace(/'/g, '')}', 'Inter', sans-serif`);
 }
 
+function tryPlayHeroVideo(videoEl) {
+  if (!videoEl || videoEl.classList.contains('hidden') || !videoEl.getAttribute('src')) return;
+  videoEl.muted = true;
+  videoEl.defaultMuted = true;
+  const p = videoEl.play();
+  if (p && typeof p.catch === 'function') p.catch(() => {});
+}
+
 function applyHeroMedia(videoUrl, imageUrl) {
   heroVideoUrl = (videoUrl || '').trim();
   const videoEl = document.getElementById('hero-bg-video');
   const imgEl = document.getElementById('hero-bg-img');
 
   if (heroVideoUrl) {
-    videoEl.src = heroVideoUrl;
+    if (videoEl.getAttribute('src') !== heroVideoUrl) {
+      videoEl.src = heroVideoUrl;
+      videoEl.load();
+    }
     videoEl.classList.remove('hidden');
-    videoEl.load();
-    videoEl.play().catch(() => {});
+    tryPlayHeroVideo(videoEl);
     imgEl.classList.add('hidden');
   } else {
     videoEl.pause();
@@ -948,25 +953,9 @@ function applyThemeToDOM(theme) {
 function applySectionToDOM(sec) {
   if (!sec) return;
   if (sec.section_key === 'hero') {
-    const badge = sec.badge_text ?? '';
-    const title = sec.title ?? '';
-    const highlight = sec.highlight_text ?? '';
-    const subtitle = sec.subtitle ?? '';
-    const btn1 = sec.primary_btn_label ?? '';
-
-    document.getElementById('hero-badge').textContent = badge;
-    document.getElementById('hero-badge-wrap').classList.toggle('hidden', !badge);
-    document.getElementById('hero-title').textContent = title;
-    document.getElementById('hero-highlight').textContent = highlight;
-    document.getElementById('hero-subtitle').textContent = subtitle;
-    document.getElementById('hero-subtitle').classList.toggle('hidden', !subtitle);
-    document.getElementById('hero-btn-1').textContent = btn1;
-    document.getElementById('hero-btn-1').classList.toggle('hidden', !btn1);
-
     const imgUrl = (sec.image_url || '').trim();
     const imgEl = document.getElementById('hero-bg-img');
-    if (imgUrl) imgEl.src = imgUrl;
-    else imgEl.src = '';
+    imgEl.src = imgUrl || '';
     applyHeroMedia(heroVideoUrl, imgUrl);
   }
   if (sec.section_key === 'hero_video') {
@@ -974,11 +963,11 @@ function applySectionToDOM(sec) {
     const imgUrl = (document.getElementById('hero-bg-img').getAttribute('src') || '').trim();
     applyHeroMedia(vidUrl, imgUrl);
   }
+  if (sec.section_key === 'hero_overlay' && sec.subtitle) {
+    try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
+  }
   if (sec.section_key === 'catalog_header') {
     document.getElementById('catalog-title').textContent = sec.title ?? '';
-  }
-  if (sec.section_key === 'hero_specs' && sec.subtitle) {
-    try { heroSpecs = JSON.parse(sec.subtitle); renderHeroSpecs(); } catch (_) {}
   }
   if (sec.section_key === 'footer_config' && sec.subtitle) {
     try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {}
@@ -998,15 +987,6 @@ function applyPromoToDOM(promo) {
   document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? '';
   FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
   renderCart();
-}
-
-function renderHeroSpecs() {
-  document.getElementById('hero-specs').innerHTML = heroSpecs.map(s => `
-    <div>
-      <p class="typo-title font-bold text-2xl ${s.accent ? 'text-cobalt' : 'text-graphite'}">${s.value}</p>
-      <p class="typo-subtitle text-[11px] uppercase tracking-wider text-graphite/55 mt-0.5">${s.label}</p>
-    </div>
-  `).join('');
 }
 
 function renderFooterConfig() {
@@ -1111,22 +1091,11 @@ function populateAdminForms() {
   `).join('');
 
   syncAdminSubcats();
-  document.getElementById('adm-hero-badge').value = document.getElementById('hero-badge').textContent;
-  document.getElementById('adm-hero-title').value = document.getElementById('hero-title').textContent;
-  document.getElementById('adm-hero-highlight').value = document.getElementById('hero-highlight').textContent;
-  document.getElementById('adm-hero-subtitle').value = document.getElementById('hero-subtitle').textContent;
-  document.getElementById('adm-hero-btn1').value = document.getElementById('hero-btn-1').textContent;
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
   document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
-
-  document.getElementById('adm-specs-editor').innerHTML = heroSpecs.map((s, i) => `
-    <div class="flex gap-2 items-center">
-      <input id="spec-val-${i}" type="text" value="${s.value}" class="w-28 border border-mist rounded-lg px-2.5 py-2 text-xs font-bold" />
-      <input id="spec-lbl-${i}" type="text" value="${s.label}" class="flex-1 border border-mist rounded-lg px-2.5 py-2 text-xs" />
-      <label class="text-[10px] flex items-center gap-1"><input id="spec-acc-${i}" type="checkbox" ${s.accent ? 'checked' : ''} />Cobalt</label>
-    </div>
-  `).join('');
+  document.getElementById('adm-hero-overlay-logo').value = heroOverlayConfig.logo_url || '';
+  document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
 
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
   document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
@@ -1227,25 +1196,16 @@ async function deleteProductFromDB(id) {
 }
 
 async function saveSectionsToDB() {
-  heroSpecs = heroSpecs.map((s, i) => ({
-    value: document.getElementById(`spec-val-${i}`).value,
-    label: document.getElementById(`spec-lbl-${i}`).value,
-    accent: document.getElementById(`spec-acc-${i}`).checked
-  }));
   const videoUrl = document.getElementById('adm-hero-video').value.trim();
+  const overlayPayload = {
+    logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),
+    caption: document.getElementById('adm-hero-overlay-caption').value.trim()
+  };
   const rows = [
-    {
-      section_key: 'hero',
-      badge_text: document.getElementById('adm-hero-badge').value,
-      title: document.getElementById('adm-hero-title').value,
-      highlight_text: document.getElementById('adm-hero-highlight').value,
-      subtitle: document.getElementById('adm-hero-subtitle').value,
-      primary_btn_label: document.getElementById('adm-hero-btn1').value,
-      image_url: document.getElementById('adm-hero-img').value.trim()
-    },
+    { section_key: 'hero', image_url: document.getElementById('adm-hero-img').value.trim() },
     { section_key: 'hero_video', image_url: videoUrl, subtitle: videoUrl },
-    { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value },
-    { section_key: 'hero_specs', subtitle: JSON.stringify(heroSpecs) }
+    { section_key: 'hero_overlay', subtitle: JSON.stringify(overlayPayload) },
+    { section_key: 'catalog_header', title: document.getElementById('adm-cat-title').value }
   ];
   const { error } = await sb.from('site_sections').upsert(rows);
   if (error) return alert('Errore salvataggio: ' + error.message);
@@ -1254,8 +1214,8 @@ async function saveSectionsToDB() {
     if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
     applySectionToDOM(r);
   });
-  renderHeroSpecs(); saveLocalCache();
-  alert('Hero, Video e Specs salvati in tempo reale!');
+  saveLocalCache();
+  alert('Banner salvato in tempo reale!');
 }
 
 async function saveFooterToDB() {
@@ -1374,7 +1334,7 @@ async function uploadFileToSupabaseStorage(file, statusElId = '') {
     alert('Errore upload: ' + error.message);
     return null;
   }
-  if (statusEl) statusEl.textContent = 'Upload completato. Ricordati di cliccare Salva Hero & Specs.';
+  if (statusEl) statusEl.textContent = 'Upload completato. Ricordati di cliccare Salva Banner.';
   return sb.storage.from('site-assets').getPublicUrl(cleanName).data.publicUrl;
 }
 async function uploadImageToField(inputEl, targetInputId) {
@@ -1574,14 +1534,26 @@ function subscribeNewsletter(e) {
   document.getElementById('newsletter-msg').classList.remove('hidden');
 }
 
-// Avvio immediato dalla cache + refresh silenzioso da Supabase
+const heroVideoEl = document.getElementById('hero-bg-video');
+['canplay', 'loadeddata'].forEach(ev => {
+  heroVideoEl.addEventListener(ev, () => tryPlayHeroVideo(heroVideoEl));
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) tryPlayHeroVideo(heroVideoEl);
+});
+document.addEventListener('pointerdown', () => {
+  if (heroVideoEl && !heroVideoEl.classList.contains('hidden') && heroVideoEl.paused) {
+    tryPlayHeroVideo(heroVideoEl);
+  }
+}, { once: true });
+
 const hadCache = hydrateFromLocalCache();
 if (hadCache) revealApp();
 else setTimeout(revealApp, 1800);
 
 applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);
-renderHeroSpecs();
+applyHeroOverlayToDOM(heroOverlayConfig);
 renderFooterConfig();
 renderSubButtons();
 renderProducts();

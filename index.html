@@ -4,6 +4,34 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RUN — Glacier Systems | Technical Outdoor Apparel</title>
+<script>
+// Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts)
+(function() {
+  try {
+    const raw = localStorage.getItem('run_site_cache_v1');
+    if (raw) {
+      const c = JSON.parse(raw);
+      const r = document.documentElement.style;
+      if (c.theme) {
+        if (c.theme.color_chalk) r.setProperty('--color-chalk', c.theme.color_chalk);
+        if (c.theme.color_graphite) r.setProperty('--color-graphite', c.theme.color_graphite);
+        if (c.theme.header_bg_color) r.setProperty('--color-header-bg', c.theme.header_bg_color);
+        if (c.theme.color_mist) r.setProperty('--color-mist', c.theme.color_mist);
+        if (c.theme.color_cobalt) r.setProperty('--color-cobalt', c.theme.color_cobalt);
+        if (c.theme.color_cyanoptic) r.setProperty('--color-cyanoptic', c.theme.color_cyanoptic);
+      }
+      if (c.pageBg && c.pageBg.bg_color) r.setProperty('--color-page-bg', c.pageBg.bg_color);
+      if (c.typography) {
+        if (c.typography.title_font) r.setProperty('--font-title', `'${c.typography.title_font.replace(/'/g, '')}', 'Space Grotesk', sans-serif`);
+        if (c.typography.subtitle_font) r.setProperty('--font-subtitle', `'${c.typography.subtitle_font.replace(/'/g, '')}', 'Inter', sans-serif`);
+        if (c.typography.description_font) r.setProperty('--font-description', `'${c.typography.description_font.replace(/'/g, '')}', 'Inter', sans-serif`);
+      }
+    } else {
+      document.documentElement.classList.add('first-boot-loading');
+    }
+  } catch (_) {}
+})();
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,20 +70,18 @@ tailwind.config = {
   --font-subtitle: 'Inter', sans-serif;
   --font-description: 'Inter', sans-serif;
 }
+html.first-boot-loading body {
+  opacity: 0;
+}
 body {
   background-color: var(--color-page-bg);
   color: var(--color-graphite);
   font-family: var(--font-description);
+  transition: opacity 0.15s ease;
 }
-.typo-title {
-  font-family: var(--font-title) !important;
-}
-.typo-subtitle {
-  font-family: var(--font-subtitle) !important;
-}
-.typo-description {
-  font-family: var(--font-description) !important;
-}
+.typo-title { font-family: var(--font-title) !important; }
+.typo-subtitle { font-family: var(--font-subtitle) !important; }
+.typo-description { font-family: var(--font-description) !important; }
 .grid-bg {
   background-image:
     linear-gradient(to right, rgba(22, 25, 29, 0.04) 1px, transparent 1px),
@@ -68,7 +94,7 @@ body {
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
 
-<!-- SFONDO FISSO GLOBALE (dietro al sito, non intralcia il banner Hero) -->
+<!-- SFONDO FISSO GLOBALE -->
 <div id="page-fixed-bg" class="hidden fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"></div>
 
 <!-- TOP ANNOUNCEMENT BAR -->
@@ -80,8 +106,8 @@ body {
 <!-- NAVBAR (FISSA, NERA, NON TRASPARENTE) -->
 <header id="main-header" style="background-color: var(--color-header-bg, #0B0D10);" class="sticky top-0 z-40 text-chalk border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-    <!-- Logo (3 clic = Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoTripleClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+    <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
+    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
       <img
         id="nav-logo-img"
         src="logo-run.png"
@@ -95,7 +121,7 @@ body {
       </div>
     </div>
 
-    <!-- Nav Links (Categorie più grandi) -->
+    <!-- Desktop Nav Links -->
     <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
       <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
       <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
@@ -139,7 +165,23 @@ body {
   </div>
 </header>
 
-<!-- HERO SECTION (isolata con bg-chalk così il video/immagine banner non viene intralciato dallo sfondo fisso) -->
+<!-- MOBILE LEFT DRAWER MENU (solo mobile) -->
+<div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
+<aside id="mobile-menu-drawer" style="background-color: var(--color-header-bg, #0B0D10);" class="md:hidden fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] text-chalk border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+  <div class="px-5 h-20 border-b border-white/10 flex items-center justify-between">
+    <span class="typo-title font-bold text-xl tracking-tight text-chalk">Menu</span>
+    <button onclick="toggleMobileMenu(false)" aria-label="Chiudi menu" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cobalt text-chalk flex items-center justify-center">✕</button>
+  </div>
+  <nav class="flex-1 p-5 flex flex-col gap-2 typo-subtitle">
+    <a href="#catalogo" onclick="selectMacro('tutti'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Tutti</a>
+    <a href="#catalogo" onclick="selectMacro('uomo'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Uomo</a>
+    <a href="#catalogo" onclick="selectMacro('donna'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Donna</a>
+    <a href="#catalogo" onclick="selectMacro('bambino'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Bambino</a>
+    <a href="#catalogo" onclick="selectMacro('sport'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Sport</a>
+  </nav>
+</aside>
+
+<!-- HERO SECTION -->
 <section class="relative overflow-hidden bg-chalk grid-bg border-b border-mist">
   <video
     id="hero-bg-video"
@@ -484,7 +526,6 @@ body {
           <div><label class="block text-[10px] font-bold uppercase mb-1">Cyan</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
         </div>
 
-        <!-- SFONDO FISSO PAGINA -->
         <div class="p-3.5 bg-chalk rounded-xl border border-mist space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label class="text-[11px] font-bold uppercase text-graphite/75">Immagine di Sfondo Fissa Sito (non intralcia il video/immagine banner)</label>
@@ -593,10 +634,14 @@ const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+const CACHE_KEY = 'run_site_cache_v1';
 const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
 let activePromoId = null;
 let heroVideoUrl = '';
+let cachedTheme = null;
+let cachedSections = [];
+let cachedPromo = null;
 
 const DEFAULT_FONTS = ['Space Grotesk', 'Inter', 'Syne', 'JetBrains Mono', 'Cormorant Garamond'];
 
@@ -671,15 +716,84 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 
-// Triplo clic logo
-let logoClickCount = 0, logoClickTimer = null;
-function handleLogoTripleClick(e) {
+// Cache locale per apertura istantanea senza flash
+function saveLocalCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      theme: cachedTheme,
+      sections: cachedSections,
+      promo: cachedPromo,
+      products,
+      pageBg: pageBgConfig,
+      typography: typographyConfig
+    }));
+  } catch (_) {}
+}
+
+function hydrateFromLocalCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return false;
+    const c = JSON.parse(raw);
+    if (c.theme) { cachedTheme = c.theme; applyThemeToDOM(c.theme); }
+    if (c.pageBg) applyPageBackgroundToDOM(c.pageBg);
+    if (c.typography) applyTypographyToDOM(c.typography);
+    if (Array.isArray(c.sections)) {
+      cachedSections = c.sections;
+      const heroVid = c.sections.find(s => s.section_key === 'hero_video');
+      if (heroVid) heroVideoUrl = (heroVid.image_url || heroVid.subtitle || '').trim();
+      c.sections.forEach(applySectionToDOM);
+    }
+    if (c.promo) { cachedPromo = c.promo; applyPromoToDOM(c.promo); }
+    if (Array.isArray(c.products) && c.products.length) products = c.products;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function revealApp() {
+  document.documentElement.classList.remove('first-boot-loading');
+}
+
+// Mobile left drawer menu
+function toggleMobileMenu(open) {
+  const overlay = document.getElementById('mobile-menu-overlay');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  if (!overlay || !drawer) return;
+  overlay.classList.toggle('hidden', !open);
+  drawer.classList.toggle('-translate-x-full', !open);
+}
+
+// Logo click: Mobile 1 clic = menu laterale nero | 3 clic rapidi = Admin DB
+let logoClickCount = 0, logoClickTimer = null, mobileSingleTimer = null;
+function handleLogoClick(e) {
   e.preventDefault();
   logoClickCount++;
   clearTimeout(logoClickTimer);
-  if (logoClickCount >= 3) { logoClickCount = 0; openPinModal(); return; }
-  logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 650);
+  clearTimeout(mobileSingleTimer);
+
+  if (logoClickCount >= 3) {
+    logoClickCount = 0;
+    toggleMobileMenu(false);
+    openPinModal();
+    return;
+  }
+
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+  if (isMobile && logoClickCount === 1) {
+    mobileSingleTimer = setTimeout(() => {
+      if (logoClickCount === 1) {
+        const isClosed = document.getElementById('mobile-menu-drawer').classList.contains('-translate-x-full');
+        toggleMobileMenu(isClosed);
+      }
+      logoClickCount = 0;
+    }, 240);
+  } else {
+    logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 650);
+  }
 }
+
 function openPinModal() {
   document.getElementById('pin-error').classList.add('hidden');
   const input = document.getElementById('admin-pin-input');
@@ -814,6 +928,7 @@ function applyThemeToDOM(theme) {
   document.documentElement.style.setProperty('--color-header-bg', headerBg);
   document.getElementById('main-header').style.backgroundColor = headerBg;
   document.getElementById('search-bar').style.backgroundColor = headerBg;
+  document.getElementById('mobile-menu-drawer').style.backgroundColor = headerBg;
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
@@ -905,22 +1020,23 @@ function renderFooterConfig() {
 
 async function loadAllFromSupabase() {
   try {
-    const { data: theme } = await sb.from('site_theme').select('*').eq('id', 1).maybeSingle();
-    if (theme) applyThemeToDOM(theme);
+    const [themeRes, sectionsRes, promoRes, prodRes] = await Promise.all([
+      sb.from('site_theme').select('*').eq('id', 1).maybeSingle(),
+      sb.from('site_sections').select('*'),
+      sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle(),
+      sb.from('products').select('*, product_variants(*)').eq('visible', true).order('id', { ascending: true })
+    ]);
 
-    const { data: sections } = await sb.from('site_sections').select('*');
-    if (sections && sections.length) {
-      const heroVid = sections.find(s => s.section_key === 'hero_video');
+    if (themeRes.data) { cachedTheme = themeRes.data; applyThemeToDOM(themeRes.data); }
+    if (sectionsRes.data && sectionsRes.data.length) {
+      cachedSections = sectionsRes.data;
+      const heroVid = sectionsRes.data.find(s => s.section_key === 'hero_video');
       if (heroVid) heroVideoUrl = (heroVid.image_url || heroVid.subtitle || '').trim();
-      sections.forEach(applySectionToDOM);
+      sectionsRes.data.forEach(applySectionToDOM);
     }
-
-    const { data: promo } = await sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle();
-    if (promo) applyPromoToDOM(promo);
-
-    const { data: dbProducts, error: prodErr } = await sb.from('products').select('*, product_variants(*)').eq('visible', true).order('id', { ascending: true });
-    if (!prodErr && dbProducts) {
-      products = dbProducts.map(p => ({
+    if (promoRes.data) { cachedPromo = promoRes.data; applyPromoToDOM(promoRes.data); }
+    if (!prodRes.error && prodRes.data) {
+      products = prodRes.data.map(p => ({
         id: p.id,
         name: p.name ?? '',
         category: (p.category || 'uomo').toLowerCase(),
@@ -934,16 +1050,23 @@ async function loadAllFromSupabase() {
       }));
       renderProducts();
     }
+    saveLocalCache();
   } catch (err) {
     console.warn('Errore lettura Supabase:', err);
+  } finally {
+    revealApp();
   }
 }
 
 function subscribeRealtime() {
   sb.channel('run-live-site')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => applyThemeToDOM(p.new))
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_sections' }, p => applySectionToDOM(p.new))
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'promotions' }, p => applyPromoToDOM(p.new))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_theme' }, p => { cachedTheme = p.new; applyThemeToDOM(p.new); saveLocalCache(); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_sections' }, p => {
+      const idx = cachedSections.findIndex(s => s.section_key === p.new.section_key);
+      if (idx >= 0) cachedSections[idx] = p.new; else cachedSections.push(p.new);
+      applySectionToDOM(p.new); saveLocalCache();
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'promotions' }, p => { cachedPromo = p.new; applyPromoToDOM(p.new); saveLocalCache(); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => loadAllFromSupabase())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'product_variants' }, () => loadAllFromSupabase())
     .subscribe();
@@ -1100,7 +1223,7 @@ async function deleteProductFromDB(id) {
   if (!confirm('Eliminare questo prodotto?')) return;
   const { error } = await sb.from('products').delete().eq('id', id);
   if (error) return alert('Errore eliminazione: ' + error.message);
-  products = products.filter(p => p.id !== id); renderProducts(); populateAdminForms();
+  products = products.filter(p => p.id !== id); renderProducts(); saveLocalCache(); populateAdminForms();
 }
 
 async function saveSectionsToDB() {
@@ -1126,8 +1249,12 @@ async function saveSectionsToDB() {
   ];
   const { error } = await sb.from('site_sections').upsert(rows);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  rows.forEach(applySectionToDOM);
-  renderHeroSpecs();
+  rows.forEach(r => {
+    const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
+    if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
+    applySectionToDOM(r);
+  });
+  renderHeroSpecs(); saveLocalCache();
   alert('Hero, Video e Specs salvati in tempo reale!');
 }
 
@@ -1141,7 +1268,9 @@ async function saveFooterToDB() {
   const row = { section_key: 'footer_config', subtitle: JSON.stringify(footerConfig) };
   const { error } = await sb.from('site_sections').upsert(row);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  renderFooterConfig();
+  const idx = cachedSections.findIndex(s => s.section_key === 'footer_config');
+  if (idx >= 0) cachedSections[idx] = row; else cachedSections.push(row);
+  renderFooterConfig(); saveLocalCache();
   alert('Footer salvato in tempo reale!');
 }
 
@@ -1192,16 +1321,24 @@ async function saveThemeToDB() {
     custom_fonts: customFonts
   };
 
-  const { error: secErr } = await sb.from('site_sections').upsert([
+  const secRows = [
     { section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) },
     { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) }
-  ]);
+  ];
+  const { error: secErr } = await sb.from('site_sections').upsert(secRows);
   if (secErr) return alert('Errore salvataggio sfondo/font: ' + secErr.message);
+
+  cachedTheme = { ...payload, header_bg_color: headerBg };
+  secRows.forEach(r => {
+    const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
+    if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
+  });
 
   applyPageBackgroundToDOM(bgPayload);
   applyTypographyToDOM(typoPayload);
-  applyThemeToDOM({ ...payload, header_bg_color: headerBg });
+  applyThemeToDOM(cachedTheme);
   syncFontSelects();
+  saveLocalCache();
   alert('Colori, Sfondo, Header, Font e Logo aggiornati in tempo reale!');
 }
 
@@ -1216,7 +1353,7 @@ async function savePromoToDB() {
   if (activePromoId) payload.id = activePromoId;
   const { error } = await sb.from('promotions').upsert(payload);
   if (error) return alert('Errore salvataggio promo: ' + error.message);
-  applyPromoToDOM(payload);
+  cachedPromo = payload; applyPromoToDOM(payload); saveLocalCache();
   alert('Promozione aggiornata in tempo reale!');
 }
 
@@ -1251,12 +1388,8 @@ async function uploadMediaToField(inputEl, targetInputId) {
   const url = await uploadFileToSupabaseStorage(file, statusId);
   if (url) {
     document.getElementById(targetInputId).value = url;
-    if (targetInputId === 'adm-hero-video') {
-      applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim());
-    }
-    if (targetInputId === 'adm-page-bg-img') {
-      previewPageBg(url);
-    }
+    if (targetInputId === 'adm-hero-video') applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim());
+    if (targetInputId === 'adm-page-bg-img') previewPageBg(url);
   }
 }
 async function uploadFontFile(inputEl) {
@@ -1440,6 +1573,11 @@ function subscribeNewsletter(e) {
   document.getElementById('newsletter-email').value = '';
   document.getElementById('newsletter-msg').classList.remove('hidden');
 }
+
+// Avvio immediato dalla cache + refresh silenzioso da Supabase
+const hadCache = hydrateFromLocalCache();
+if (hadCache) revealApp();
+else setTimeout(revealApp, 1800);
 
 applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);

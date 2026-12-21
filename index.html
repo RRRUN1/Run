@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RUN — Glacier Systems | Technical Outdoor Apparel</title>
+<title>Run. Through the wind.</title>
+<meta name="description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
+<meta property="og:title" content="Run. Through the wind." />
+<meta property="og:description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
 <script>
 // Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts)
 (function() {
@@ -122,26 +127,25 @@ body {
 <header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent" style="top: 0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
+    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="Run. Through the wind.">
       <img
         id="nav-logo-img"
-        src="logo-run.png"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E"
         alt="RUN Logo"
         class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
-        onerror="this.style.display='none'"
       />
       <div class="flex flex-col leading-none">
         <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
-        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Glacier Systems</span>
+        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Through the wind.</span>
       </div>
     </div>
 
     <!-- Desktop Nav Links -->
     <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
-      <a href="#catalogo" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
-      <a href="#catalogo" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
-      <a href="#catalogo" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
-      <a href="#catalogo" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
+      <a href="#catalogo" data-i18n="cat_men" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
+      <a href="#catalogo" data-i18n="cat_women" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
+      <a href="#catalogo" data-i18n="cat_kids" onclick="selectMacro('bambino')" class="py-1 hover:text-cyanoptic transition-colors">Bambino</a>
+      <a href="#catalogo" data-i18n="cat_sport" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
     </nav>
 
     <!-- Actions: Cerca, Profilo, Carrello -->
@@ -183,7 +187,7 @@ body {
         placeholder="Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio..."
         class="w-full bg-transparent text-sm text-chalk placeholder-chalk/60 focus:outline-none typo-description"
       />
-      <button onclick="toggleSearch()" class="text-xs font-semibold uppercase tracking-wider text-chalk/80 hover:text-cyanoptic typo-subtitle">Chiudi</button>
+      <button onclick="toggleSearch()" data-i18n="close" class="text-xs font-semibold uppercase tracking-wider text-chalk/80 hover:text-cyanoptic typo-subtitle">Chiudi</button>
     </div>
   </div>
 </header>
@@ -225,15 +229,15 @@ body {
 <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
 <aside id="mobile-menu-drawer" style="background-color: #0B0D10;" class="md:hidden fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] text-chalk border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
   <div class="px-5 h-20 border-b border-white/10 flex items-center justify-between">
-    <span class="typo-title font-bold text-xl tracking-tight text-chalk">Menu</span>
+    <span data-i18n="menu" class="typo-title font-bold text-xl tracking-tight text-chalk">Menu</span>
     <button onclick="toggleMobileMenu(false)" aria-label="Chiudi menu" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cobalt text-chalk flex items-center justify-center">✕</button>
   </div>
   <nav class="flex-1 p-5 flex flex-col gap-2 typo-subtitle">
-    <a href="#catalogo" onclick="selectMacro('tutti'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Tutti</a>
-    <a href="#catalogo" onclick="selectMacro('uomo'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Uomo</a>
-    <a href="#catalogo" onclick="selectMacro('donna'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Donna</a>
-    <a href="#catalogo" onclick="selectMacro('bambino'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Bambino</a>
-    <a href="#catalogo" onclick="selectMacro('sport'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Sport</a>
+    <a href="#catalogo" data-i18n="cat_all" onclick="selectMacro('tutti'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Tutti</a>
+    <a href="#catalogo" data-i18n="cat_men" onclick="selectMacro('uomo'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Uomo</a>
+    <a href="#catalogo" data-i18n="cat_women" onclick="selectMacro('donna'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Donna</a>
+    <a href="#catalogo" data-i18n="cat_kids" onclick="selectMacro('bambino'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Bambino</a>
+    <a href="#catalogo" data-i18n="cat_sport" onclick="selectMacro('sport'); toggleMobileMenu(false)" class="px-4 py-3.5 rounded-xl text-base font-bold uppercase tracking-[0.12em] text-chalk hover:bg-white/10 hover:text-cyanoptic transition-colors">Sport</a>
   </nav>
 </aside>
 
@@ -245,11 +249,11 @@ body {
 
     <!-- Pulsanti categorie rettangolari -->
     <div class="flex flex-wrap items-center gap-2.5 typo-subtitle" id="macro-buttons">
-      <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-graphite/75 text-white transition-colors shrink-0">Tutti</button>
-      <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista uomo</button>
-      <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista donna</button>
-      <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista bambino</button>
-      <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Sport</button>
+      <button data-cat="tutti" data-i18n="cat_all" onclick="selectMacro('tutti')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-graphite/75 text-white transition-colors shrink-0">Tutti</button>
+      <button data-cat="uomo" data-i18n="shop_men" onclick="selectMacro('uomo')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista uomo</button>
+      <button data-cat="donna" data-i18n="shop_women" onclick="selectMacro('donna')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista donna</button>
+      <button data-cat="bambino" data-i18n="shop_kids" onclick="selectMacro('bambino')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista bambino</button>
+      <button data-cat="sport" data-i18n="cat_sport" onclick="selectMacro('sport')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Sport</button>
     </div>
 
     <!-- Sottocategorie -->
@@ -273,40 +277,39 @@ body {
       <div class="flex items-center gap-3.5 mb-4">
         <img
           id="footer-logo-img"
-          src="logo-run.png"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E"
           alt="RUN Logo"
           class="h-11 sm:h-12 w-auto object-contain"
-          onerror="this.style.display='none'"
         />
         <div>
           <p id="footer-brand-name" class="typo-title font-bold text-2xl tracking-tight leading-none">RUN</p>
-          <p id="footer-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Glacier Systems</p>
+          <p id="footer-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Through the wind.</p>
         </div>
       </div>
       <p id="footer-desc" class="typo-description text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
-        Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
+        Outdoor running shells designed for every forecast. Move light. Stay out.
       </p>
       <form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
         <input id="newsletter-email" type="email" required placeholder="La tua email" class="typo-description flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-chalk placeholder-chalk/40 focus:outline-none focus:border-cyanoptic" />
-        <button type="submit" class="typo-subtitle bg-cobalt hover:bg-cyanoptic hover:text-graphite text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
+        <button type="submit" data-i18n="subscribe" class="typo-subtitle bg-cobalt hover:bg-cyanoptic hover:text-graphite text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
           Iscriviti
         </button>
       </form>
-      <p id="newsletter-msg" class="text-xs text-cyanoptic mt-2 hidden typo-description">Grazie! Sei iscritto ai prossimi drop RUN.</p>
+      <p id="newsletter-msg" data-i18n="newsletter_ok" class="text-xs text-cyanoptic mt-2 hidden typo-description">Grazie! Sei iscritto ai prossimi drop RUN.</p>
     </div>
 
     <div>
-      <h4 class="typo-subtitle text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
+      <h4 data-i18n="footer_catalog" class="typo-subtitle text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Catalogo</h4>
       <ul class="space-y-2.5 text-sm text-chalk/75 typo-subtitle">
-        <li><a href="#catalogo" onclick="selectMacro('uomo')" class="hover:text-cyanoptic transition-colors">Uomo</a></li>
-        <li><a href="#catalogo" onclick="selectMacro('donna')" class="hover:text-cyanoptic transition-colors">Donna</a></li>
-        <li><a href="#catalogo" onclick="selectMacro('bambino')" class="hover:text-cyanoptic transition-colors">Bambino</a></li>
-        <li><a href="#catalogo" onclick="selectMacro('sport')" class="hover:text-cyanoptic transition-colors">Sport</a></li>
+        <li><a href="#catalogo" data-i18n="cat_men" onclick="selectMacro('uomo')" class="hover:text-cyanoptic transition-colors">Uomo</a></li>
+        <li><a href="#catalogo" data-i18n="cat_women" onclick="selectMacro('donna')" class="hover:text-cyanoptic transition-colors">Donna</a></li>
+        <li><a href="#catalogo" data-i18n="cat_kids" onclick="selectMacro('bambino')" class="hover:text-cyanoptic transition-colors">Bambino</a></li>
+        <li><a href="#catalogo" data-i18n="cat_sport" onclick="selectMacro('sport')" class="hover:text-cyanoptic transition-colors">Sport</a></li>
       </ul>
     </div>
 
     <div>
-      <h4 class="typo-subtitle text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
+      <h4 data-i18n="footer_support" class="typo-subtitle text-xs font-bold uppercase tracking-[0.16em] text-chalk/50 mb-4">Supporto</h4>
       <ul id="footer-support-links" class="space-y-2.5 text-sm text-chalk/75 typo-subtitle">
         <li><a href="#" class="hover:text-cyanoptic transition-colors">Spedizioni &amp; Resi</a></li>
         <li><a href="#" class="hover:text-cyanoptic transition-colors">Guida alle taglie</a></li>
@@ -316,7 +319,7 @@ body {
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-chalk/40 gap-4 typo-description">
-    <p id="footer-copyright">©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.</p>
+    <p id="footer-copyright">©️ 2026 Run. Through the wind. All rights reserved.</p>
     <p id="footer-location">Milano / Dolomiti</p>
   </div>
 </footer>
@@ -327,12 +330,12 @@ body {
     <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-chalk text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">✕</button>
     <div id="auth-logged-out-view">
       <div class="flex border-b border-mist mb-5">
-        <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt typo-subtitle">Accedi</button>
-        <button id="auth-tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/55 typo-subtitle">Registrati</button>
+        <button id="auth-tab-login" data-i18n="login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt typo-subtitle">Accedi</button>
+        <button id="auth-tab-register" data-i18n="register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/55 typo-subtitle">Registrati</button>
       </div>
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
         <div id="auth-name-wrap" class="hidden">
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Nome e Cognome</label>
+          <label data-i18n="full_name" class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Nome e Cognome</label>
           <input id="auth-name" type="text" placeholder="Mario Rossi" class="w-full border border-mist rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cobalt typo-description" />
         </div>
         <div>
@@ -356,11 +359,11 @@ body {
         </svg>
       </div>
       <div>
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-cobalt typo-subtitle">Account Cliente</p>
+        <p data-i18n="customer_account" class="text-[10px] font-bold uppercase tracking-[0.2em] text-cobalt typo-subtitle">Account Cliente</p>
         <h3 id="auth-user-name" class="typo-title font-bold text-xl text-graphite mt-1">Utente</h3>
         <p id="auth-user-email" class="typo-description text-xs text-graphite/60 mt-0.5"></p>
       </div>
-      <button onclick="handleLogout()" class="w-full border border-mist hover:border-red-500 hover:text-red-600 text-graphite py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors typo-subtitle">
+      <button onclick="handleLogout()" data-i18n="logout" class="w-full border border-mist hover:border-red-500 hover:text-red-600 text-graphite py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors typo-subtitle">
         Esci dall'account
       </button>
     </div>
@@ -381,15 +384,15 @@ body {
         <p id="qv-price" class="typo-title font-semibold text-lg text-graphite/80 mt-1 mb-3"></p>
         <p id="qv-desc" class="typo-description text-xs text-graphite/65 leading-relaxed mb-5"></p>
         <div class="mb-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2 typo-subtitle">Colore</p>
+          <p data-i18n="color" class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2 typo-subtitle">Colore</p>
           <div id="qv-colors" class="flex flex-wrap items-center gap-2"></div>
         </div>
         <div class="mb-6">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2 typo-subtitle">Taglia</p>
+          <p data-i18n="size" class="text-[11px] font-bold uppercase tracking-wider text-graphite/60 mb-2 typo-subtitle">Taglia</p>
           <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
-      <button onclick="addSelectedToCart()" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors typo-subtitle">
+      <button onclick="addSelectedToCart()" data-i18n="add_to_cart" class="w-full bg-cobalt text-white py-3 rounded-full text-xs font-bold uppercase tracking-[0.14em] hover:bg-graphite transition-colors typo-subtitle">
         Aggiungi al carrello
       </button>
     </div>
@@ -400,7 +403,7 @@ body {
 <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-graphite/50 backdrop-blur-sm hidden"></div>
 <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-chalk border-l border-mist shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
   <div class="p-5 border-b border-mist flex items-center justify-between">
-    <h3 class="typo-title font-bold text-lg text-graphite">Il tuo carrello</h3>
+    <h3 data-i18n="your_cart" class="typo-title font-bold text-lg text-graphite">Il tuo carrello</h3>
     <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-mist/60 text-graphite">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
@@ -416,10 +419,10 @@ body {
   </div>
   <div class="p-5 border-t border-mist bg-white">
     <div class="flex items-center justify-between mb-4">
-      <span class="text-xs font-semibold uppercase tracking-wider text-graphite/60 typo-subtitle">Subtotale</span>
+      <span data-i18n="subtotal" class="text-xs font-semibold uppercase tracking-wider text-graphite/60 typo-subtitle">Subtotale</span>
       <span id="cart-subtotal" class="typo-title font-bold text-xl text-graphite">0,00 €</span>
     </div>
-    <button onclick="checkout()" class="w-full bg-graphite text-chalk py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-cobalt transition-colors typo-subtitle">
+    <button onclick="checkout()" data-i18n="checkout" class="w-full bg-graphite text-chalk py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em] hover:bg-cobalt transition-colors typo-subtitle">
       Procedi al checkout
     </button>
   </div>
@@ -639,7 +642,7 @@ body {
             <input id="adm-logo-url" type="text" oninput="previewLogo(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Carica Logo<input type="file" accept="image/*" class="hidden" onchange="uploadLogoAndSave(this)" /></label>
           </div>
-          <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" onerror="this.style.display='none'" />
+          <img id="adm-logo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-7 gap-3">
           <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo Sito</label><input id="adm-col-pagebg" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
@@ -728,6 +731,314 @@ const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+const DEFAULT_LOGO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E";
+
+// --- SISTEMA MULTILINGUA AUTOMATICO (i18n in base alla lingua del dispositivo) ---
+const I18N = {
+  it: {
+    site_title: 'Run. Through the wind.',
+    site_desc: 'Outdoor running shells designed for every forecast. Move light. Stay out.',
+    promo_text: 'Spedizione gratuita sopra i 150€  •  Nuova collezione',
+    promo_high: 'Glacier Systems FW26',
+    brand_sub: 'Through the wind.',
+    menu: 'Menu',
+    cat_all: 'Tutti',
+    cat_all_sub: 'Tutte',
+    cat_all_prefix: 'Tutto',
+    cat_men: 'Uomo',
+    cat_women: 'Donna',
+    cat_kids: 'Bambino',
+    cat_sport: 'Sport',
+    shop_men: 'Acquista uomo',
+    shop_women: 'Acquista donna',
+    shop_kids: 'Acquista bambino',
+    catalog_title: 'Scopri i nostri prodotti',
+    cta_buy: 'Acquista ora',
+    search_ph: 'Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio...',
+    close: 'Chiudi',
+    no_products: 'Nessun prodotto trovato.',
+    newsletter_ph: 'La tua email',
+    subscribe: 'Iscriviti',
+    newsletter_ok: 'Grazie! Sei iscritto ai prossimi drop RUN.',
+    footer_catalog: 'Catalogo',
+    footer_support: 'Supporto',
+    footer_links: ['Spedizioni & Resi', 'Guida alle taglie', 'Cura dei capi 3L', 'Contatti'],
+    footer_copy: '©️ 2026 Run. Through the wind. Tutti i diritti riservati.',
+    login: 'Accedi',
+    register: 'Registrati',
+    create_account: 'Crea Account',
+    full_name: 'Nome e Cognome',
+    password_ph: 'Minimo 6 caratteri',
+    customer_account: 'Account Cliente',
+    logout: "Esci dall'account",
+    color: 'Colore',
+    size: 'Taglia',
+    add_to_cart: 'Aggiungi al carrello',
+    your_cart: 'Il tuo carrello',
+    cart_empty: 'Il tuo carrello è vuoto.',
+    shipping_free: 'Spedizione gratuita sbloccata!',
+    shipping_left: (n) => `Aggiungi <strong>${n}€</strong> per la spedizione gratuita.`,
+    subtotal: 'Subtotale',
+    checkout: 'Procedi al checkout',
+    checkout_ok: "Grazie per l'ordine su RUN! (Demo frontend)",
+    subcats: {
+      giacche: 'Giacche', top: 'Top', pantaloni: 'Pantaloni', accessori: 'Accessori', scarpe: 'Scarpe',
+      corsa: 'Corsa', 'sci-snowboard': 'Sci e Snowboard', tennis: 'Tennis', calcio: 'Calcio'
+    }
+  },
+  en: {
+    site_title: 'Run. Through the wind.',
+    site_desc: 'Outdoor running shells designed for every forecast. Move light. Stay out.',
+    promo_text: 'Free shipping over €150  •  New collection',
+    promo_high: 'Glacier Systems FW26',
+    brand_sub: 'Through the wind.',
+    menu: 'Menu',
+    cat_all: 'All',
+    cat_all_sub: 'All',
+    cat_all_prefix: 'All',
+    cat_men: 'Men',
+    cat_women: 'Women',
+    cat_kids: 'Kids',
+    cat_sport: 'Sport',
+    shop_men: 'Shop men',
+    shop_women: 'Shop women',
+    shop_kids: 'Shop kids',
+    catalog_title: 'Discover our products',
+    cta_buy: 'Shop now',
+    search_ph: 'Search jackets, tops, pants, accessories, shoes, running, ski, tennis, football...',
+    close: 'Close',
+    no_products: 'No products found.',
+    newsletter_ph: 'Your email',
+    subscribe: 'Subscribe',
+    newsletter_ok: 'Thank you! You are subscribed to upcoming RUN drops.',
+    footer_catalog: 'Catalog',
+    footer_support: 'Support',
+    footer_links: ['Shipping & Returns', 'Size guide', '3L Garment Care', 'Contact'],
+    footer_copy: '©️ 2026 Run. Through the wind. All rights reserved.',
+    login: 'Sign in',
+    register: 'Register',
+    create_account: 'Create Account',
+    full_name: 'Full Name',
+    password_ph: 'Minimum 6 characters',
+    customer_account: 'Customer Account',
+    logout: 'Sign out',
+    color: 'Color',
+    size: 'Size',
+    add_to_cart: 'Add to cart',
+    your_cart: 'Your cart',
+    cart_empty: 'Your cart is empty.',
+    shipping_free: 'Free shipping unlocked!',
+    shipping_left: (n) => `Add <strong>€${n}</strong> for free shipping.`,
+    subtotal: 'Subtotal',
+    checkout: 'Proceed to checkout',
+    checkout_ok: 'Thank you for your order on RUN! (Frontend demo)',
+    subcats: {
+      giacche: 'Jackets', top: 'Tops', pantaloni: 'Pants', accessori: 'Accessories', scarpe: 'Shoes',
+      corsa: 'Running', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Football'
+    }
+  },
+  fr: {
+    site_title: 'Run. Through the wind.',
+    site_desc: 'Vestes de course outdoor conçues pour chaque météo. Courez léger. Restez dehors.',
+    promo_text: 'Livraison gratuite dès 150€  •  Nouvelle collection',
+    promo_high: 'Glacier Systems FW26',
+    brand_sub: 'Through the wind.',
+    menu: 'Menu',
+    cat_all: 'Tout',
+    cat_all_sub: 'Toutes',
+    cat_all_prefix: 'Tout',
+    cat_men: 'Homme',
+    cat_women: 'Femme',
+    cat_kids: 'Enfant',
+    cat_sport: 'Sport',
+    shop_men: 'Acheter homme',
+    shop_women: 'Acheter femme',
+    shop_kids: 'Acheter enfant',
+    catalog_title: 'Découvrez nos produits',
+    cta_buy: 'Acheter',
+    search_ph: 'Rechercher vestes, hauts, pantalons, accessoires, chaussures, course, ski...',
+    close: 'Fermer',
+    no_products: 'Aucun produit trouvé.',
+    newsletter_ph: 'Votre email',
+    subscribe: "S'inscrire",
+    newsletter_ok: 'Merci ! Vous êtes inscrit aux prochains drops RUN.',
+    footer_catalog: 'Catalogue',
+    footer_support: 'Support',
+    footer_links: ['Livraison & Retours', 'Guide des tailles', 'Entretien 3L', 'Contact'],
+    footer_copy: '©️ 2026 Run. Through the wind. Tous droits réservés.',
+    login: 'Connexion',
+    register: 'Inscription',
+    create_account: 'Créer un compte',
+    full_name: 'Nom complet',
+    password_ph: 'Minimum 6 caractères',
+    customer_account: 'Compte Client',
+    logout: 'Se déconnecter',
+    color: 'Couleur',
+    size: 'Taille',
+    add_to_cart: 'Ajouter au panier',
+    your_cart: 'Votre panier',
+    cart_empty: 'Votre panier est vide.',
+    shipping_free: 'Livraison gratuite débloquée !',
+    shipping_left: (n) => `Ajoutez <strong>${n}€</strong> pour la livraison gratuite.`,
+    subtotal: 'Sous-total',
+    checkout: 'Passer la commande',
+    checkout_ok: 'Merci pour votre commande sur RUN ! (Démo frontend)',
+    subcats: {
+      giacche: 'Vestes', top: 'Hauts', pantaloni: 'Pantalons', accessori: 'Accessoires', scarpe: 'Chaussures',
+      corsa: 'Course', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Football'
+    }
+  },
+  de: {
+    site_title: 'Run. Through the wind.',
+    site_desc: 'Outdoor-Laufjacken für jede Wettervorhersage. Leicht bewegen. Draußen bleiben.',
+    promo_text: 'Kostenloser Versand ab 150€  •  Neue Kollektion',
+    promo_high: 'Glacier Systems FW26',
+    brand_sub: 'Through the wind.',
+    menu: 'Menü',
+    cat_all: 'Alle',
+    cat_all_sub: 'Alle',
+    cat_all_prefix: 'Alle',
+    cat_men: 'Herren',
+    cat_women: 'Damen',
+    cat_kids: 'Kinder',
+    cat_sport: 'Sport',
+    shop_men: 'Herren shoppen',
+    shop_women: 'Damen shoppen',
+    shop_kids: 'Kinder shoppen',
+    catalog_title: 'Entdecke unsere Produkte',
+    cta_buy: 'Jetzt kaufen',
+    search_ph: 'Suche Jacken, Tops, Hosen, Accessoires, Schuhe, Laufen, Ski, Tennis...',
+    close: 'Schließen',
+    no_products: 'Keine Produkte gefunden.',
+    newsletter_ph: 'Deine E-Mail',
+    subscribe: 'Anmelden',
+    newsletter_ok: 'Danke! Du bist für die nächsten RUN Drops angemeldet.',
+    footer_catalog: 'Katalog',
+    footer_support: 'Support',
+    footer_links: ['Versand & Rückgabe', 'Größentabelle', '3L Pflege', 'Kontakt'],
+    footer_copy: '©️ 2026 Run. Through the wind. Alle Rechte vorbehalten.',
+    login: 'Anmelden',
+    register: 'Registrieren',
+    create_account: 'Konto erstellen',
+    full_name: 'Vollständiger Name',
+    password_ph: 'Mindestens 6 Zeichen',
+    customer_account: 'Kundenkonto',
+    logout: 'Abmelden',
+    color: 'Farbe',
+    size: 'Größe',
+    add_to_cart: 'In den Warenkorb',
+    your_cart: 'Dein Warenkorb',
+    cart_empty: 'Dein Warenkorb ist leer.',
+    shipping_free: 'Kostenloser Versand freigeschaltet!',
+    shipping_left: (n) => `Noch <strong>${n}€</strong> bis zum kostenlosen Versand.`,
+    subtotal: 'Zwischensumme',
+    checkout: 'Zur Kasse',
+    checkout_ok: 'Danke für deine Bestellung bei RUN! (Frontend-Demo)',
+    subcats: {
+      giacche: 'Jacken', top: 'Tops', pantaloni: 'Hosen', accessori: 'Accessoires', scarpe: 'Schuhe',
+      corsa: 'Laufen', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Fußball'
+    }
+  },
+  es: {
+    site_title: 'Run. Through the wind.',
+    site_desc: 'Chaquetas de running outdoor diseñadas para cada pronóstico. Muévete ligero. Sal fuera.',
+    promo_text: 'Envío gratis a partir de 150€  •  Nueva colección',
+    promo_high: 'Glacier Systems FW26',
+    brand_sub: 'Through the wind.',
+    menu: 'Menú',
+    cat_all: 'Todos',
+    cat_all_sub: 'Todas',
+    cat_all_prefix: 'Todo',
+    cat_men: 'Hombre',
+    cat_women: 'Mujer',
+    cat_kids: 'Niños',
+    cat_sport: 'Deporte',
+    shop_men: 'Comprar hombre',
+    shop_women: 'Comprar mujer',
+    shop_kids: 'Comprar niños',
+    catalog_title: 'Descubre nuestros productos',
+    cta_buy: 'Comprar ahora',
+    search_ph: 'Buscar chaquetas, tops, pantalones, accesorios, zapatillas, running, esquí...',
+    close: 'Cerrar',
+    no_products: 'No se encontraron productos.',
+    newsletter_ph: 'Tu correo',
+    subscribe: 'Suscribirse',
+    newsletter_ok: '¡Gracias! Estás suscrito a los próximos lanzamientos RUN.',
+    footer_catalog: 'Catálogo',
+    footer_support: 'Soporte',
+    footer_links: ['Envíos y Devoluciones', 'Guía de tallas', 'Cuidado 3L', 'Contacto'],
+    footer_copy: '©️ 2026 Run. Through the wind. Todos los derechos reservados.',
+    login: 'Iniciar sesión',
+    register: 'Registrarse',
+    create_account: 'Crear cuenta',
+    full_name: 'Nombre completo',
+    password_ph: 'Mínimo 6 caracteres',
+    customer_account: 'Cuenta Cliente',
+    logout: 'Cerrar sesión',
+    color: 'Color',
+    size: 'Talla',
+    add_to_cart: 'Añadir al carrito',
+    your_cart: 'Tu carrito',
+    cart_empty: 'Tu carrito está vacío.',
+    shipping_free: '¡Envío gratis desbloqueado!',
+    shipping_left: (n) => `Añade <strong>${n}€</strong> para envío gratis.`,
+    subtotal: 'Subtotal',
+    checkout: 'Finalizar compra',
+    checkout_ok: '¡Gracias por tu pedido en RUN! (Demo frontend)',
+    subcats: {
+      giacche: 'Chaquetas', top: 'Tops', pantaloni: 'Pantalones', accessori: 'Accesorios', scarpe: 'Zapatillas',
+      corsa: 'Running', 'sci-snowboard': 'Esquí y Snowboard', tennis: 'Tenis', calcio: 'Fútbol'
+    }
+  }
+};
+
+function detectLanguage() {
+  const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+  for (const l of langs) {
+    const code = (l || '').slice(0, 2).toLowerCase();
+    if (I18N[code]) return code;
+  }
+  return 'en';
+}
+
+const currentLang = detectLanguage();
+const T = I18N[currentLang] || I18N.en;
+
+function applyI18nToDOM() {
+  document.documentElement.lang = currentLang;
+  document.title = T.site_title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', T.site_desc);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', T.site_desc);
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[key] && typeof T[key] === 'string') el.textContent = T[key];
+  });
+
+  const searchIn = document.getElementById('search-input');
+  if (searchIn) searchIn.placeholder = T.search_ph;
+  const newsIn = document.getElementById('newsletter-email');
+  if (newsIn) newsIn.placeholder = T.newsletter_ph;
+  const pwdIn = document.getElementById('auth-password');
+  if (pwdIn) pwdIn.placeholder = T.password_ph;
+
+  const promoT = document.getElementById('promo-text');
+  if (promoT && !cachedPromo) promoT.textContent = T.promo_text;
+  const promoH = document.getElementById('promo-highlight');
+  if (promoH && !cachedPromo) promoH.textContent = T.promo_high;
+
+  const catTitle = document.getElementById('catalog-title');
+  if (catTitle) catTitle.textContent = T.catalog_title;
+
+  const ctaBtn = document.getElementById('hero-buy-btn');
+  if (ctaBtn) ctaBtn.textContent = T.cta_buy;
+
+  const authSubmit = document.getElementById('auth-submit-btn');
+  if (authSubmit) authSubmit.textContent = authMode === 'login' ? T.login : T.create_account;
+}
+
 const CACHE_KEY = 'run_site_cache_v1';
 const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
@@ -761,7 +1072,7 @@ let heroOverlayConfig = {
   overlay_text_color: '#FFFFFF',
   caption: '',
   caption_align: 'left',
-  cta_label: 'Acquista ora',
+  cta_label: T.cta_buy,
   cta_href: '#catalogo',
   cta_align: 'center',
   cta_bg_color: '#F6F7F4',
@@ -777,39 +1088,39 @@ let headerConfig = {
 
 const SUBCATEGORIES = {
   uomo: [
-    { key: 'giacche', label: 'Giacche' },
-    { key: 'top', label: 'Top' },
-    { key: 'pantaloni', label: 'Pantaloni' },
-    { key: 'accessori', label: 'Accessori' },
-    { key: 'scarpe', label: 'Scarpe' }
+    { key: 'giacche', label: T.subcats.giacche },
+    { key: 'top', label: T.subcats.top },
+    { key: 'pantaloni', label: T.subcats.pantaloni },
+    { key: 'accessori', label: T.subcats.accessori },
+    { key: 'scarpe', label: T.subcats.scarpe }
   ],
   donna: [
-    { key: 'giacche', label: 'Giacche' },
-    { key: 'top', label: 'Top' },
-    { key: 'pantaloni', label: 'Pantaloni' },
-    { key: 'accessori', label: 'Accessori' },
-    { key: 'scarpe', label: 'Scarpe' }
+    { key: 'giacche', label: T.subcats.giacche },
+    { key: 'top', label: T.subcats.top },
+    { key: 'pantaloni', label: T.subcats.pantaloni },
+    { key: 'accessori', label: T.subcats.accessori },
+    { key: 'scarpe', label: T.subcats.scarpe }
   ],
   bambino: [
-    { key: 'giacche', label: 'Giacche' },
-    { key: 'top', label: 'Top' },
-    { key: 'pantaloni', label: 'Pantaloni' },
-    { key: 'accessori', label: 'Accessori' },
-    { key: 'scarpe', label: 'Scarpe' }
+    { key: 'giacche', label: T.subcats.giacche },
+    { key: 'top', label: T.subcats.top },
+    { key: 'pantaloni', label: T.subcats.pantaloni },
+    { key: 'accessori', label: T.subcats.accessori },
+    { key: 'scarpe', label: T.subcats.scarpe }
   ],
   sport: [
-    { key: 'corsa', label: 'Corsa' },
-    { key: 'sci-snowboard', label: 'Sci e Snowboard' },
-    { key: 'tennis', label: 'Tennis' },
-    { key: 'calcio', label: 'Calcio' }
+    { key: 'corsa', label: T.subcats.corsa },
+    { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] },
+    { key: 'tennis', label: T.subcats.tennis },
+    { key: 'calcio', label: T.subcats.calcio }
   ]
 };
 
 let footerConfig = {
-  desc: 'Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.',
-  copyright: '©️ 2026 RUN Glacier Systems. Tutti i diritti riservati.',
+  desc: T.site_desc,
+  copyright: T.footer_copy,
   location: 'Milano / Dolomiti',
-  links: ['Spedizioni & Resi', 'Guida alle taglie', 'Cura dei capi 3L', 'Contatti']
+  links: T.footer_links
 };
 
 let products = [
@@ -880,7 +1191,7 @@ function switchAuthTab(mode) {
   document.getElementById('auth-tab-register').classList.toggle('border-transparent', isLogin);
   document.getElementById('auth-tab-register').classList.toggle('text-graphite/55', isLogin);
   document.getElementById('auth-name-wrap').classList.toggle('hidden', isLogin);
-  document.getElementById('auth-submit-btn').textContent = isLogin ? 'Accedi' : 'Crea Account';
+  document.getElementById('auth-submit-btn').textContent = isLogin ? T.login : T.create_account;
   document.getElementById('auth-message').classList.add('hidden');
 }
 function showAuthMsg(text, isError = false) {
@@ -916,14 +1227,14 @@ async function handleAuthSubmit(e) {
   try {
     if (authMode === 'login') {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showAuthMsg('Credenziali non valide: ' + error.message, true);
+      if (error) return showAuthMsg('Error: ' + error.message, true);
       currentUser = data.user;
       updateAuthUI();
     } else {
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
-      if (error) return showAuthMsg('Errore registrazione: ' + error.message, true);
+      if (error) return showAuthMsg('Error: ' + error.message, true);
       if (data.session) { currentUser = data.user; updateAuthUI(); }
-      else showAuthMsg('Registrazione completata! Controlla la tua email per confermare l\'account.', false);
+      else showAuthMsg('Check your email to confirm your account.', false);
     }
   } finally { btn.disabled = false; }
 }
@@ -1035,7 +1346,7 @@ function applyHeroOverlayToDOM(cfg) {
     overlay_text_color: cfg.overlay_text_color || '#FFFFFF',
     caption: (cfg.caption || '').trim(),
     caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
-    cta_label: (cfg.cta_label ?? 'Acquista ora').trim(),
+    cta_label: (cfg.cta_label ?? T.cta_buy).trim(),
     cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo',
     cta_align: ['left', 'center', 'right'].includes(cfg.cta_align) ? cfg.cta_align : 'center',
     cta_bg_color: cfg.cta_bg_color || '#F6F7F4',
@@ -1115,10 +1426,10 @@ function handleHeroVideoError() {
 }
 function setLogoSrcWithCacheBust(url) {
   if (!url) return;
-  const busted = `${url.split('?')[0]}?v=${Date.now()}`;
+  const finalSrc = url.startsWith('data:') ? url : `${url.split('?')[0]}?v=${Date.now()}`;
   ['nav-logo-img', 'footer-logo-img', 'adm-logo-preview'].forEach(id => {
     const el = document.getElementById(id); if (!el) return;
-    el.style.filter = 'none'; el.src = busted; el.style.display = 'block';
+    el.style.filter = 'none'; el.src = finalSrc; el.style.display = 'block';
   });
 }
 function previewLogo(url) { if (url && url.trim()) setLogoSrcWithCacheBust(url.trim()); }
@@ -1145,7 +1456,8 @@ function applyThemeToDOM(theme) {
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-  const brandName = theme.brand_name ?? '', brandSub = theme.brand_subtitle ?? '';
+  const brandName = theme.brand_name || 'RUN';
+  const brandSub = theme.brand_subtitle || T.brand_sub;
   document.getElementById('nav-brand-name').textContent = brandName; document.getElementById('footer-brand-name').textContent = brandName;
   document.getElementById('nav-brand-sub').textContent = brandSub; document.getElementById('footer-brand-sub').textContent = brandSub;
   document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub); document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
@@ -1165,17 +1477,17 @@ function applySectionToDOM(sec) {
 function applyPromoToDOM(promo) {
   if (!promo) return;
   activePromoId = promo.id;
-  document.getElementById('promo-text').textContent = promo.announcement_text ?? '';
-  document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? '';
+  document.getElementById('promo-text').textContent = promo.announcement_text ?? T.promo_text;
+  document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? T.promo_high;
   FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
   updateHeaderOffset(); renderCart();
 }
 function renderFooterConfig() {
   const descEl = document.getElementById('footer-desc');
-  descEl.textContent = footerConfig.desc ?? ''; descEl.classList.toggle('hidden', !footerConfig.desc);
-  document.getElementById('footer-copyright').textContent = footerConfig.copyright ?? '';
+  descEl.textContent = footerConfig.desc ?? T.site_desc; descEl.classList.toggle('hidden', !descEl.textContent);
+  document.getElementById('footer-copyright').textContent = footerConfig.copyright ?? T.footer_copy;
   document.getElementById('footer-location').textContent = footerConfig.location ?? '';
-  document.getElementById('footer-support-links').innerHTML = (footerConfig.links || []).map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
+  document.getElementById('footer-support-links').innerHTML = (footerConfig.links || T.footer_links).map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
 }
 
 async function loadAllFromSupabase() {
@@ -1264,7 +1576,7 @@ function populateAdminForms() {
   document.getElementById('adm-hero-text-color').value = heroOverlayConfig.overlay_text_color || '#FFFFFF';
   document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
   document.getElementById('adm-hero-caption-align').value = heroOverlayConfig.caption_align || 'left';
-  document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? 'Acquista ora';
+  document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? T.cta_buy;
   document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
   document.getElementById('adm-hero-cta-align').value = heroOverlayConfig.cta_align || 'center';
   document.getElementById('adm-hero-cta-bg').value = heroOverlayConfig.cta_bg_color || '#F6F7F4';
@@ -1277,7 +1589,7 @@ function populateAdminForms() {
   document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent;
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
   document.getElementById('adm-header-transparent').checked = Boolean(headerConfig.transparent);
-  document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
+  document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || DEFAULT_LOGO_SVG).split('?')[0];
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
   const curHeader = styles.getPropertyValue('--color-header-bg').trim();
@@ -1455,10 +1767,21 @@ async function uploadStandaloneMedia(inputEl) { const file = inputEl.files[0]; i
 function renderSubButtons() {
   const bar = document.getElementById('sub-buttons');
   const subs = currentMacro === 'tutti'
-    ? [{ key: 'giacche', label: 'Giacche' }, { key: 'top', label: 'Top' }, { key: 'pantaloni', label: 'Pantaloni' }, { key: 'accessori', label: 'Accessori' }, { key: 'scarpe', label: 'Scarpe' }, { key: 'corsa', label: 'Corsa' }, { key: 'sci-snowboard', label: 'Sci e Snowboard' }, { key: 'tennis', label: 'Tennis' }, { key: 'calcio', label: 'Calcio' }]
+    ? [
+        { key: 'giacche', label: T.subcats.giacche },
+        { key: 'top', label: T.subcats.top },
+        { key: 'pantaloni', label: T.subcats.pantaloni },
+        { key: 'accessori', label: T.subcats.accessori },
+        { key: 'scarpe', label: T.subcats.scarpe },
+        { key: 'corsa', label: T.subcats.corsa },
+        { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] },
+        { key: 'tennis', label: T.subcats.tennis },
+        { key: 'calcio', label: T.subcats.calcio }
+      ]
     : (SUBCATEGORIES[currentMacro] || []);
+  const allLabel = currentMacro === 'tutti' ? T.cat_all_sub : `${T.cat_all_prefix} ${currentMacro === 'uomo' ? T.cat_men : currentMacro === 'donna' ? T.cat_women : currentMacro === 'bambino' ? T.cat_kids : T.cat_sport}`;
   bar.innerHTML = `
-    <button onclick="selectSub('tutti')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === 'tutti' ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${currentMacro === 'tutti' ? 'Tutte' : 'Tutto ' + currentMacro}</button>
+    <button onclick="selectSub('tutti')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === 'tutti' ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${allLabel}</button>
     ${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === s.key ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${s.label}</button>`).join('')}
   `;
 }
@@ -1538,7 +1861,7 @@ function renderProducts() {
   grid.scrollLeft = 0;
 
   if (!filtered.length) {
-    grid.innerHTML = `<p class="w-full text-center text-graphite/50 py-12 text-sm typo-description">Nessun prodotto trovato.</p>`;
+    grid.innerHTML = `<p class="w-full text-center text-graphite/50 py-12 text-sm typo-description">${T.no_products}</p>`;
     updateCarouselPagination();
     return;
   }
@@ -1548,7 +1871,7 @@ function renderProducts() {
       <!-- Immagine verticale minimal con tasto + bianco in alto a destra -->
       <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-[#F2F3F5] aspect-[3/4] flex items-center justify-center overflow-hidden">
         ${p.tag ? `<span class="typo-subtitle absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider text-graphite/80 leading-tight max-w-[65%]">${p.tag}</span>` : ''}
-        <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="Aggiungi ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">
+        <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="${T.add_to_cart}: ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">
           +
         </button>
         ${renderProductMedia(p, false)}
@@ -1606,15 +1929,15 @@ function renderCart() {
   const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
   document.getElementById('cart-subtotal').textContent = formatPriceIT(sub);
   document.getElementById('shipping-bar').style.width = `${Math.min((sub / FREE_SHIPPING_THRESHOLD) * 100, 100)}%`;
-  document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD ? `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>` : `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - sub).toFixed(0)}€</strong> per la spedizione gratuita.`;
+  document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD ? `<span class="text-cobalt font-semibold">${T.shipping_free}</span>` : T.shipping_left((FREE_SHIPPING_THRESHOLD - sub).toFixed(0));
   const cont = document.getElementById('cart-items');
-  if (!cart.length) { cont.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12 typo-description">Il tuo carrello è vuoto.</p>`; return; }
+  if (!cart.length) { cont.innerHTML = `<p class="text-sm text-graphite/50 text-center py-12 typo-description">${T.cart_empty}</p>`; return; }
   cont.innerHTML = cart.map(item => `
     <div class="flex gap-3 p-3 bg-white rounded-xl border border-mist">
       <div class="w-16 h-16 bg-chalk rounded-lg flex items-center justify-center shrink-0"><span class="scale-50">${getProductIcon(item.category)}</span></div>
       <div class="flex-1 min-w-0">
         <div class="flex items-start justify-between gap-2"><h4 class="typo-title font-bold text-sm text-graphite truncate">${item.name}</h4><button onclick="updateQty('${item.key}', -${item.qty})" class="text-[11px] text-graphite/40 hover:text-red-500">✕</button></div>
-        <p class="typo-description text-[11px] text-graphite/55 mb-2">${item.color} • Taglia ${item.size}</p>
+        <p class="typo-description text-[11px] text-graphite/55 mb-2">${item.color} • ${T.size} ${item.size}</p>
         <div class="flex items-center justify-between">
           <div class="flex items-center border border-mist rounded-full"><button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">-</button><span class="text-xs font-semibold px-2">${item.qty}</span><button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-cobalt">+</button></div>
           <span class="typo-title text-sm font-bold text-graphite">${item.price * item.qty} €</span>
@@ -1629,7 +1952,7 @@ function toggleCart(open) {
 }
 function checkout() {
   if (!cart.length) return;
-  alert("Grazie per l'ordine su RUN! (Demo frontend)");
+  alert(T.checkout_ok);
   cart = []; persistCart(); renderCart(); toggleCart(false);
 }
 function subscribeNewsletter(e) {
@@ -1647,6 +1970,7 @@ const hadCache = hydrateFromLocalCache();
 if (hadCache) revealApp();
 else setTimeout(revealApp, 1800);
 
+applyI18nToDOM();
 applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);
 applyHeroOverlayToDOM(heroOverlayConfig);

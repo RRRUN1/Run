@@ -7,8 +7,10 @@
 <meta name="description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
 <meta property="og:title" content="Run. Through the wind." />
 <meta property="og:description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
+<!-- Favicon SVG inline + fallback compatibile con tutti i browser -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
 <script>
 // Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts)
 (function() {
@@ -127,16 +129,17 @@ body {
 <header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent" style="top: 0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="Run. Through the wind.">
+    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN">
       <img
         id="nav-logo-img"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E"
+        src="logo-run.png"
         alt="RUN Logo"
         class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
+        onerror="this.style.display='none'"
       />
       <div class="flex flex-col leading-none">
         <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
-        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5">Through the wind.</span>
+        <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5 hidden"></span>
       </div>
     </div>
 
@@ -277,17 +280,18 @@ body {
       <div class="flex items-center gap-3.5 mb-4">
         <img
           id="footer-logo-img"
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E"
+          src="logo-run.png"
           alt="RUN Logo"
           class="h-11 sm:h-12 w-auto object-contain"
+          onerror="this.style.display='none'"
         />
         <div>
           <p id="footer-brand-name" class="typo-title font-bold text-2xl tracking-tight leading-none">RUN</p>
-          <p id="footer-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold">Through the wind.</p>
+          <p id="footer-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold hidden"></p>
         </div>
       </div>
       <p id="footer-desc" class="typo-description text-sm text-chalk/60 max-w-sm leading-relaxed mb-6">
-        Outdoor running shells designed for every forecast. Move light. Stay out.
+        Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.
       </p>
       <form onsubmit="subscribeNewsletter(event)" class="flex max-w-sm gap-2">
         <input id="newsletter-email" type="email" required placeholder="La tua email" class="typo-description flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-chalk placeholder-chalk/40 focus:outline-none focus:border-cyanoptic" />
@@ -642,7 +646,7 @@ body {
             <input id="adm-logo-url" type="text" oninput="previewLogo(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Carica Logo<input type="file" accept="image/*" class="hidden" onchange="uploadLogoAndSave(this)" /></label>
           </div>
-          <img id="adm-logo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" />
+          <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" onerror="this.style.display='none'" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-7 gap-3">
           <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo Sito</label><input id="adm-col-pagebg" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
@@ -731,8 +735,6 @@ const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const DEFAULT_LOGO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E";
-
 // --- SISTEMA MULTILINGUA AUTOMATICO (i18n in base alla lingua del dispositivo) ---
 const I18N = {
   it: {
@@ -740,7 +742,6 @@ const I18N = {
     site_desc: 'Outdoor running shells designed for every forecast. Move light. Stay out.',
     promo_text: 'Spedizione gratuita sopra i 150€  •  Nuova collezione',
     promo_high: 'Glacier Systems FW26',
-    brand_sub: 'Through the wind.',
     menu: 'Menu',
     cat_all: 'Tutti',
     cat_all_sub: 'Tutte',
@@ -791,7 +792,6 @@ const I18N = {
     site_desc: 'Outdoor running shells designed for every forecast. Move light. Stay out.',
     promo_text: 'Free shipping over €150  •  New collection',
     promo_high: 'Glacier Systems FW26',
-    brand_sub: 'Through the wind.',
     menu: 'Menu',
     cat_all: 'All',
     cat_all_sub: 'All',
@@ -842,7 +842,6 @@ const I18N = {
     site_desc: 'Vestes de course outdoor conçues pour chaque météo. Courez léger. Restez dehors.',
     promo_text: 'Livraison gratuite dès 150€  •  Nouvelle collection',
     promo_high: 'Glacier Systems FW26',
-    brand_sub: 'Through the wind.',
     menu: 'Menu',
     cat_all: 'Tout',
     cat_all_sub: 'Toutes',
@@ -893,7 +892,6 @@ const I18N = {
     site_desc: 'Outdoor-Laufjacken für jede Wettervorhersage. Leicht bewegen. Draußen bleiben.',
     promo_text: 'Kostenloser Versand ab 150€  •  Neue Kollektion',
     promo_high: 'Glacier Systems FW26',
-    brand_sub: 'Through the wind.',
     menu: 'Menü',
     cat_all: 'Alle',
     cat_all_sub: 'Alle',
@@ -944,7 +942,6 @@ const I18N = {
     site_desc: 'Chaquetas de running outdoor diseñadas para cada pronóstico. Muévete ligero. Sal fuera.',
     promo_text: 'Envío gratis a partir de 150€  •  Nueva colección',
     promo_high: 'Glacier Systems FW26',
-    brand_sub: 'Through the wind.',
     menu: 'Menú',
     cat_all: 'Todos',
     cat_all_sub: 'Todas',
@@ -1117,7 +1114,7 @@ const SUBCATEGORIES = {
 };
 
 let footerConfig = {
-  desc: T.site_desc,
+  desc: 'Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.',
   copyright: T.footer_copy,
   location: 'Milano / Dolomiti',
   links: T.footer_links
@@ -1457,7 +1454,7 @@ function applyThemeToDOM(theme) {
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
   const brandName = theme.brand_name || 'RUN';
-  const brandSub = theme.brand_subtitle || T.brand_sub;
+  const brandSub = theme.brand_subtitle || '';
   document.getElementById('nav-brand-name').textContent = brandName; document.getElementById('footer-brand-name').textContent = brandName;
   document.getElementById('nav-brand-sub').textContent = brandSub; document.getElementById('footer-brand-sub').textContent = brandSub;
   document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub); document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
@@ -1484,7 +1481,7 @@ function applyPromoToDOM(promo) {
 }
 function renderFooterConfig() {
   const descEl = document.getElementById('footer-desc');
-  descEl.textContent = footerConfig.desc ?? T.site_desc; descEl.classList.toggle('hidden', !descEl.textContent);
+  descEl.textContent = footerConfig.desc ?? ''; descEl.classList.toggle('hidden', !descEl.textContent);
   document.getElementById('footer-copyright').textContent = footerConfig.copyright ?? T.footer_copy;
   document.getElementById('footer-location').textContent = footerConfig.location ?? '';
   document.getElementById('footer-support-links').innerHTML = (footerConfig.links || T.footer_links).map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
@@ -1589,7 +1586,7 @@ function populateAdminForms() {
   document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent;
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
   document.getElementById('adm-header-transparent').checked = Boolean(headerConfig.transparent);
-  document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || DEFAULT_LOGO_SVG).split('?')[0];
+  document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
   const curHeader = styles.getPropertyValue('--color-header-bg').trim();

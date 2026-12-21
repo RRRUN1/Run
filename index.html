@@ -7,7 +7,7 @@
 <meta name="description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
 <meta property="og:title" content="Run. Through the wind." />
 <meta property="og:description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
-<!-- Favicon SVG inline + fallback compatibile con tutti i browser -->
+<!-- Favicon fallback iniziale (viene sovrascritta dinamicamente dal database se caricata) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
@@ -129,16 +129,16 @@ body {
 <header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent" style="top: 0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
-    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN">
+    <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="Home">
       <img
         id="nav-logo-img"
         src="logo-run.png"
-        alt="RUN Logo"
+        alt="Logo"
         class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
         onerror="this.style.display='none'"
       />
-      <div class="flex flex-col leading-none">
-        <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk">RUN</span>
+      <div id="nav-brand-text-wrap" class="flex flex-col leading-none hidden">
+        <span id="nav-brand-name" class="typo-title font-bold text-2xl sm:text-[26px] tracking-tight text-chalk hidden"></span>
         <span id="nav-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold mt-0.5 hidden"></span>
       </div>
     </div>
@@ -281,12 +281,12 @@ body {
         <img
           id="footer-logo-img"
           src="logo-run.png"
-          alt="RUN Logo"
+          alt="Logo"
           class="h-11 sm:h-12 w-auto object-contain"
           onerror="this.style.display='none'"
         />
-        <div>
-          <p id="footer-brand-name" class="typo-title font-bold text-2xl tracking-tight leading-none">RUN</p>
+        <div id="footer-brand-text-wrap" class="hidden">
+          <p id="footer-brand-name" class="typo-title font-bold text-2xl tracking-tight leading-none hidden"></p>
           <p id="footer-brand-sub" class="typo-subtitle text-[10px] tracking-[0.22em] uppercase text-cyanoptic font-semibold hidden"></p>
         </div>
       </div>
@@ -628,10 +628,10 @@ body {
 
       <!-- TAB 4: THEME -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
-        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header &amp; Logo</h3>
+        <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header, Logo &amp; Favicon</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand (vuoto = nascosto)</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = nascosto)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div class="flex flex-wrap items-center gap-4 p-3 bg-chalk rounded-xl border border-mist">
           <label class="flex items-center gap-2.5 cursor-pointer select-none">
@@ -647,6 +647,14 @@ body {
             <label class="cursor-pointer bg-graphite text-chalk px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Carica Logo<input type="file" accept="image/*" class="hidden" onchange="uploadLogoAndSave(this)" /></label>
           </div>
           <img id="adm-logo-preview" src="logo-run.png" alt="Anteprima" class="h-12 w-auto object-contain mt-3 bg-graphite p-2 rounded-lg" onerror="this.style.display='none'" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Favicon Scheda Browser (PNG consigliato)</label>
+          <div class="flex gap-2">
+            <input id="adm-favicon-url" type="text" placeholder="https://... (usa un file PNG per togliere la G)" oninput="previewFavicon(this.value)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+            <label class="cursor-pointer bg-cobalt text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-graphite">Carica Favicon<input type="file" accept="image/png,image/x-icon,image/svg+xml,image/*" class="hidden" onchange="uploadFaviconAndSave(this)" /></label>
+          </div>
+          <img id="adm-favicon-preview" src="" alt="Anteprima Favicon" class="h-8 w-8 object-contain mt-2 rounded bg-white border border-mist p-1 hidden" />
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-7 gap-3">
           <div><label class="block text-[10px] font-bold uppercase mb-1">Sfondo Sito</label><input id="adm-col-pagebg" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
@@ -702,7 +710,7 @@ body {
             </div>
           </div>
         </div>
-        <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Sfondo, Font &amp; Logo</button>
+        <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Sfondo, Font, Logo &amp; Favicon</button>
       </div>
 
       <!-- TAB 5: PROMO -->
@@ -1041,6 +1049,7 @@ const ADMIN_PIN = '0000';
 let FREE_SHIPPING_THRESHOLD = 150;
 let activePromoId = null;
 let heroVideoUrl = '';
+let faviconUrl = '';
 let cachedTheme = null;
 let cachedSections = [];
 let cachedPromo = null;
@@ -1135,6 +1144,50 @@ let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
 let currentFilteredCount = 0;
+
+// --- GESTIONE FAVICON DINAMICA ---
+function applyFaviconToDOM(url) {
+  faviconUrl = (url || '').trim();
+  const prev = document.getElementById('adm-favicon-preview');
+  if (prev) {
+    if (faviconUrl) {
+      prev.src = faviconUrl;
+      prev.classList.remove('hidden');
+    } else {
+      prev.classList.add('hidden');
+    }
+  }
+  if (!faviconUrl) return;
+  const finalUrl = faviconUrl.startsWith('data:')
+    ? faviconUrl
+    : `${faviconUrl.split('?')[0]}?v=${Date.now()}`;
+
+  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
+
+  ['icon', 'shortcut icon', 'apple-touch-icon'].forEach(rel => {
+    const link = document.createElement('link');
+    link.rel = rel;
+    if (finalUrl.toLowerCase().includes('.svg')) link.type = 'image/svg+xml';
+    else if (finalUrl.toLowerCase().includes('.ico')) link.type = 'image/x-icon';
+    else link.type = 'image/png';
+    link.href = finalUrl;
+    document.head.appendChild(link);
+  });
+}
+
+function previewFavicon(url) {
+  applyFaviconToDOM(url);
+}
+
+async function uploadFaviconAndSave(inputEl) {
+  const file = inputEl.files[0];
+  if (!file) return;
+  const url = await uploadFileToSupabaseStorage(file);
+  if (!url) return;
+  document.getElementById('adm-favicon-url').value = url;
+  applyFaviconToDOM(url);
+  await saveThemeToDB();
+}
 
 // --- GESTIONE HEADER FISSO / SCOMPARSA ALLE CATEGORIE ---
 function updateHeaderOffset() {
@@ -1250,7 +1303,7 @@ function saveLocalCache() {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
       theme: cachedTheme, sections: cachedSections, promo: cachedPromo, products,
-      pageBg: pageBgConfig, typography: typographyConfig, heroOverlay: heroOverlayConfig, headerConfig
+      pageBg: pageBgConfig, typography: typographyConfig, heroOverlay: heroOverlayConfig, headerConfig, faviconUrl
     }));
   } catch (_) {}
 }
@@ -1260,6 +1313,7 @@ function hydrateFromLocalCache() {
     if (!raw) return false;
     const c = JSON.parse(raw);
     if (c.headerConfig) headerConfig = { ...headerConfig, ...c.headerConfig };
+    if (c.faviconUrl) applyFaviconToDOM(c.faviconUrl);
     if (c.theme) { cachedTheme = c.theme; applyThemeToDOM(c.theme); }
     if (c.pageBg) applyPageBackgroundToDOM(c.pageBg);
     if (c.typography) applyTypographyToDOM(c.typography);
@@ -1453,11 +1507,28 @@ function applyThemeToDOM(theme) {
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-  const brandName = theme.brand_name || 'RUN';
-  const brandSub = theme.brand_subtitle || '';
-  document.getElementById('nav-brand-name').textContent = brandName; document.getElementById('footer-brand-name').textContent = brandName;
-  document.getElementById('nav-brand-sub').textContent = brandSub; document.getElementById('footer-brand-sub').textContent = brandSub;
-  document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub); document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
+
+  const brandName = (theme.brand_name ?? '').trim();
+  const brandSub = (theme.brand_subtitle ?? '').trim();
+
+  const navName = document.getElementById('nav-brand-name');
+  const navSub = document.getElementById('nav-brand-sub');
+  const navWrap = document.getElementById('nav-brand-text-wrap');
+  navName.textContent = brandName;
+  navSub.textContent = brandSub;
+  navName.classList.toggle('hidden', !brandName);
+  navSub.classList.toggle('hidden', !brandSub);
+  if (navWrap) navWrap.classList.toggle('hidden', !brandName && !brandSub);
+
+  const footName = document.getElementById('footer-brand-name');
+  const footSub = document.getElementById('footer-brand-sub');
+  const footWrap = document.getElementById('footer-brand-text-wrap');
+  footName.textContent = brandName;
+  footSub.textContent = brandSub;
+  footName.classList.toggle('hidden', !brandName);
+  footSub.classList.toggle('hidden', !brandSub);
+  if (footWrap) footWrap.classList.toggle('hidden', !brandName && !brandSub);
+
   if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
 }
 function applySectionToDOM(sec) {
@@ -1466,6 +1537,7 @@ function applySectionToDOM(sec) {
   if (sec.section_key === 'hero_video') { applyHeroMedia((sec.image_url || sec.subtitle || '').trim(), (document.getElementById('hero-bg-img').getAttribute('src') || '').trim()); }
   if (sec.section_key === 'hero_overlay' && sec.subtitle) { try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
   if (sec.section_key === 'header_config' && sec.subtitle) { try { headerConfig = { ...headerConfig, ...JSON.parse(sec.subtitle) }; applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent }); } catch (_) {} }
+  if (sec.section_key === 'favicon_config') { applyFaviconToDOM(sec.image_url || sec.subtitle || ''); }
   if (sec.section_key === 'catalog_header' && sec.title) document.getElementById('catalog-title').textContent = sec.title;
   if (sec.section_key === 'footer_config' && sec.subtitle) { try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {} }
   if (sec.section_key === 'typography_config' && sec.subtitle) { try { applyTypographyToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
@@ -1587,6 +1659,7 @@ function populateAdminForms() {
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
   document.getElementById('adm-header-transparent').checked = Boolean(headerConfig.transparent);
   document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
+  document.getElementById('adm-favicon-url').value = faviconUrl || '';
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
   const curHeader = styles.getPropertyValue('--color-header-bg').trim();
@@ -1699,7 +1772,7 @@ async function saveFooterToDB() {
 async function saveThemeToDB() {
   const logoUrl = document.getElementById('adm-logo-url').value.trim(), headerTransparent = document.getElementById('adm-header-transparent').checked;
   const headerBg = headerTransparent && !headerConfig.custom_color_set ? '' : document.getElementById('adm-col-header').value;
-  const payload = { id: 1, brand_name: document.getElementById('adm-brand-name').value, brand_subtitle: document.getElementById('adm-brand-sub').value, logo_url: logoUrl, header_bg_color: headerBg, header_transparent: headerTransparent, color_chalk: document.getElementById('adm-col-chalk').value, color_graphite: document.getElementById('adm-col-graphite').value, color_mist: document.getElementById('adm-col-mist').value, color_cobalt: document.getElementById('adm-col-cobalt').value, color_cyanoptic: document.getElementById('adm-col-cyan').value };
+  const payload = { id: 1, brand_name: document.getElementById('adm-brand-name').value.trim(), brand_subtitle: document.getElementById('adm-brand-sub').value.trim(), logo_url: logoUrl, header_bg_color: headerBg, header_transparent: headerTransparent, color_chalk: document.getElementById('adm-col-chalk').value, color_graphite: document.getElementById('adm-col-graphite').value, color_mist: document.getElementById('adm-col-mist').value, color_cobalt: document.getElementById('adm-col-cobalt').value, color_cyanoptic: document.getElementById('adm-col-cyan').value };
   let { error } = await sb.from('site_theme').upsert(payload);
   if (error && (error.message.includes('header_bg_color') || error.message.includes('header_transparent'))) { delete payload.header_bg_color; delete payload.header_transparent; ({ error } = await sb.from('site_theme').upsert(payload)); }
   if (error) return alert('Errore salvataggio tema: ' + error.message);
@@ -1712,12 +1785,18 @@ async function saveThemeToDB() {
   const customFonts = [...(typographyConfig.custom_fonts || [])];
   if (customName && customUrl) { const idx = customFonts.findIndex(f => f.name === customName); if (idx >= 0) customFonts[idx] = { name: customName, url: customUrl }; else customFonts.push({ name: customName, url: customUrl }); }
   const typoPayload = { title_font: titleFont, subtitle_font: subtitleFont, description_font: descFont, custom_fonts: customFonts };
-  const secRows = [{ section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) }, { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) }, { section_key: 'header_config', subtitle: JSON.stringify(headerConfig) }];
+  const newFav = document.getElementById('adm-favicon-url').value.trim();
+  const secRows = [
+    { section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) },
+    { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) },
+    { section_key: 'header_config', subtitle: JSON.stringify(headerConfig) },
+    { section_key: 'favicon_config', image_url: newFav, subtitle: newFav }
+  ];
   const { error: secErr } = await sb.from('site_sections').upsert(secRows);
-  if (secErr) return alert('Errore salvataggio sfondo/font/header: ' + secErr.message);
+  if (secErr) return alert('Errore salvataggio sfondo/font/header/favicon: ' + secErr.message);
   cachedTheme = { ...payload, header_bg_color: headerBg, header_transparent: headerTransparent };
   secRows.forEach(r => { const idx = cachedSections.findIndex(s => s.section_key === r.section_key); if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r); });
-  applyPageBackgroundToDOM(bgPayload); applyTypographyToDOM(typoPayload); applyThemeToDOM(cachedTheme); syncFontSelects(); saveLocalCache(); alert('Colori, Sfondo, Header, Font e Logo aggiornati!');
+  applyPageBackgroundToDOM(bgPayload); applyTypographyToDOM(typoPayload); applyThemeToDOM(cachedTheme); applyFaviconToDOM(newFav); syncFontSelects(); saveLocalCache(); alert('Colori, Sfondo, Header, Font, Logo e Favicon aggiornati!');
 }
 async function savePromoToDB() {
   const payload = { active: true, announcement_text: document.getElementById('adm-promo-text').value, announcement_highlight: document.getElementById('adm-promo-high').value, free_shipping_threshold: Number(document.getElementById('adm-promo-ship').value) || 150, promo_code: document.getElementById('adm-promo-code').value };

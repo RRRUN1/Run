@@ -90,12 +90,20 @@ body {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Header trasparente al 100%: nessun riquadro, nessun blur, nessun bordo */
+#main-header {
+  transition: transform 0.28s ease, opacity 0.28s ease, background-color 0.2s ease;
+}
 #main-header.header-glass {
   background-color: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
+}
+#main-header.header-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 </style>
 </head>
@@ -110,8 +118,8 @@ body {
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- NAVBAR FISSA (non si abbassa durante lo scroll) -->
-<header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent transition-colors duration-200 mt-8 sm:mt-8" style="top: 0;">
+<!-- NAVBAR FISSA (rimane fissa sulla Hero e sparisce arrivando a #macro-buttons) -->
+<header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent" style="top: 0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
     <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
     <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="RUN Glacier Systems">
@@ -152,7 +160,7 @@ body {
         <span id="auth-dot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-cyanoptic border border-graphite"></span>
       </button>
 
-      <!-- Icona Carrello (senza box, senza scritta, numeretto visibile solo se > 0) -->
+      <!-- Icona Carrello -->
       <button onclick="toggleCart(true)" aria-label="Carrello" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -197,18 +205,13 @@ body {
 
   <div id="hero-overlay-box" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 pt-16">
     <div id="hero-bottom-stack" class="flex flex-col" style="gap: 12px;">
-      <!-- Logo fisso OR Scritta alternativa sul banner -->
       <div id="hero-logo-wrap" class="hidden w-full flex justify-center">
         <img id="hero-fixed-logo" src="" alt="" class="hidden h-12 sm:h-16 w-auto object-contain drop-shadow" />
         <span id="hero-fixed-text" class="hidden w-full text-center text-3xl sm:text-5xl font-bold tracking-tight drop-shadow"></span>
       </div>
-
-      <!-- Didascalia sul banner -->
       <div id="hero-caption-wrap" class="hidden w-full flex justify-start">
         <p id="hero-fixed-caption" class="typo-description text-sm sm:text-base text-white max-w-2xl drop-shadow text-left"></p>
       </div>
-
-      <!-- Tasto Acquista ora -->
       <div id="hero-cta-wrap" class="hidden w-full flex items-center justify-center">
         <a id="hero-buy-btn" href="#catalogo" class="typo-subtitle px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.18em] transition-colors shadow-xl" style="background-color: #F6F7F4; color: #16191D;">
           Acquista ora
@@ -234,28 +237,33 @@ body {
   </nav>
 </aside>
 
-<!-- CATALOG SECTION -->
-<section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-  <div class="flex flex-col items-start gap-5 mb-10">
+<!-- CATALOG SECTION (STILE CAROSELLO PULITO) -->
+<section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+  <div class="flex flex-col items-start gap-4 mb-6">
     <!-- Titolo a sinistra -->
-    <div class="text-left">
-      <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Scopri i nostri prodotti</h2>
-    </div>
+    <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Scopri i nostri prodotti</h2>
 
-    <!-- Tutte le categorie subito sotto -->
-    <div class="flex flex-wrap items-center gap-2 typo-subtitle" id="macro-buttons">
-      <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-graphite text-chalk transition-colors shrink-0">Tutti</button>
-      <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Uomo</button>
-      <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Donna</button>
-      <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Bambino</button>
-      <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-mist text-graphite hover:border-graphite transition-colors shrink-0">Sport</button>
+    <!-- Pulsanti categorie rettangolari -->
+    <div class="flex flex-wrap items-center gap-2.5 typo-subtitle" id="macro-buttons">
+      <button data-cat="tutti" onclick="selectMacro('tutti')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-graphite/75 text-white transition-colors shrink-0">Tutti</button>
+      <button data-cat="uomo" onclick="selectMacro('uomo')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista uomo</button>
+      <button data-cat="donna" onclick="selectMacro('donna')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista donna</button>
+      <button data-cat="bambino" onclick="selectMacro('bambino')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista bambino</button>
+      <button data-cat="sport" onclick="selectMacro('sport')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Sport</button>
     </div>
 
     <!-- Sottocategorie -->
-    <div id="sub-buttons" class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 border-t border-mist/70 typo-subtitle"></div>
+    <div id="sub-buttons" class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 typo-subtitle"></div>
   </div>
 
-  <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  <!-- Carosello Prodotti Orizzontale -->
+  <div id="product-grid" onscroll="updateCarouselPagination()" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"></div>
+
+  <!-- Indicatore paginazione centrato (1 / N + pillola pallini) -->
+  <div id="catalog-pagination" class="mt-6 flex items-center justify-center gap-3">
+    <span id="carousel-counter" class="bg-[#ECEEEF] text-graphite text-xs font-medium px-3 py-1 rounded-full tracking-wider">1 / 1</span>
+    <div id="carousel-dots" class="bg-[#ECEEEF] px-3 py-1.5 rounded-full flex items-center gap-2"></div>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -317,14 +325,11 @@ body {
 <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/70 backdrop-blur-sm p-4">
   <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-mist shadow-2xl relative">
     <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-chalk text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">✕</button>
-
-    <!-- Vista Utente NON Loggato -->
     <div id="auth-logged-out-view">
       <div class="flex border-b border-mist mb-5">
         <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt typo-subtitle">Accedi</button>
         <button id="auth-tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/55 typo-subtitle">Registrati</button>
       </div>
-
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
         <div id="auth-name-wrap" class="hidden">
           <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1 typo-subtitle">Nome e Cognome</label>
@@ -344,8 +349,6 @@ body {
         </button>
       </form>
     </div>
-
-    <!-- Vista Utente Loggato -->
     <div id="auth-logged-in-view" class="hidden text-center space-y-4 py-2">
       <div class="w-14 h-14 mx-auto rounded-full bg-cobalt/10 text-cobalt flex items-center justify-center">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -518,7 +521,7 @@ body {
         <h3 class="font-display font-bold text-base text-graphite">Banner Video/Immagine, Logo/Scritta, CTA &amp; Didascalia</h3>
         <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Catalogo</label><input id="adm-cat-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         <div>
-          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner (tutti i formati / fallback immagine)</label>
+          <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Video Sfondo Banner</label>
           <div class="flex gap-2">
             <input id="adm-hero-video" type="text" placeholder="https://... (lascia vuoto per immagine)" class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
             <label class="cursor-pointer bg-cobalt text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-graphite">Upload Video<input type="file" accept="video/*" class="hidden" onchange="uploadMediaToField(this, 'adm-hero-video')" /></label>
@@ -538,8 +541,6 @@ body {
             <input id="adm-header-blur" type="number" min="0" max="48" step="1" placeholder="0" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
-
-        <!-- Logo OR Scritta alternativa -->
         <div class="p-4 bg-chalk rounded-xl border border-mist space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
@@ -579,11 +580,9 @@ body {
             </div>
           </div>
         </div>
-
-        <!-- Didascalia -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-mist">
           <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner (vuoto = nascosta)</label>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Didascalia sul Banner</label>
             <input id="adm-hero-overlay-caption" type="text" placeholder="Scrivi didascalia..." class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
@@ -595,49 +594,23 @@ body {
             </select>
           </div>
         </div>
-
-        <!-- Tasto Acquista ora -->
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2 border-t border-mist">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto</label>
-            <input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto</label>
-            <input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento</label>
-            <select id="adm-hero-cta-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white">
-              <option value="center">Centrale</option>
-              <option value="left">Sinistra</option>
-              <option value="right">Destra</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Box</label>
-            <input id="adm-hero-cta-bg" type="color" value="#F6F7F4" class="w-full h-10 rounded cursor-pointer" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Testo</label>
-            <input id="adm-hero-cta-color" type="color" value="#16191D" class="w-full h-10 rounded cursor-pointer" />
-          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Testo Tasto</label><input id="adm-hero-cta-label" type="text" placeholder="Acquista ora" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Link Tasto</label><input id="adm-hero-cta-href" type="text" placeholder="#catalogo" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Orientamento</label><select id="adm-hero-cta-align" class="w-full border border-mist rounded-lg px-3 py-2 text-sm bg-white"><option value="center">Centrale</option><option value="left">Sinistra</option><option value="right">Destra</option></select></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Box</label><input id="adm-hero-cta-bg" type="color" value="#F6F7F4" class="w-full h-10 rounded cursor-pointer" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Colore Testo</label><input id="adm-hero-cta-color" type="color" value="#16191D" class="w-full h-10 rounded cursor-pointer" /></div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Distanza Tra Elementi (px)</label>
-            <input id="adm-hero-overlay-gap" type="number" min="0" max="120" step="1" placeholder="12" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" />
-          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Distanza Tra Elementi (px)</label><input id="adm-hero-overlay-gap" type="number" min="0" max="120" step="1" placeholder="12" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
-
         <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Banner</button>
       </div>
 
       <!-- TAB 3: FOOTER -->
       <div id="admin-tab-footer" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Footer</h3>
-        <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer (vuoto = rimossa)" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
+        <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="adm-footer-copyright" type="text" placeholder="Copyright" class="border border-mist rounded-lg px-3 py-2 text-sm" />
           <input id="adm-footer-location" type="text" placeholder="Località" class="border border-mist rounded-lg px-3 py-2 text-sm" />
@@ -646,12 +619,12 @@ body {
         <button onclick="saveFooterToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Footer</button>
       </div>
 
-      <!-- TAB 4: THEME, BACKGROUND, FONTS & LOGO -->
+      <!-- TAB 4: THEME -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
         <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header &amp; Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Nome Brand</label><input id="adm-brand-name" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
-          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand (vuoto = rimosso)</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Brand</label><input id="adm-brand-sub" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
         </div>
         <div class="flex flex-wrap items-center gap-4 p-3 bg-chalk rounded-xl border border-mist">
           <label class="flex items-center gap-2.5 cursor-pointer select-none">
@@ -677,73 +650,43 @@ body {
           <div><label class="block text-[10px] font-bold uppercase mb-1">Cobalt</label><input id="adm-col-cobalt" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
           <div><label class="block text-[10px] font-bold uppercase mb-1">Cyan</label><input id="adm-col-cyan" type="color" class="w-full h-10 rounded cursor-pointer" /></div>
         </div>
-
         <div class="p-3.5 bg-chalk rounded-xl border border-mist space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-[11px] font-bold uppercase text-graphite/75">Immagine di Sfondo Fissa Sito (non intralcia il video/immagine banner)</label>
+            <label class="text-[11px] font-bold uppercase text-graphite/75">Immagine di Sfondo Fissa Sito</label>
             <div class="flex gap-2">
-              <label class="cursor-pointer bg-graphite text-chalk px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cobalt">
-                Upload
-                <input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-page-bg-img')" />
-              </label>
+              <label class="cursor-pointer bg-graphite text-chalk px-3 py-1.5 rounded-full text-xs font-bold hover:bg-cobalt">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-page-bg-img')" /></label>
               <button type="button" onclick="removePageBackgroundImage()" class="px-3 py-1.5 rounded-full bg-red-50 text-red-600 text-xs font-bold hover:bg-red-600 hover:text-white">Rimuovi</button>
             </div>
           </div>
-          <input id="adm-page-bg-img" type="text" placeholder="URL immagine sfondo fissa (vuoto = nessun sfondo)" oninput="previewPageBg(this.value)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+          <input id="adm-page-bg-img" type="text" placeholder="URL immagine sfondo fissa" oninput="previewPageBg(this.value)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
         </div>
-
         <div class="pt-4 border-t border-mist space-y-4">
-          <h4 class="font-display font-bold text-sm text-graphite">Tipografia (Default o Font Caricato)</h4>
-
+          <h4 class="font-display font-bold text-sm text-graphite">Tipografia</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
               <label class="block text-[10px] font-bold uppercase text-graphite/70">Font Titolo</label>
-              <select id="adm-font-title-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs">
-                <option value="Space Grotesk">Space Grotesk (Default)</option>
-                <option value="Inter">Inter</option>
-                <option value="Syne">Syne</option>
-                <option value="JetBrains Mono">JetBrains Mono</option>
-                <option value="Cormorant Garamond">Cormorant Garamond</option>
-              </select>
-              <input id="adm-font-title-custom" type="text" placeholder="Nome font caricato (opz.)" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
+              <select id="adm-font-title-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs"></select>
+              <input id="adm-font-title-custom" type="text" placeholder="Nome font caricato" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
             </div>
-
             <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
               <label class="block text-[10px] font-bold uppercase text-graphite/70">Font Sottotitolo</label>
-              <select id="adm-font-subtitle-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs">
-                <option value="Inter">Inter (Default)</option>
-                <option value="Space Grotesk">Space Grotesk</option>
-                <option value="Syne">Syne</option>
-                <option value="JetBrains Mono">JetBrains Mono</option>
-                <option value="Cormorant Garamond">Cormorant Garamond</option>
-              </select>
-              <input id="adm-font-subtitle-custom" type="text" placeholder="Nome font caricato (opz.)" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
+              <select id="adm-font-subtitle-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs"></select>
+              <input id="adm-font-subtitle-custom" type="text" placeholder="Nome font caricato" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
             </div>
-
             <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
               <label class="block text-[10px] font-bold uppercase text-graphite/70">Font Descrizione</label>
-              <select id="adm-font-desc-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs">
-                <option value="Inter">Inter (Default)</option>
-                <option value="Space Grotesk">Space Grotesk</option>
-                <option value="Syne">Syne</option>
-                <option value="JetBrains Mono">JetBrains Mono</option>
-                <option value="Cormorant Garamond">Cormorant Garamond</option>
-              </select>
-              <input id="adm-font-desc-custom" type="text" placeholder="Nome font caricato (opz.)" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
+              <select id="adm-font-desc-select" class="w-full bg-white border border-mist rounded-lg px-2.5 py-2 text-xs"></select>
+              <input id="adm-font-desc-custom" type="text" placeholder="Nome font caricato" class="w-full bg-white border border-mist rounded-lg px-2.5 py-1.5 text-xs" />
             </div>
           </div>
-
           <div class="p-3.5 bg-chalk rounded-xl border border-mist space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="text-[11px] font-bold uppercase text-graphite/75">Carica Nuovo Font (.woff2, .woff, .ttf, .otf)</label>
-              <label class="cursor-pointer bg-cobalt text-white px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-graphite">
-                Upload Font
-                <input type="file" accept=".woff2,.woff,.ttf,.otf,font/*" class="hidden" onchange="uploadFontFile(this)" />
-              </label>
+              <label class="cursor-pointer bg-cobalt text-white px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-graphite">Upload Font<input type="file" accept=".woff2,.woff,.ttf,.otf,font/*" class="hidden" onchange="uploadFontFile(this)" /></label>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="adm-custom-font-name" type="text" placeholder="Nome famiglia font (es. GlacierCustom)" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
-              <input id="adm-custom-font-url" type="text" placeholder="URL file font (https://...)" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+              <input id="adm-custom-font-name" type="text" placeholder="Nome famiglia font" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+              <input id="adm-custom-font-url" type="text" placeholder="URL file font" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
             </div>
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" onclick="applyUploadedFontToTarget('title')" class="px-3 py-1 rounded-full bg-white border border-mist text-[11px] font-bold hover:border-cobalt">Usa per Titolo</button>
@@ -752,7 +695,6 @@ body {
             </div>
           </div>
         </div>
-
         <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Sfondo, Font &amp; Logo</button>
       </div>
 
@@ -884,20 +826,37 @@ let searchQuery = '';
 let activeProduct = null;
 let selectedColor = '';
 let selectedSize = '';
+let currentFilteredCount = 0;
 
-// --- AUTENTICAZIONE CLIENTI (Supabase Auth) ---
+// --- GESTIONE HEADER FISSO / SCOMPARSA ALLE CATEGORIE ---
 function updateHeaderOffset() {
   const promo = document.getElementById('top-promo-bar');
   const header = document.getElementById('main-header');
+  const catalogTrigger = document.getElementById('macro-buttons') || document.getElementById('catalogo');
   if (!promo || !header) return;
+
   const scrollY = window.scrollY || 0;
   const promoH = promo.offsetHeight || 34;
+
   header.style.marginTop = '0px';
   header.style.top = scrollY < promoH ? `${promoH - scrollY}px` : '0px';
+
+  if (catalogTrigger) {
+    const headerH = header.offsetHeight || 88;
+    const triggerTop = catalogTrigger.getBoundingClientRect().top;
+    const shouldHide = triggerTop <= headerH;
+    header.classList.toggle('header-hidden', shouldHide);
+
+    if (shouldHide) {
+      const sbBar = document.getElementById('search-bar');
+      if (sbBar) sbBar.classList.add('hidden');
+    }
+  }
 }
 window.addEventListener('scroll', updateHeaderOffset, { passive: true });
 window.addEventListener('resize', updateHeaderOffset);
 
+// --- AUTENTICAZIONE CLIENTI (Supabase Auth) ---
 function openAuthModal() {
   updateAuthUI();
   const m = document.getElementById('auth-modal');
@@ -916,16 +875,13 @@ function switchAuthTab(mode) {
   document.getElementById('auth-tab-login').classList.toggle('text-cobalt', isLogin);
   document.getElementById('auth-tab-login').classList.toggle('border-transparent', !isLogin);
   document.getElementById('auth-tab-login').classList.toggle('text-graphite/55', !isLogin);
-
   document.getElementById('auth-tab-register').classList.toggle('border-cobalt', !isLogin);
   document.getElementById('auth-tab-register').classList.toggle('text-cobalt', !isLogin);
   document.getElementById('auth-tab-register').classList.toggle('border-transparent', isLogin);
   document.getElementById('auth-tab-register').classList.toggle('text-graphite/55', isLogin);
-
   document.getElementById('auth-name-wrap').classList.toggle('hidden', isLogin);
   document.getElementById('auth-submit-btn').textContent = isLogin ? 'Accedi' : 'Crea Account';
-  const msg = document.getElementById('auth-message');
-  msg.classList.add('hidden');
+  document.getElementById('auth-message').classList.add('hidden');
 }
 function showAuthMsg(text, isError = false) {
   const msg = document.getElementById('auth-message');
@@ -957,7 +913,6 @@ async function handleAuthSubmit(e) {
   const fullName = document.getElementById('auth-name').value.trim();
   const btn = document.getElementById('auth-submit-btn');
   btn.disabled = true;
-
   try {
     if (authMode === 'login') {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -965,37 +920,20 @@ async function handleAuthSubmit(e) {
       currentUser = data.user;
       updateAuthUI();
     } else {
-      const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: fullName } }
-      });
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
       if (error) return showAuthMsg('Errore registrazione: ' + error.message, true);
-      if (data.session) {
-        currentUser = data.user;
-        updateAuthUI();
-      } else {
-        showAuthMsg('Registrazione completata! Controlla la tua email per confermare l\'account.', false);
-      }
+      if (data.session) { currentUser = data.user; updateAuthUI(); }
+      else showAuthMsg('Registrazione completata! Controlla la tua email per confermare l\'account.', false);
     }
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 }
-async function handleLogout() {
-  await sb.auth.signOut();
-  currentUser = null;
-  updateAuthUI();
-}
+async function handleLogout() { await sb.auth.signOut(); currentUser = null; updateAuthUI(); }
 async function initAuthSession() {
   try {
     const { data } = await sb.auth.getSession();
     currentUser = data?.session?.user || null;
     updateAuthUI();
-    sb.auth.onAuthStateChange((_event, session) => {
-      currentUser = session?.user || null;
-      updateAuthUI();
-    });
+    sb.auth.onAuthStateChange((_event, session) => { currentUser = session?.user || null; updateAuthUI(); });
   } catch (_) {}
 }
 
@@ -1003,18 +941,11 @@ async function initAuthSession() {
 function saveLocalCache() {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
-      theme: cachedTheme,
-      sections: cachedSections,
-      promo: cachedPromo,
-      products,
-      pageBg: pageBgConfig,
-      typography: typographyConfig,
-      heroOverlay: heroOverlayConfig,
-      headerConfig
+      theme: cachedTheme, sections: cachedSections, promo: cachedPromo, products,
+      pageBg: pageBgConfig, typography: typographyConfig, heroOverlay: heroOverlayConfig, headerConfig
     }));
   } catch (_) {}
 }
-
 function hydrateFromLocalCache() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
@@ -1034,64 +965,40 @@ function hydrateFromLocalCache() {
     if (c.promo) { cachedPromo = c.promo; applyPromoToDOM(c.promo); }
     if (Array.isArray(c.products) && c.products.length) products = c.products;
     return true;
-  } catch (_) {
-    return false;
-  }
+  } catch (_) { return false; }
 }
-
-function revealApp() {
-  document.documentElement.classList.remove('first-boot-loading');
-}
-
+function revealApp() { document.documentElement.classList.remove('first-boot-loading'); }
 function toggleMobileMenu(open) {
-  const overlay = document.getElementById('mobile-menu-overlay');
-  const drawer = document.getElementById('mobile-menu-drawer');
-  if (!overlay || !drawer) return;
-  overlay.classList.toggle('hidden', !open);
-  drawer.classList.toggle('-translate-x-full', !open);
+  document.getElementById('mobile-menu-overlay').classList.toggle('hidden', !open);
+  document.getElementById('mobile-menu-drawer').classList.toggle('-translate-x-full', !open);
 }
 
 let logoClickCount = 0, logoClickTimer = null, mobileSingleTimer = null;
 function handleLogoClick(e) {
   e.preventDefault();
   logoClickCount++;
-  clearTimeout(logoClickTimer);
-  clearTimeout(mobileSingleTimer);
-
-  if (logoClickCount >= 3) {
-    logoClickCount = 0;
-    toggleMobileMenu(false);
-    openPinModal();
-    return;
-  }
-
+  clearTimeout(logoClickTimer); clearTimeout(mobileSingleTimer);
+  if (logoClickCount >= 3) { logoClickCount = 0; toggleMobileMenu(false); openPinModal(); return; }
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
   if (isMobile && logoClickCount === 1) {
     mobileSingleTimer = setTimeout(() => {
-      if (logoClickCount === 1) {
-        const isClosed = document.getElementById('mobile-menu-drawer').classList.contains('-translate-x-full');
-        toggleMobileMenu(isClosed);
-      }
+      if (logoClickCount === 1) toggleMobileMenu(document.getElementById('mobile-menu-drawer').classList.contains('-translate-x-full'));
       logoClickCount = 0;
     }, 240);
-  } else {
-    logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 650);
-  }
+  } else logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 650);
 }
 
 function openPinModal() {
   document.getElementById('pin-error').classList.add('hidden');
-  const input = document.getElementById('admin-pin-input');
-  input.value = '';
-  const m = document.getElementById('pin-modal');
-  m.classList.remove('hidden'); m.classList.add('flex');
+  const input = document.getElementById('admin-pin-input'); input.value = '';
+  const m = document.getElementById('pin-modal'); m.classList.remove('hidden'); m.classList.add('flex');
   setTimeout(() => input.focus(), 50);
 }
 function closePinModal() { const m = document.getElementById('pin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 function verifyAdminPin() {
   if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
     closePinModal(); populateAdminForms(); document.getElementById('admin-modal').classList.remove('hidden');
-  } else { document.getElementById('pin-error').classList.remove('hidden'); }
+  } else document.getElementById('pin-error').classList.remove('hidden');
 }
 function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
 function switchAdminTab(tab) {
@@ -1110,21 +1017,16 @@ function getFontFormat(url) {
   if (clean.endsWith('.otf')) return 'opentype';
   return 'truetype';
 }
-
 function applyAlignClasses(wrapEl, align) {
   wrapEl.classList.remove('justify-start', 'justify-center', 'justify-end');
-  if (align === 'left') wrapEl.classList.add('justify-start');
-  else if (align === 'right') wrapEl.classList.add('justify-end');
-  else wrapEl.classList.add('justify-center');
+  wrapEl.classList.add(align === 'left' ? 'justify-start' : align === 'right' ? 'justify-end' : 'justify-center');
 }
-
 function applyHeroOverlayToDOM(cfg) {
   if (!cfg) return;
   const rawGap = Number(cfg.overlay_gap_px);
   const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
   const rawBlur = Number(cfg.header_blur_px);
   const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
-
   heroOverlayConfig = {
     logo_url: (cfg.logo_url || '').trim(),
     logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'center',
@@ -1141,282 +1043,136 @@ function applyHeroOverlayToDOM(cfg) {
     overlay_gap_px: gapPx,
     header_blur_px: blurPx
   };
-
   document.documentElement.style.setProperty('--header-blur', `${blurPx}px`);
-
   const box = document.getElementById('hero-overlay-box');
-  const stack = document.getElementById('hero-bottom-stack');
-  stack.style.gap = `${gapPx}px`;
-
-  const logoWrap = document.getElementById('hero-logo-wrap');
-  const logoEl = document.getElementById('hero-fixed-logo');
-  const textEl = document.getElementById('hero-fixed-text');
-
+  document.getElementById('hero-bottom-stack').style.gap = `${gapPx}px`;
+  const logoWrap = document.getElementById('hero-logo-wrap'), logoEl = document.getElementById('hero-fixed-logo'), textEl = document.getElementById('hero-fixed-text');
   if (heroOverlayConfig.logo_url) {
-    logoEl.src = heroOverlayConfig.logo_url;
-    logoEl.classList.remove('hidden');
-    textEl.classList.add('hidden');
-    applyAlignClasses(logoWrap, heroOverlayConfig.logo_align);
-    logoWrap.classList.remove('hidden');
+    logoEl.src = heroOverlayConfig.logo_url; logoEl.classList.remove('hidden'); textEl.classList.add('hidden');
+    applyAlignClasses(logoWrap, heroOverlayConfig.logo_align); logoWrap.classList.remove('hidden');
   } else if (heroOverlayConfig.overlay_text) {
     textEl.textContent = heroOverlayConfig.overlay_text;
     textEl.style.fontFamily = `'${heroOverlayConfig.overlay_text_font.replace(/'/g, '')}', 'Space Grotesk', sans-serif`;
     textEl.style.color = heroOverlayConfig.overlay_text_color;
-    textEl.classList.remove('hidden');
-    textEl.classList.remove('sm:text-left', 'sm:text-right');
-    textEl.classList.add('text-center');
+    textEl.classList.remove('hidden', 'sm:text-left', 'sm:text-right'); textEl.classList.add('text-center');
     if (heroOverlayConfig.logo_align === 'left') textEl.classList.add('sm:text-left');
     else if (heroOverlayConfig.logo_align === 'right') textEl.classList.add('sm:text-right');
-    logoEl.classList.add('hidden');
-    applyAlignClasses(logoWrap, 'center');
-    logoWrap.classList.remove('hidden');
-  } else {
-    logoEl.src = '';
-    logoEl.classList.add('hidden');
-    textEl.classList.add('hidden');
-    logoWrap.classList.add('hidden');
-  }
-
-  const capWrap = document.getElementById('hero-caption-wrap');
-  const capEl = document.getElementById('hero-fixed-caption');
+    logoEl.classList.add('hidden'); applyAlignClasses(logoWrap, 'center'); logoWrap.classList.remove('hidden');
+  } else { logoEl.src = ''; logoEl.classList.add('hidden'); textEl.classList.add('hidden'); logoWrap.classList.add('hidden'); }
+  const capWrap = document.getElementById('hero-caption-wrap'), capEl = document.getElementById('hero-fixed-caption');
   if (heroOverlayConfig.caption) {
     capEl.textContent = heroOverlayConfig.caption;
     capEl.classList.remove('text-left', 'text-center', 'text-right');
-    capEl.classList.add(
-      heroOverlayConfig.caption_align === 'center' ? 'text-center'
-      : heroOverlayConfig.caption_align === 'right' ? 'text-right'
-      : 'text-left'
-    );
-    applyAlignClasses(capWrap, heroOverlayConfig.caption_align);
-    capWrap.classList.remove('hidden');
-  } else {
-    capEl.textContent = '';
-    capWrap.classList.add('hidden');
-  }
-
-  const ctaWrap = document.getElementById('hero-cta-wrap');
-  const ctaBtn = document.getElementById('hero-buy-btn');
+    capEl.classList.add(heroOverlayConfig.caption_align === 'center' ? 'text-center' : heroOverlayConfig.caption_align === 'right' ? 'text-right' : 'text-left');
+    applyAlignClasses(capWrap, heroOverlayConfig.caption_align); capWrap.classList.remove('hidden');
+  } else { capEl.textContent = ''; capWrap.classList.add('hidden'); }
+  const ctaWrap = document.getElementById('hero-cta-wrap'), ctaBtn = document.getElementById('hero-buy-btn');
   if (heroOverlayConfig.cta_label) {
-    ctaBtn.textContent = heroOverlayConfig.cta_label;
-    ctaBtn.href = heroOverlayConfig.cta_href;
-    ctaBtn.style.backgroundColor = heroOverlayConfig.cta_bg_color;
-    ctaBtn.style.color = heroOverlayConfig.cta_text_color;
-    applyAlignClasses(ctaWrap, heroOverlayConfig.cta_align);
-    ctaWrap.classList.remove('hidden');
-  } else {
-    ctaWrap.classList.add('hidden');
-  }
-
-  const hasAny = Boolean(heroOverlayConfig.logo_url || heroOverlayConfig.overlay_text || heroOverlayConfig.caption || heroOverlayConfig.cta_label);
-  box.classList.toggle('hidden', !hasAny);
+    ctaBtn.textContent = heroOverlayConfig.cta_label; ctaBtn.href = heroOverlayConfig.cta_href;
+    ctaBtn.style.backgroundColor = heroOverlayConfig.cta_bg_color; ctaBtn.style.color = heroOverlayConfig.cta_text_color;
+    applyAlignClasses(ctaWrap, heroOverlayConfig.cta_align); ctaWrap.classList.remove('hidden');
+  } else ctaWrap.classList.add('hidden');
+  box.classList.toggle('hidden', !Boolean(heroOverlayConfig.logo_url || heroOverlayConfig.overlay_text || heroOverlayConfig.caption || heroOverlayConfig.cta_label));
 }
-
 function applyPageBackgroundToDOM(cfg) {
   if (!cfg) return;
-  pageBgConfig = {
-    bg_color: cfg.bg_color || pageBgConfig.bg_color || '#F6F7F4',
-    bg_image_url: (cfg.bg_image_url || '').trim()
-  };
+  pageBgConfig = { bg_color: cfg.bg_color || pageBgConfig.bg_color || '#F6F7F4', bg_image_url: (cfg.bg_image_url || '').trim() };
   document.documentElement.style.setProperty('--color-page-bg', pageBgConfig.bg_color);
   const bgLayer = document.getElementById('page-fixed-bg');
-  if (pageBgConfig.bg_image_url) {
-    bgLayer.style.backgroundImage = `url('${pageBgConfig.bg_image_url}')`;
-    bgLayer.classList.remove('hidden');
-  } else {
-    bgLayer.style.backgroundImage = '';
-    bgLayer.classList.add('hidden');
-  }
+  if (pageBgConfig.bg_image_url) { bgLayer.style.backgroundImage = `url('${pageBgConfig.bg_image_url}')`; bgLayer.classList.remove('hidden'); }
+  else { bgLayer.style.backgroundImage = ''; bgLayer.classList.add('hidden'); }
 }
-
 function previewPageBg(url) { applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: url }); }
-function removePageBackgroundImage() {
-  document.getElementById('adm-page-bg-img').value = '';
-  applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: '' });
-}
-
+function removePageBackgroundImage() { document.getElementById('adm-page-bg-img').value = ''; applyPageBackgroundToDOM({ ...pageBgConfig, bg_image_url: '' }); }
 function applyTypographyToDOM(cfg) {
   if (!cfg) return;
-  typographyConfig = {
-    title_font: cfg.title_font || 'Space Grotesk',
-    subtitle_font: cfg.subtitle_font || 'Inter',
-    description_font: cfg.description_font || 'Inter',
-    custom_fonts: Array.isArray(cfg.custom_fonts) ? cfg.custom_fonts : []
-  };
-
-  const faceCss = typographyConfig.custom_fonts
-    .filter(f => f && f.name && f.url)
-    .map(f => `@font-face { font-family: '${f.name.replace(/'/g, '')}'; src: url('${f.url}') format('${getFontFormat(f.url)}'); font-display: swap; }`)
-    .join('\n');
-  document.getElementById('custom-uploaded-fonts-style').textContent = faceCss;
-
+  typographyConfig = { title_font: cfg.title_font || 'Space Grotesk', subtitle_font: cfg.subtitle_font || 'Inter', description_font: cfg.description_font || 'Inter', custom_fonts: Array.isArray(cfg.custom_fonts) ? cfg.custom_fonts : [] };
+  document.getElementById('custom-uploaded-fonts-style').textContent = typographyConfig.custom_fonts.filter(f => f && f.name && f.url).map(f => `@font-face { font-family: '${f.name.replace(/'/g, '')}'; src: url('${f.url}') format('${getFontFormat(f.url)}'); font-display: swap; }`).join('\n');
   const root = document.documentElement.style;
   root.setProperty('--font-title', `'${typographyConfig.title_font.replace(/'/g, '')}', 'Space Grotesk', sans-serif`);
   root.setProperty('--font-subtitle', `'${typographyConfig.subtitle_font.replace(/'/g, '')}', 'Inter', sans-serif`);
   root.setProperty('--font-description', `'${typographyConfig.description_font.replace(/'/g, '')}', 'Inter', sans-serif`);
 }
-
 function tryPlayHeroVideo(videoEl) {
   if (!videoEl || videoEl.classList.contains('hidden') || !videoEl.getAttribute('src')) return;
-  videoEl.muted = true;
-  videoEl.defaultMuted = true;
-  const p = videoEl.play();
-  if (p && typeof p.catch === 'function') p.catch(() => {});
+  videoEl.muted = true; videoEl.defaultMuted = true;
+  const p = videoEl.play(); if (p && typeof p.catch === 'function') p.catch(() => {});
 }
-
 function applyHeroMedia(videoUrl, imageUrl) {
   heroVideoUrl = (videoUrl || '').trim();
-  const videoEl = document.getElementById('hero-bg-video');
-  const imgEl = document.getElementById('hero-bg-img');
-
+  const videoEl = document.getElementById('hero-bg-video'), imgEl = document.getElementById('hero-bg-img');
   if (heroVideoUrl) {
-    if (videoEl.getAttribute('src') !== heroVideoUrl) {
-      videoEl.src = heroVideoUrl;
-      videoEl.load();
-    }
-    videoEl.classList.remove('hidden');
-    tryPlayHeroVideo(videoEl);
-    imgEl.classList.add('hidden');
+    if (videoEl.getAttribute('src') !== heroVideoUrl) { videoEl.src = heroVideoUrl; videoEl.load(); }
+    videoEl.classList.remove('hidden'); tryPlayHeroVideo(videoEl); imgEl.classList.add('hidden');
   } else {
-    videoEl.pause();
-    videoEl.removeAttribute('src');
-    videoEl.load();
-    videoEl.classList.add('hidden');
-    if (imageUrl) {
-      imgEl.src = imageUrl;
-      imgEl.classList.remove('hidden');
-    } else {
-      imgEl.src = '';
-      imgEl.classList.add('hidden');
-    }
+    videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); videoEl.classList.add('hidden');
+    if (imageUrl) { imgEl.src = imageUrl; imgEl.classList.remove('hidden'); } else { imgEl.src = ''; imgEl.classList.add('hidden'); }
   }
 }
-
 function handleHeroVideoError() {
-  const videoEl = document.getElementById('hero-bg-video');
-  const imgEl = document.getElementById('hero-bg-img');
-  videoEl.classList.add('hidden');
-  if (imgEl.getAttribute('src')) imgEl.classList.remove('hidden');
+  document.getElementById('hero-bg-video').classList.add('hidden');
+  const imgEl = document.getElementById('hero-bg-img'); if (imgEl.getAttribute('src')) imgEl.classList.remove('hidden');
 }
-
 function setLogoSrcWithCacheBust(url) {
   if (!url) return;
-  const clean = url.split('?')[0];
-  const busted = `${clean}?v=${Date.now()}`;
+  const busted = `${url.split('?')[0]}?v=${Date.now()}`;
   ['nav-logo-img', 'footer-logo-img', 'adm-logo-preview'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.style.filter = 'none';
-    el.src = busted;
-    el.style.display = 'block';
+    const el = document.getElementById(id); if (!el) return;
+    el.style.filter = 'none'; el.src = busted; el.style.display = 'block';
   });
 }
 function previewLogo(url) { if (url && url.trim()) setLogoSrcWithCacheBust(url.trim()); }
-
 function clearHeaderColor() {
-  headerConfig.custom_color_set = false;
-  headerConfig.transparent = true;
+  headerConfig.custom_color_set = false; headerConfig.transparent = true;
   document.getElementById('adm-header-transparent').checked = true;
   applyThemeToDOM({ ...(cachedTheme || {}), header_bg_color: '', header_transparent: true });
 }
-
 function applyThemeToDOM(theme) {
   if (!theme) return;
   if (theme.color_chalk) document.documentElement.style.setProperty('--color-chalk', theme.color_chalk);
   if (theme.color_graphite) document.documentElement.style.setProperty('--color-graphite', theme.color_graphite);
-
   const hasCustomColor = Boolean(theme.header_bg_color && theme.header_bg_color.trim() && theme.header_bg_color !== 'transparent');
-  if (hasCustomColor) {
-    headerConfig.custom_color_set = true;
-    document.documentElement.style.setProperty('--color-header-bg', theme.header_bg_color);
-  }
-
-  const isTransparent = typeof theme.header_transparent === 'boolean'
-    ? theme.header_transparent
-    : (headerConfig.transparent ?? !hasCustomColor);
+  if (hasCustomColor) { headerConfig.custom_color_set = true; document.documentElement.style.setProperty('--color-header-bg', theme.header_bg_color); }
+  const isTransparent = typeof theme.header_transparent === 'boolean' ? theme.header_transparent : (headerConfig.transparent ?? !hasCustomColor);
   headerConfig.transparent = isTransparent;
-
-  const headerEl = document.getElementById('main-header');
-  const searchEl = document.getElementById('search-bar');
+  const headerEl = document.getElementById('main-header'), searchEl = document.getElementById('search-bar');
   if (isTransparent || !hasCustomColor) {
-    headerEl.classList.add('header-glass');
-    headerEl.style.backgroundColor = 'transparent';
-    headerEl.style.borderColor = 'transparent';
-    searchEl.style.backgroundColor = 'transparent';
+    headerEl.classList.add('header-glass'); headerEl.style.backgroundColor = 'transparent'; headerEl.style.borderColor = 'transparent'; searchEl.style.backgroundColor = 'transparent';
   } else {
-    headerEl.classList.remove('header-glass');
-    headerEl.style.backgroundColor = theme.header_bg_color;
-    headerEl.style.borderColor = '';
-    searchEl.style.backgroundColor = theme.header_bg_color;
+    headerEl.classList.remove('header-glass'); headerEl.style.backgroundColor = theme.header_bg_color; headerEl.style.borderColor = ''; searchEl.style.backgroundColor = theme.header_bg_color;
   }
   document.getElementById('mobile-menu-drawer').style.backgroundColor = hasCustomColor ? theme.header_bg_color : '#0B0D10';
-
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-
-  const brandName = theme.brand_name ?? '';
-  const brandSub = theme.brand_subtitle ?? '';
-  document.getElementById('nav-brand-name').textContent = brandName;
-  document.getElementById('footer-brand-name').textContent = brandName;
-  document.getElementById('nav-brand-sub').textContent = brandSub;
-  document.getElementById('footer-brand-sub').textContent = brandSub;
-  document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub);
-  document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
-
+  const brandName = theme.brand_name ?? '', brandSub = theme.brand_subtitle ?? '';
+  document.getElementById('nav-brand-name').textContent = brandName; document.getElementById('footer-brand-name').textContent = brandName;
+  document.getElementById('nav-brand-sub').textContent = brandSub; document.getElementById('footer-brand-sub').textContent = brandSub;
+  document.getElementById('nav-brand-sub').classList.toggle('hidden', !brandSub); document.getElementById('footer-brand-sub').classList.toggle('hidden', !brandSub);
   if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
 }
-
 function applySectionToDOM(sec) {
   if (!sec) return;
-  if (sec.section_key === 'hero') {
-    const imgUrl = (sec.image_url || '').trim();
-    const imgEl = document.getElementById('hero-bg-img');
-    imgEl.src = imgUrl || '';
-    applyHeroMedia(heroVideoUrl, imgUrl);
-  }
-  if (sec.section_key === 'hero_video') {
-    const vidUrl = (sec.image_url || sec.subtitle || '').trim();
-    const imgUrl = (document.getElementById('hero-bg-img').getAttribute('src') || '').trim();
-    applyHeroMedia(vidUrl, imgUrl);
-  }
-  if (sec.section_key === 'hero_overlay' && sec.subtitle) {
-    try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
-  }
-  if (sec.section_key === 'header_config' && sec.subtitle) {
-    try {
-      const hc = JSON.parse(sec.subtitle);
-      headerConfig = { ...headerConfig, ...hc };
-      applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent });
-    } catch (_) {}
-  }
-  if (sec.section_key === 'catalog_header' && sec.title) {
-    document.getElementById('catalog-title').textContent = sec.title;
-  }
-  if (sec.section_key === 'footer_config' && sec.subtitle) {
-    try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {}
-  }
-  if (sec.section_key === 'typography_config' && sec.subtitle) {
-    try { applyTypographyToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
-  }
-  if (sec.section_key === 'page_background' && sec.subtitle) {
-    try { applyPageBackgroundToDOM(JSON.parse(sec.subtitle)); } catch (_) {}
-  }
+  if (sec.section_key === 'hero') { const imgUrl = (sec.image_url || '').trim(); document.getElementById('hero-bg-img').src = imgUrl || ''; applyHeroMedia(heroVideoUrl, imgUrl); }
+  if (sec.section_key === 'hero_video') { applyHeroMedia((sec.image_url || sec.subtitle || '').trim(), (document.getElementById('hero-bg-img').getAttribute('src') || '').trim()); }
+  if (sec.section_key === 'hero_overlay' && sec.subtitle) { try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
+  if (sec.section_key === 'header_config' && sec.subtitle) { try { headerConfig = { ...headerConfig, ...JSON.parse(sec.subtitle) }; applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent }); } catch (_) {} }
+  if (sec.section_key === 'catalog_header' && sec.title) document.getElementById('catalog-title').textContent = sec.title;
+  if (sec.section_key === 'footer_config' && sec.subtitle) { try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {} }
+  if (sec.section_key === 'typography_config' && sec.subtitle) { try { applyTypographyToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
+  if (sec.section_key === 'page_background' && sec.subtitle) { try { applyPageBackgroundToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
 }
-
 function applyPromoToDOM(promo) {
   if (!promo) return;
   activePromoId = promo.id;
   document.getElementById('promo-text').textContent = promo.announcement_text ?? '';
   document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? '';
   FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
-  updateHeaderOffset();
-  renderCart();
+  updateHeaderOffset(); renderCart();
 }
-
 function renderFooterConfig() {
   const descEl = document.getElementById('footer-desc');
-  descEl.textContent = footerConfig.desc ?? '';
-  descEl.classList.toggle('hidden', !footerConfig.desc);
+  descEl.textContent = footerConfig.desc ?? ''; descEl.classList.toggle('hidden', !footerConfig.desc);
   document.getElementById('footer-copyright').textContent = footerConfig.copyright ?? '';
   document.getElementById('footer-location').textContent = footerConfig.location ?? '';
   document.getElementById('footer-support-links').innerHTML = (footerConfig.links || []).map(l => `<li><a href="#" class="hover:text-cyanoptic transition-colors">${l}</a></li>`).join('');
@@ -1430,42 +1186,26 @@ async function loadAllFromSupabase() {
       sb.from('promotions').select('*').eq('active', true).limit(1).maybeSingle(),
       sb.from('products').select('*, product_variants(*)').eq('visible', true).order('id', { ascending: true })
     ]);
-
     if (sectionsRes.data && sectionsRes.data.length) {
       cachedSections = sectionsRes.data;
       const heroVid = sectionsRes.data.find(s => s.section_key === 'hero_video');
       if (heroVid) heroVideoUrl = (heroVid.image_url || heroVid.subtitle || '').trim();
       sectionsRes.data.forEach(applySectionToDOM);
     }
-    if (themeRes.data) {
-      cachedTheme = themeRes.data;
-      if (typeof themeRes.data.header_transparent === 'boolean') {
-        headerConfig.transparent = themeRes.data.header_transparent;
-      }
-      applyThemeToDOM(themeRes.data);
-    }
+    if (themeRes.data) { cachedTheme = themeRes.data; if (typeof themeRes.data.header_transparent === 'boolean') headerConfig.transparent = themeRes.data.header_transparent; applyThemeToDOM(themeRes.data); }
     if (promoRes.data) { cachedPromo = promoRes.data; applyPromoToDOM(promoRes.data); }
     if (!prodRes.error && prodRes.data) {
       products = prodRes.data.map(p => ({
-        id: p.id,
-        name: p.name ?? '',
-        category: (p.category || 'uomo').toLowerCase(),
-        subcategory: (p.subcategory || '').toLowerCase(),
-        tag: p.tag ?? '',
-        price: Number(p.price),
-        desc: p.description ?? '',
-        image_url: p.image_url ?? '',
+        id: p.id, name: p.name ?? '', category: (p.category || 'uomo').toLowerCase(), subcategory: (p.subcategory || '').toLowerCase(),
+        tag: p.tag ?? '', price: Number(p.price), desc: p.description ?? '', image_url: p.image_url ?? '',
         colors: (p.product_variants && p.product_variants.length) ? p.product_variants.map(v => ({ name: v.color_name, hex: v.color_hex })) : [{ name: 'Grafite', hex: '#16191D' }],
         sizes: (p.product_variants && p.product_variants[0]?.sizes) || ['S', 'M', 'L', 'XL']
       }));
       renderProducts();
     }
     saveLocalCache();
-  } catch (err) {
-    console.warn('Errore lettura Supabase:', err);
-  } finally {
-    revealApp();
-  }
+  } catch (err) { console.warn('Errore lettura Supabase:', err); }
+  finally { revealApp(); }
 }
 
 function subscribeRealtime() {
@@ -1483,32 +1223,23 @@ function subscribeRealtime() {
 }
 
 function syncAdminSubcats(selected = '') {
-  const cat = document.getElementById('edit-prod-cat').value;
-  const sel = document.getElementById('edit-prod-subcat');
+  const cat = document.getElementById('edit-prod-cat').value, sel = document.getElementById('edit-prod-subcat');
   const opts = SUBCATEGORIES[cat] || SUBCATEGORIES.uomo;
   sel.innerHTML = opts.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
   if (selected && opts.some(o => o.key === selected)) sel.value = selected;
 }
-
 function syncFontSelects() {
   const allNames = [...new Set([...DEFAULT_FONTS, ...(typographyConfig.custom_fonts || []).map(f => f.name).filter(Boolean)])];
   const optionsHtml = allNames.map(n => `<option value="${n}">${n}</option>`).join('');
   ['title', 'subtitle', 'desc'].forEach(key => {
-    const sel = document.getElementById(`adm-font-${key}-select`);
-    sel.innerHTML = optionsHtml;
+    const sel = document.getElementById(`adm-font-${key}-select`); sel.innerHTML = optionsHtml;
     const current = key === 'title' ? typographyConfig.title_font : key === 'subtitle' ? typographyConfig.subtitle_font : typographyConfig.description_font;
-    if (allNames.includes(current)) {
-      sel.value = current;
-      document.getElementById(`adm-font-${key}-custom`).value = '';
-    } else {
-      document.getElementById(`adm-font-${key}-custom`).value = current;
-    }
+    if (allNames.includes(current)) { sel.value = current; document.getElementById(`adm-font-${key}-custom`).value = ''; }
+    else document.getElementById(`adm-font-${key}-custom`).value = current;
   });
-  const textFontSel = document.getElementById('adm-hero-text-font');
-  textFontSel.innerHTML = optionsHtml;
+  const textFontSel = document.getElementById('adm-hero-text-font'); textFontSel.innerHTML = optionsHtml;
   textFontSel.value = allNames.includes(heroOverlayConfig.overlay_text_font) ? heroOverlayConfig.overlay_text_font : 'Space Grotesk';
 }
-
 function populateAdminForms() {
   document.getElementById('admin-products-list').innerHTML = products.map(p => `
     <div class="py-3 flex items-center justify-between gap-3">
@@ -1522,38 +1253,31 @@ function populateAdminForms() {
       </div>
     </div>
   `).join('');
-
   syncAdminSubcats();
   document.getElementById('adm-cat-title').value = document.getElementById('catalog-title').textContent;
   document.getElementById('adm-hero-video').value = heroVideoUrl || '';
   document.getElementById('adm-hero-img').value = document.getElementById('hero-bg-img').getAttribute('src') || '';
   document.getElementById('adm-header-blur').value = heroOverlayConfig.header_blur_px ?? 0;
-
   document.getElementById('adm-hero-overlay-logo').value = heroOverlayConfig.logo_url || '';
   document.getElementById('adm-hero-logo-align').value = heroOverlayConfig.logo_align || 'center';
   document.getElementById('adm-hero-overlay-text').value = heroOverlayConfig.overlay_text || '';
   document.getElementById('adm-hero-text-color').value = heroOverlayConfig.overlay_text_color || '#FFFFFF';
-
   document.getElementById('adm-hero-overlay-caption').value = heroOverlayConfig.caption || '';
   document.getElementById('adm-hero-caption-align').value = heroOverlayConfig.caption_align || 'left';
-
   document.getElementById('adm-hero-cta-label').value = heroOverlayConfig.cta_label ?? 'Acquista ora';
   document.getElementById('adm-hero-cta-href').value = heroOverlayConfig.cta_href ?? '#catalogo';
   document.getElementById('adm-hero-cta-align').value = heroOverlayConfig.cta_align || 'center';
   document.getElementById('adm-hero-cta-bg').value = heroOverlayConfig.cta_bg_color || '#F6F7F4';
   document.getElementById('adm-hero-cta-color').value = heroOverlayConfig.cta_text_color || '#16191D';
   document.getElementById('adm-hero-overlay-gap').value = heroOverlayConfig.overlay_gap_px ?? 12;
-
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
   document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
   document.getElementById('adm-footer-location').value = footerConfig.location ?? '';
   document.getElementById('adm-footer-links').value = (footerConfig.links || []).join(', ');
-
   document.getElementById('adm-brand-name').value = document.getElementById('nav-brand-name').textContent;
   document.getElementById('adm-brand-sub').value = document.getElementById('nav-brand-sub').textContent;
   document.getElementById('adm-header-transparent').checked = Boolean(headerConfig.transparent);
   document.getElementById('adm-logo-url').value = (document.getElementById('nav-logo-img').getAttribute('src') || 'logo-run.png').split('?')[0];
-
   const styles = getComputedStyle(document.documentElement);
   document.getElementById('adm-col-pagebg').value = styles.getPropertyValue('--color-page-bg').trim() || pageBgConfig.bg_color || '#F6F7F4';
   const curHeader = styles.getPropertyValue('--color-header-bg').trim();
@@ -1564,17 +1288,14 @@ function populateAdminForms() {
   document.getElementById('adm-col-cobalt').value = styles.getPropertyValue('--color-cobalt').trim() || '#2537FF';
   document.getElementById('adm-col-cyan').value = styles.getPropertyValue('--color-cyanoptic').trim() || '#00E5FF';
   document.getElementById('adm-page-bg-img').value = pageBgConfig.bg_image_url || '';
-
   syncFontSelects();
-
   document.getElementById('adm-promo-text').value = document.getElementById('promo-text').textContent;
   document.getElementById('adm-promo-high').value = document.getElementById('promo-highlight').textContent;
   document.getElementById('adm-promo-ship').value = FREE_SHIPPING_THRESHOLD;
 }
 
 function editProductInForm(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
+  const p = products.find(x => x.id === id); if (!p) return;
   document.getElementById('prod-form-title').textContent = `Modifica: ${p.name}`;
   document.getElementById('edit-prod-id').value = p.id;
   document.getElementById('edit-prod-name').value = p.name;
@@ -1587,7 +1308,6 @@ function editProductInForm(id) {
   document.getElementById('edit-prod-sizes').value = p.sizes.join(', ');
   document.getElementById('edit-prod-colors').value = p.colors.map(c => `${c.name}:${c.hex}`).join(', ');
 }
-
 function resetProductForm() {
   document.getElementById('prod-form-title').textContent = 'Aggiungi Nuovo Prodotto';
   document.getElementById('edit-prod-id').value = '';
@@ -1599,7 +1319,6 @@ function resetProductForm() {
   document.getElementById('edit-prod-desc').value = '';
   document.getElementById('edit-prod-img').value = '';
 }
-
 async function saveProductToDB() {
   const idVal = document.getElementById('edit-prod-id').value;
   const payload = {
@@ -1613,13 +1332,8 @@ async function saveProductToDB() {
     visible: true
   };
   if (!payload.name || !payload.price) return alert('Inserisci nome e prezzo.');
-
   const sizesArr = document.getElementById('edit-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
-  const colorsArr = document.getElementById('edit-prod-colors').value.split(',').map(pair => {
-    const [name, hex] = pair.split(':').map(x => x.trim());
-    return { name: name || 'Standard', hex: hex || '#16191D' };
-  });
-
+  const colorsArr = document.getElementById('edit-prod-colors').value.split(',').map(pair => { const [name, hex] = pair.split(':').map(x => x.trim()); return { name: name || 'Standard', hex: hex || '#16191D' }; });
   let productId = idVal ? Number(idVal) : null;
   if (productId) {
     let { error } = await sb.from('products').update(payload).eq('id', productId);
@@ -1633,39 +1347,26 @@ async function saveProductToDB() {
     productId = data.id;
   }
   await sb.from('product_variants').insert(colorsArr.map(c => ({ product_id: productId, color_name: c.name, color_hex: c.hex, sizes: sizesArr.length ? sizesArr : ['Unica'] })));
-  resetProductForm(); await loadAllFromSupabase(); populateAdminForms();
-  alert('Prodotto salvato e aggiornato!');
+  resetProductForm(); await loadAllFromSupabase(); populateAdminForms(); alert('Prodotto salvato e aggiornato!');
 }
-
 async function deleteProductFromDB(id) {
   if (!confirm('Eliminare questo prodotto?')) return;
   const { error } = await sb.from('products').delete().eq('id', id);
   if (error) return alert('Errore eliminazione: ' + error.message);
   products = products.filter(p => p.id !== id); renderProducts(); saveLocalCache(); populateAdminForms();
 }
-
 async function saveSectionsToDB() {
   const videoUrl = document.getElementById('adm-hero-video').value.trim();
-  const rawGap = Number(document.getElementById('adm-hero-overlay-gap').value);
-  const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
-  const rawBlur = Number(document.getElementById('adm-header-blur').value);
-  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
-
+  const gapPx = Number.isFinite(Number(document.getElementById('adm-hero-overlay-gap').value)) ? Math.max(0, Math.min(200, Number(document.getElementById('adm-hero-overlay-gap').value))) : 12;
+  const blurPx = Number.isFinite(Number(document.getElementById('adm-header-blur').value)) ? Math.max(0, Math.min(48, Number(document.getElementById('adm-header-blur').value))) : 0;
   const overlayPayload = {
-    logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(),
-    logo_align: document.getElementById('adm-hero-logo-align').value,
-    overlay_text: document.getElementById('adm-hero-overlay-text').value.trim(),
-    overlay_text_font: document.getElementById('adm-hero-text-font').value,
-    overlay_text_color: document.getElementById('adm-hero-text-color').value,
-    caption: document.getElementById('adm-hero-overlay-caption').value.trim(),
-    caption_align: document.getElementById('adm-hero-caption-align').value,
-    cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
-    cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo',
-    cta_align: document.getElementById('adm-hero-cta-align').value,
-    cta_bg_color: document.getElementById('adm-hero-cta-bg').value,
-    cta_text_color: document.getElementById('adm-hero-cta-color').value,
-    overlay_gap_px: gapPx,
-    header_blur_px: blurPx
+    logo_url: document.getElementById('adm-hero-overlay-logo').value.trim(), logo_align: document.getElementById('adm-hero-logo-align').value,
+    overlay_text: document.getElementById('adm-hero-overlay-text').value.trim(), overlay_text_font: document.getElementById('adm-hero-text-font').value,
+    overlay_text_color: document.getElementById('adm-hero-text-color').value, caption: document.getElementById('adm-hero-overlay-caption').value.trim(),
+    caption_align: document.getElementById('adm-hero-caption-align').value, cta_label: document.getElementById('adm-hero-cta-label').value.trim(),
+    cta_href: document.getElementById('adm-hero-cta-href').value.trim() || '#catalogo', cta_align: document.getElementById('adm-hero-cta-align').value,
+    cta_bg_color: document.getElementById('adm-hero-cta-bg').value, cta_text_color: document.getElementById('adm-hero-cta-color').value,
+    overlay_gap_px: gapPx, header_blur_px: blurPx
   };
   const rows = [
     { section_key: 'hero', image_url: document.getElementById('adm-hero-img').value.trim() },
@@ -1675,265 +1376,194 @@ async function saveSectionsToDB() {
   ];
   const { error } = await sb.from('site_sections').upsert(rows);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  rows.forEach(r => {
-    const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
-    if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
-    applySectionToDOM(r);
-  });
-  saveLocalCache();
-  alert('Banner salvato in tempo reale!');
+  rows.forEach(r => { const idx = cachedSections.findIndex(s => s.section_key === r.section_key); if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r); applySectionToDOM(r); });
+  saveLocalCache(); alert('Banner salvato in tempo reale!');
 }
-
 async function saveFooterToDB() {
-  footerConfig = {
-    desc: document.getElementById('adm-footer-desc').value,
-    copyright: document.getElementById('adm-footer-copyright').value,
-    location: document.getElementById('adm-footer-location').value,
-    links: document.getElementById('adm-footer-links').value.split(',').map(x => x.trim()).filter(Boolean)
-  };
+  footerConfig = { desc: document.getElementById('adm-footer-desc').value, copyright: document.getElementById('adm-footer-copyright').value, location: document.getElementById('adm-footer-location').value, links: document.getElementById('adm-footer-links').value.split(',').map(x => x.trim()).filter(Boolean) };
   const row = { section_key: 'footer_config', subtitle: JSON.stringify(footerConfig) };
   const { error } = await sb.from('site_sections').upsert(row);
   if (error) return alert('Errore salvataggio: ' + error.message);
-  const idx = cachedSections.findIndex(s => s.section_key === 'footer_config');
-  if (idx >= 0) cachedSections[idx] = row; else cachedSections.push(row);
-  renderFooterConfig(); saveLocalCache();
-  alert('Footer salvato in tempo reale!');
+  const idx = cachedSections.findIndex(s => s.section_key === 'footer_config'); if (idx >= 0) cachedSections[idx] = row; else cachedSections.push(row);
+  renderFooterConfig(); saveLocalCache(); alert('Footer salvato in tempo reale!');
 }
-
 async function saveThemeToDB() {
-  const logoUrl = document.getElementById('adm-logo-url').value.trim();
-  const headerTransparent = document.getElementById('adm-header-transparent').checked;
+  const logoUrl = document.getElementById('adm-logo-url').value.trim(), headerTransparent = document.getElementById('adm-header-transparent').checked;
   const headerBg = headerTransparent && !headerConfig.custom_color_set ? '' : document.getElementById('adm-col-header').value;
-  const payload = {
-    id: 1,
-    brand_name: document.getElementById('adm-brand-name').value,
-    brand_subtitle: document.getElementById('adm-brand-sub').value,
-    logo_url: logoUrl,
-    header_bg_color: headerBg,
-    header_transparent: headerTransparent,
-    color_chalk: document.getElementById('adm-col-chalk').value,
-    color_graphite: document.getElementById('adm-col-graphite').value,
-    color_mist: document.getElementById('adm-col-mist').value,
-    color_cobalt: document.getElementById('adm-col-cobalt').value,
-    color_cyanoptic: document.getElementById('adm-col-cyan').value
-  };
+  const payload = { id: 1, brand_name: document.getElementById('adm-brand-name').value, brand_subtitle: document.getElementById('adm-brand-sub').value, logo_url: logoUrl, header_bg_color: headerBg, header_transparent: headerTransparent, color_chalk: document.getElementById('adm-col-chalk').value, color_graphite: document.getElementById('adm-col-graphite').value, color_mist: document.getElementById('adm-col-mist').value, color_cobalt: document.getElementById('adm-col-cobalt').value, color_cyanoptic: document.getElementById('adm-col-cyan').value };
   let { error } = await sb.from('site_theme').upsert(payload);
-  if (error && (error.message.includes('header_bg_color') || error.message.includes('header_transparent'))) {
-    delete payload.header_bg_color;
-    delete payload.header_transparent;
-    ({ error } = await sb.from('site_theme').upsert(payload));
-  }
+  if (error && (error.message.includes('header_bg_color') || error.message.includes('header_transparent'))) { delete payload.header_bg_color; delete payload.header_transparent; ({ error } = await sb.from('site_theme').upsert(payload)); }
   if (error) return alert('Errore salvataggio tema: ' + error.message);
-
   headerConfig = { transparent: headerTransparent, custom_color_set: Boolean(headerBg) };
-
-  const bgPayload = {
-    bg_color: document.getElementById('adm-col-pagebg').value,
-    bg_image_url: document.getElementById('adm-page-bg-img').value.trim()
-  };
-
+  const bgPayload = { bg_color: document.getElementById('adm-col-pagebg').value, bg_image_url: document.getElementById('adm-page-bg-img').value.trim() };
   const titleFont = document.getElementById('adm-font-title-custom').value.trim() || document.getElementById('adm-font-title-select').value;
   const subtitleFont = document.getElementById('adm-font-subtitle-custom').value.trim() || document.getElementById('adm-font-subtitle-select').value;
   const descFont = document.getElementById('adm-font-desc-custom').value.trim() || document.getElementById('adm-font-desc-select').value;
-
-  const customName = document.getElementById('adm-custom-font-name').value.trim();
-  const customUrl = document.getElementById('adm-custom-font-url').value.trim();
+  const customName = document.getElementById('adm-custom-font-name').value.trim(), customUrl = document.getElementById('adm-custom-font-url').value.trim();
   const customFonts = [...(typographyConfig.custom_fonts || [])];
-  if (customName && customUrl) {
-    const idx = customFonts.findIndex(f => f.name === customName);
-    if (idx >= 0) customFonts[idx] = { name: customName, url: customUrl };
-    else customFonts.push({ name: customName, url: customUrl });
-  }
-
-  const typoPayload = {
-    title_font: titleFont,
-    subtitle_font: subtitleFont,
-    description_font: descFont,
-    custom_fonts: customFonts
-  };
-
-  const secRows = [
-    { section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) },
-    { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) },
-    { section_key: 'header_config', subtitle: JSON.stringify(headerConfig) }
-  ];
+  if (customName && customUrl) { const idx = customFonts.findIndex(f => f.name === customName); if (idx >= 0) customFonts[idx] = { name: customName, url: customUrl }; else customFonts.push({ name: customName, url: customUrl }); }
+  const typoPayload = { title_font: titleFont, subtitle_font: subtitleFont, description_font: descFont, custom_fonts: customFonts };
+  const secRows = [{ section_key: 'typography_config', subtitle: JSON.stringify(typoPayload) }, { section_key: 'page_background', subtitle: JSON.stringify(bgPayload) }, { section_key: 'header_config', subtitle: JSON.stringify(headerConfig) }];
   const { error: secErr } = await sb.from('site_sections').upsert(secRows);
   if (secErr) return alert('Errore salvataggio sfondo/font/header: ' + secErr.message);
-
   cachedTheme = { ...payload, header_bg_color: headerBg, header_transparent: headerTransparent };
-  secRows.forEach(r => {
-    const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
-    if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
-  });
-
-  applyPageBackgroundToDOM(bgPayload);
-  applyTypographyToDOM(typoPayload);
-  applyThemeToDOM(cachedTheme);
-  syncFontSelects();
-  saveLocalCache();
-  alert('Colori, Sfondo, Header, Font e Logo aggiornati in tempo reale!');
+  secRows.forEach(r => { const idx = cachedSections.findIndex(s => s.section_key === r.section_key); if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r); });
+  applyPageBackgroundToDOM(bgPayload); applyTypographyToDOM(typoPayload); applyThemeToDOM(cachedTheme); syncFontSelects(); saveLocalCache(); alert('Colori, Sfondo, Header, Font e Logo aggiornati!');
 }
-
 async function savePromoToDB() {
-  const payload = {
-    active: true,
-    announcement_text: document.getElementById('adm-promo-text').value,
-    announcement_highlight: document.getElementById('adm-promo-high').value,
-    free_shipping_threshold: Number(document.getElementById('adm-promo-ship').value) || 150,
-    promo_code: document.getElementById('adm-promo-code').value
-  };
+  const payload = { active: true, announcement_text: document.getElementById('adm-promo-text').value, announcement_highlight: document.getElementById('adm-promo-high').value, free_shipping_threshold: Number(document.getElementById('adm-promo-ship').value) || 150, promo_code: document.getElementById('adm-promo-code').value };
   if (activePromoId) payload.id = activePromoId;
   const { error } = await sb.from('promotions').upsert(payload);
   if (error) return alert('Errore salvataggio promo: ' + error.message);
-  cachedPromo = payload; applyPromoToDOM(payload); saveLocalCache();
-  alert('Promozione aggiornata in tempo reale!');
+  cachedPromo = payload; applyPromoToDOM(payload); saveLocalCache(); alert('Promozione aggiornata!');
 }
-
 async function uploadFileToSupabaseStorage(file, statusElId = '') {
   const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
   const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
   const statusEl = statusElId ? document.getElementById(statusElId) : null;
-  if (statusEl) {
-    statusEl.textContent = `Caricamento ${(file.size / (1024 * 1024)).toFixed(1)} MB (${ext || 'file'})...`;
-    statusEl.classList.remove('hidden');
-  }
-  const { error } = await sb.storage.from('site-assets').upload(cleanName, file, {
-    contentType: file.type || 'application/octet-stream',
-    upsert: true
-  });
-  if (error) {
-    if (statusEl) statusEl.textContent = 'Errore upload: ' + error.message;
-    alert('Errore upload: ' + error.message);
-    return null;
-  }
+  if (statusEl) { statusEl.textContent = `Caricamento ${(file.size / (1024 * 1024)).toFixed(1)} MB (${ext || 'file'})...`; statusEl.classList.remove('hidden'); }
+  const { error } = await sb.storage.from('site-assets').upload(cleanName, file, { contentType: file.type || 'application/octet-stream', upsert: true });
+  if (error) { if (statusEl) statusEl.textContent = 'Errore upload: ' + error.message; alert('Errore upload: ' + error.message); return null; }
   if (statusEl) statusEl.textContent = 'Upload completato. Ricordati di cliccare Salva Banner.';
   return sb.storage.from('site-assets').getPublicUrl(cleanName).data.publicUrl;
 }
-async function uploadImageToField(inputEl, targetInputId) {
-  const file = inputEl.files[0]; if (!file) return;
-  const url = await uploadFileToSupabaseStorage(file);
-  if (url) document.getElementById(targetInputId).value = url;
-}
-async function uploadMediaToField(inputEl, targetInputId) {
-  const file = inputEl.files[0]; if (!file) return;
-  const statusId = targetInputId === 'adm-hero-video' ? 'adm-hero-video-status' : '';
-  const url = await uploadFileToSupabaseStorage(file, statusId);
-  if (url) {
-    document.getElementById(targetInputId).value = url;
-    if (targetInputId === 'adm-hero-video') applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim());
-    if (targetInputId === 'adm-page-bg-img') previewPageBg(url);
-  }
-}
+async function uploadImageToField(inputEl, targetInputId) { const file = inputEl.files[0]; if (!file) return; const url = await uploadFileToSupabaseStorage(file); if (url) document.getElementById(targetInputId).value = url; }
+async function uploadMediaToField(inputEl, targetInputId) { const file = inputEl.files[0]; if (!file) return; const url = await uploadFileToSupabaseStorage(file, targetInputId === 'adm-hero-video' ? 'adm-hero-video-status' : ''); if (url) { document.getElementById(targetInputId).value = url; if (targetInputId === 'adm-hero-video') applyHeroMedia(url, document.getElementById('adm-hero-img').value.trim()); if (targetInputId === 'adm-page-bg-img') previewPageBg(url); } }
 async function uploadFontFile(inputEl) {
-  const file = inputEl.files[0]; if (!file) return;
-  const url = await uploadFileToSupabaseStorage(file);
-  if (!url) return;
-  const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '');
-  const nameInput = document.getElementById('adm-custom-font-name');
-  if (!nameInput.value.trim()) nameInput.value = baseName || 'CustomFont';
+  const file = inputEl.files[0]; if (!file) return; const url = await uploadFileToSupabaseStorage(file); if (!url) return;
+  const nameInput = document.getElementById('adm-custom-font-name'); if (!nameInput.value.trim()) nameInput.value = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '') || 'CustomFont';
   document.getElementById('adm-custom-font-url').value = url;
-  const name = nameInput.value.trim();
-  const nextFonts = [...(typographyConfig.custom_fonts || [])];
-  const idx = nextFonts.findIndex(f => f.name === name);
-  if (idx >= 0) nextFonts[idx] = { name, url };
-  else nextFonts.push({ name, url });
-  applyTypographyToDOM({ ...typographyConfig, custom_fonts: nextFonts });
-  syncFontSelects();
+  const name = nameInput.value.trim(), nextFonts = [...(typographyConfig.custom_fonts || [])], idx = nextFonts.findIndex(f => f.name === name);
+  if (idx >= 0) nextFonts[idx] = { name, url }; else nextFonts.push({ name, url });
+  applyTypographyToDOM({ ...typographyConfig, custom_fonts: nextFonts }); syncFontSelects();
 }
 function applyUploadedFontToTarget(target) {
-  const name = document.getElementById('adm-custom-font-name').value.trim();
-  const url = document.getElementById('adm-custom-font-url').value.trim();
+  const name = document.getElementById('adm-custom-font-name').value.trim(), url = document.getElementById('adm-custom-font-url').value.trim();
   if (!name) return alert('Inserisci o carica prima un font.');
   const nextFonts = [...(typographyConfig.custom_fonts || [])];
-  if (url) {
-    const idx = nextFonts.findIndex(f => f.name === name);
-    if (idx >= 0) nextFonts[idx] = { name, url };
-    else nextFonts.push({ name, url });
-  }
-  const nextCfg = {
-    ...typographyConfig,
-    custom_fonts: nextFonts,
-    title_font: target === 'title' ? name : typographyConfig.title_font,
-    subtitle_font: target === 'subtitle' ? name : typographyConfig.subtitle_font,
-    description_font: target === 'description' ? name : typographyConfig.description_font
-  };
-  applyTypographyToDOM(nextCfg);
+  if (url) { const idx = nextFonts.findIndex(f => f.name === name); if (idx >= 0) nextFonts[idx] = { name, url }; else nextFonts.push({ name, url }); }
+  applyTypographyToDOM({ ...typographyConfig, custom_fonts: nextFonts, title_font: target === 'title' ? name : typographyConfig.title_font, subtitle_font: target === 'subtitle' ? name : typographyConfig.subtitle_font, description_font: target === 'description' ? name : typographyConfig.description_font });
   syncFontSelects();
   if (target === 'title') document.getElementById('adm-font-title-custom').value = name;
   if (target === 'subtitle') document.getElementById('adm-font-subtitle-custom').value = name;
   if (target === 'description') document.getElementById('adm-font-desc-custom').value = name;
 }
-async function uploadLogoAndSave(inputEl) {
-  const file = inputEl.files[0]; if (!file) return;
-  const url = await uploadFileToSupabaseStorage(file);
-  if (!url) return;
-  document.getElementById('adm-logo-url').value = url;
-  setLogoSrcWithCacheBust(url);
-  await saveThemeToDB();
-}
-async function uploadStandaloneMedia(inputEl) {
-  const file = inputEl.files[0]; if (!file) return;
-  const url = await uploadFileToSupabaseStorage(file);
-  if (url) { document.getElementById('uploaded-media-url').value = url; document.getElementById('uploaded-media-result').classList.remove('hidden'); }
-}
+async function uploadLogoAndSave(inputEl) { const file = inputEl.files[0]; if (!file) return; const url = await uploadFileToSupabaseStorage(file); if (!url) return; document.getElementById('adm-logo-url').value = url; setLogoSrcWithCacheBust(url); await saveThemeToDB(); }
+async function uploadStandaloneMedia(inputEl) { const file = inputEl.files[0]; if (!file) return; const url = await uploadFileToSupabaseStorage(file); if (url) { document.getElementById('uploaded-media-url').value = url; document.getElementById('uploaded-media-result').classList.remove('hidden'); } }
 
-// Categorie, Catalogo, Quick View & Carrello
+// --- CATEGORIE, CAROSELLO PRODOTTI, PAGINAZIONE & CARRELLO ---
 function renderSubButtons() {
   const bar = document.getElementById('sub-buttons');
   const subs = currentMacro === 'tutti'
     ? [{ key: 'giacche', label: 'Giacche' }, { key: 'top', label: 'Top' }, { key: 'pantaloni', label: 'Pantaloni' }, { key: 'accessori', label: 'Accessori' }, { key: 'scarpe', label: 'Scarpe' }, { key: 'corsa', label: 'Corsa' }, { key: 'sci-snowboard', label: 'Sci e Snowboard' }, { key: 'tennis', label: 'Tennis' }, { key: 'calcio', label: 'Calcio' }]
     : (SUBCATEGORIES[currentMacro] || []);
   bar.innerHTML = `
-    <button onclick="selectSub('tutti')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === 'tutti' ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${currentMacro === 'tutti' ? 'Tutte le sottocategorie' : 'Tutto ' + currentMacro.toUpperCase()}</button>
-    ${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 ${currentSub === s.key ? 'bg-cobalt text-white' : 'bg-white border border-mist text-graphite/75 hover:border-cobalt'}">${s.label}</button>`).join('')}
+    <button onclick="selectSub('tutti')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === 'tutti' ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${currentMacro === 'tutti' ? 'Tutte' : 'Tutto ' + currentMacro}</button>
+    ${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === s.key ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${s.label}</button>`).join('')}
   `;
 }
+
 function selectMacro(cat) {
   currentMacro = cat; currentSub = 'tutti';
   document.querySelectorAll('.macro-btn').forEach(btn => {
     const active = btn.dataset.cat === cat;
-    btn.classList.toggle('bg-graphite', active); btn.classList.toggle('text-chalk', active);
-    btn.classList.toggle('border', !active); btn.classList.toggle('border-mist', !active); btn.classList.toggle('text-graphite', !active);
+    btn.classList.toggle('bg-graphite/75', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('bg-white', !active);
+    btn.classList.toggle('border', !active);
+    btn.classList.toggle('border-graphite/60', !active);
+    btn.classList.toggle('text-graphite', !active);
   });
-  renderSubButtons(); renderProducts();
+  renderSubButtons();
+  renderProducts();
 }
 function selectSub(sub) { currentSub = sub; renderSubButtons(); renderProducts(); }
 
 function getProductIcon(sub) {
-  if (sub === 'giacche' || sub === 'sci-snowboard') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
-  if (sub === 'scarpe' || sub === 'corsa') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/></svg>`;
-  if (sub === 'top' || sub === 'tennis' || sub === 'calcio') return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
-  return `<svg class="w-20 h-20 text-graphite/80" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
+  if (sub === 'giacche' || sub === 'sci-snowboard') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
+  if (sub === 'scarpe' || sub === 'corsa') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/></svg>`;
+  if (sub === 'top' || sub === 'tennis' || sub === 'calcio') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
+  return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
 }
+
 function renderProductMedia(p, isLarge = false) {
-  if (p.image_url) return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'}" />`;
+  if (p.image_url) return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300'}" />`;
   return `<div class="transform group-hover:scale-110 transition-transform duration-300">${getProductIcon(p.subcategory)}</div>`;
 }
+
+function formatPriceIT(val) {
+  return `${Number(val).toFixed(2).replace('.', ',')} €`;
+}
+
+function scrollToProductIndex(idx) {
+  const grid = document.getElementById('product-grid');
+  const cards = grid.querySelectorAll('article');
+  if (cards[idx]) {
+    grid.scrollTo({ left: cards[idx].offsetLeft - grid.offsetLeft, behavior: 'smooth' });
+  }
+}
+
+function updateCarouselPagination() {
+  const grid = document.getElementById('product-grid');
+  const counter = document.getElementById('carousel-counter');
+  const dotsEl = document.getElementById('carousel-dots');
+  const pagWrap = document.getElementById('catalog-pagination');
+  if (!grid || !counter || !dotsEl || currentFilteredCount === 0) {
+    if (pagWrap) pagWrap.classList.add('hidden');
+    return;
+  }
+  pagWrap.classList.remove('hidden');
+
+  const cards = grid.querySelectorAll('article');
+  if (!cards.length) return;
+  const cardWidth = cards[0].offsetWidth + 16; // width + gap-4
+  const activeIdx = Math.min(currentFilteredCount - 1, Math.max(0, Math.round(grid.scrollLeft / cardWidth)));
+
+  counter.textContent = `${activeIdx + 1} / ${currentFilteredCount}`;
+  dotsEl.innerHTML = Array.from({ length: currentFilteredCount }, (_, i) => {
+    const isActive = i === activeIdx;
+    return `<button type="button" onclick="scrollToProductIndex(${i})" aria-label="Prodotto ${i + 1}" class="transition-all rounded-full ${isActive ? 'w-5 h-2 bg-graphite/55' : 'w-2 h-2 bg-graphite/25 hover:bg-graphite/40'}"></button>`;
+  }).join('');
+}
+
 function renderProducts() {
   const grid = document.getElementById('product-grid');
   const q = searchQuery.toLowerCase();
-  const filtered = products.filter(p => (currentMacro === 'tutti' || p.category === currentMacro) && (currentSub === 'tutti' || p.subcategory === currentSub) && (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.subcategory || '').toLowerCase().includes(q)));
-  if (!filtered.length) { grid.innerHTML = `<p class="col-span-full text-center text-graphite/50 py-12 text-sm typo-description">Nessun prodotto trovato.</p>`; return; }
+  const filtered = products.filter(p =>
+    (currentMacro === 'tutti' || p.category === currentMacro) &&
+    (currentSub === 'tutti' || p.subcategory === currentSub) &&
+    (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.subcategory || '').toLowerCase().includes(q))
+  );
+  currentFilteredCount = filtered.length;
+  grid.scrollLeft = 0;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p class="w-full text-center text-graphite/50 py-12 text-sm typo-description">Nessun prodotto trovato.</p>`;
+    updateCarouselPagination();
+    return;
+  }
+
   grid.innerHTML = filtered.map(p => `
-    <article class="group bg-white border border-mist rounded-2xl overflow-hidden flex flex-col justify-between hover:border-cobalt/50 transition-all hover:shadow-lg hover:shadow-graphite/5">
-      <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-chalk h-56 flex items-center justify-center border-b border-mist/60 overflow-hidden">
-        ${p.tag ? `<span class="typo-subtitle absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider bg-white border border-mist text-graphite px-2.5 py-1 rounded-full">${p.tag}</span>` : ''}
+    <article class="group snap-start shrink-0 w-[68vw] sm:w-[31%] lg:w-[27.5%] flex flex-col">
+      <!-- Immagine verticale minimal con tasto + bianco in alto a destra -->
+      <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-[#F2F3F5] aspect-[3/4] flex items-center justify-center overflow-hidden">
+        ${p.tag ? `<span class="typo-subtitle absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider text-graphite/80 leading-tight max-w-[65%]">${p.tag}</span>` : ''}
+        <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="Aggiungi ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">
+          +
+        </button>
         ${renderProductMedia(p, false)}
       </div>
-      <div class="p-4 flex flex-col gap-2">
-        <p class="typo-subtitle text-[10px] font-bold uppercase tracking-wider text-graphite/45">${p.category}${p.subcategory ? ' • ' + p.subcategory.replace('-', ' ') : ''}</p>
-        <div class="flex items-start justify-between gap-2">
-          <h3 onclick="openQuickView(${p.id})" class="typo-title cursor-pointer font-bold text-base text-graphite group-hover:text-cobalt transition-colors leading-snug">${p.name}</h3>
-          <span class="typo-title font-semibold text-sm text-graphite shrink-0">${p.price} €</span>
-        </div>
-        <div class="flex items-center justify-between pt-2">
-          <div class="flex items-center gap-1.5">${p.colors.map(c => `<span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-graphite/20" style="background:${c.hex}"></span>`).join('')}</div>
-          <button onclick="openQuickView(${p.id})" class="typo-subtitle text-[11px] font-bold uppercase tracking-wider text-cobalt hover:underline">Scegli taglia +</button>
-        </div>
+      <!-- Testo essenziale sotto immagine -->
+      <div class="pt-3.5 pr-2">
+        <h3 onclick="openQuickView(${p.id})" class="typo-description cursor-pointer text-[14px] sm:text-[15px] font-semibold text-graphite leading-snug line-clamp-2 group-hover:underline">${p.name}</h3>
+        <p class="typo-description text-[13px] text-graphite/80 mt-2 font-mono">${formatPriceIT(p.price)}</p>
       </div>
     </article>
   `).join('');
+
+  updateCarouselPagination();
 }
+
 function toggleSearch() { const b = document.getElementById('search-bar'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden')) document.getElementById('search-input').focus(); }
 function handleSearch(v) { searchQuery = v; renderProducts(); }
 
@@ -1943,7 +1573,7 @@ function openQuickView(id) {
   document.getElementById('qv-tag').textContent = activeProduct.tag;
   document.getElementById('qv-tag').classList.toggle('hidden', !activeProduct.tag);
   document.getElementById('qv-name').textContent = activeProduct.name;
-  document.getElementById('qv-price').textContent = `${activeProduct.price},00 €`;
+  document.getElementById('qv-price').textContent = formatPriceIT(activeProduct.price);
   document.getElementById('qv-desc').textContent = activeProduct.desc;
   document.getElementById('qv-desc').classList.toggle('hidden', !activeProduct.desc);
   document.getElementById('qv-visual').innerHTML = renderProductMedia(activeProduct, true);
@@ -1972,12 +1602,9 @@ function updateQty(key, d) {
 function renderCart() {
   const totalQty = cart.reduce((a, i) => a + i.qty, 0);
   const badge = document.getElementById('cart-badge');
-  if (badge) {
-    badge.textContent = totalQty;
-    badge.classList.toggle('hidden', totalQty === 0);
-  }
+  if (badge) { badge.textContent = totalQty; badge.classList.toggle('hidden', totalQty === 0); }
   const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
-  document.getElementById('cart-subtotal').textContent = `${sub.toFixed(2).replace('.', ',')} €`;
+  document.getElementById('cart-subtotal').textContent = formatPriceIT(sub);
   document.getElementById('shipping-bar').style.width = `${Math.min((sub / FREE_SHIPPING_THRESHOLD) * 100, 100)}%`;
   document.getElementById('shipping-text').innerHTML = sub >= FREE_SHIPPING_THRESHOLD ? `<span class="text-cobalt font-semibold">Spedizione gratuita sbloccata!</span>` : `Aggiungi <strong>${(FREE_SHIPPING_THRESHOLD - sub).toFixed(0)}€</strong> per la spedizione gratuita.`;
   const cont = document.getElementById('cart-items');
@@ -2012,17 +1639,9 @@ function subscribeNewsletter(e) {
 }
 
 const heroVideoEl = document.getElementById('hero-bg-video');
-['canplay', 'loadeddata'].forEach(ev => {
-  heroVideoEl.addEventListener(ev, () => tryPlayHeroVideo(heroVideoEl));
-});
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) tryPlayHeroVideo(heroVideoEl);
-});
-document.addEventListener('pointerdown', () => {
-  if (heroVideoEl && !heroVideoEl.classList.contains('hidden') && heroVideoEl.paused) {
-    tryPlayHeroVideo(heroVideoEl);
-  }
-}, { once: true });
+['canplay', 'loadeddata'].forEach(ev => heroVideoEl.addEventListener(ev, () => tryPlayHeroVideo(heroVideoEl)));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlayHeroVideo(heroVideoEl); });
+document.addEventListener('pointerdown', () => { if (heroVideoEl && !heroVideoEl.classList.contains('hidden') && heroVideoEl.paused) tryPlayHeroVideo(heroVideoEl); }, { once: true });
 
 const hadCache = hydrateFromLocalCache();
 if (hadCache) revealApp();

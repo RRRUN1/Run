@@ -7,12 +7,13 @@
 <meta name="description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
 <meta property="og:title" content="Run. Through the wind." />
 <meta property="og:description" content="Outdoor running shells designed for every forecast. Move light. Stay out." />
-<!-- Favicon fallback iniziale (viene sovrascritta dinamicamente dal database se caricata) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316191D'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M18 43 L28 29 L45 29 L53 10 L71 10 C82 10 82 28 71 28 L57 28 L66 47 L82 40'/%3E%3Cpath d='M43 32 L33 56 C30 66 37 74 47 74 C55 74 60 69 63 62'/%3E%3Cpath d='M29 66 L14 91'/%3E%3Cpath d='M63 62 L75 62 L57 92'/%3E%3C/g%3E%3C/svg%3E" />
+
+<!-- Favicon: verrà impostata e convertita in PNG compatibile con Safari appena si apre la pagina -->
+<link id="dynamic-favicon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" />
+<link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+
 <script>
-// Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts)
+// Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts & favicon)
 (function() {
   try {
     const raw = localStorage.getItem('run_site_cache_v1');
@@ -35,6 +36,12 @@
       }
       if (c.heroOverlay && typeof c.heroOverlay.header_blur_px === 'number') {
         r.setProperty('--header-blur', `${c.heroOverlay.header_blur_px}px`);
+      }
+      if (c.faviconUrl) {
+        const l1 = document.getElementById('dynamic-favicon');
+        const l2 = document.getElementById('dynamic-apple-icon');
+        if (l1) l1.href = c.faviconUrl;
+        if (l2) l2.href = c.faviconUrl;
       }
     } else {
       document.documentElement.classList.add('first-boot-loading');
@@ -81,9 +88,7 @@ tailwind.config = {
   --font-description: 'Inter', sans-serif;
   --header-blur: 0px;
 }
-html.first-boot-loading body {
-  opacity: 0;
-}
+html.first-boot-loading body { opacity: 0; }
 body {
   background-color: var(--color-page-bg);
   color: var(--color-graphite);
@@ -96,7 +101,6 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Header trasparente al 100%: nessun riquadro, nessun blur, nessun bordo */
 #main-header {
   transition: transform 0.28s ease, opacity 0.28s ease, background-color 0.2s ease;
 }
@@ -116,19 +120,15 @@ body {
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
 
-<!-- SFONDO FISSO GLOBALE -->
 <div id="page-fixed-bg" class="hidden fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"></div>
 
-<!-- TOP ANNOUNCEMENT BAR -->
 <div id="top-promo-bar" class="relative z-40 bg-graphite text-chalk text-[11px] font-medium tracking-[0.18em] uppercase py-2 text-center px-4 border-b border-white/10">
   <span id="promo-text" class="typo-subtitle">Spedizione gratuita sopra i 150€ &nbsp;•&nbsp; Nuova collezione</span>
   <span id="promo-highlight" class="text-cyanoptic ml-1 typo-subtitle">Glacier Systems FW26</span>
 </div>
 
-<!-- NAVBAR FISSA (rimane fissa sulla Hero e sparisce arrivando a #macro-buttons) -->
 <header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-40 text-chalk border-b border-transparent" style="top: 0;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
-    <!-- Logo (Mobile: 1 clic apre menu laterale nero | 3 clic rapidi: Admin DB) -->
     <div id="secret-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3.5 shrink-0 group cursor-pointer select-none" title="Home">
       <img
         id="nav-logo-img"
@@ -143,7 +143,6 @@ body {
       </div>
     </div>
 
-    <!-- Desktop Nav Links -->
     <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-sm lg:text-[15px] font-bold uppercase tracking-[0.12em] text-chalk/90 typo-subtitle">
       <a href="#catalogo" data-i18n="cat_men" onclick="selectMacro('uomo')" class="py-1 hover:text-cyanoptic transition-colors">Uomo</a>
       <a href="#catalogo" data-i18n="cat_women" onclick="selectMacro('donna')" class="py-1 hover:text-cyanoptic transition-colors">Donna</a>
@@ -151,7 +150,6 @@ body {
       <a href="#catalogo" data-i18n="cat_sport" onclick="selectMacro('sport')" class="py-1 hover:text-cyanoptic transition-colors">Sport</a>
     </nav>
 
-    <!-- Actions: Cerca, Profilo, Carrello -->
     <div class="flex items-center gap-1.5 sm:gap-2">
       <button onclick="toggleSearch()" aria-label="Cerca" class="p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -159,7 +157,6 @@ body {
         </svg>
       </button>
 
-      <!-- Icona Profilo (Accedi / Registrati) -->
       <button onclick="openAuthModal()" aria-label="Profilo" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -167,7 +164,6 @@ body {
         <span id="auth-dot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-cyanoptic border border-graphite"></span>
       </button>
 
-      <!-- Icona Carrello -->
       <button onclick="toggleCart(true)" aria-label="Carrello" class="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-chalk">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -177,7 +173,6 @@ body {
     </div>
   </div>
 
-  <!-- Search Bar Dropdown -->
   <div id="search-bar" style="background-color: transparent;" class="hidden px-4 sm:px-6 lg:px-8 py-3">
     <div class="max-w-7xl mx-auto flex items-center gap-3">
       <svg class="w-4 h-4 text-chalk/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -195,7 +190,6 @@ body {
   </div>
 </header>
 
-<!-- HERO BANNER SECTION -->
 <section class="relative overflow-hidden bg-graphite pt-20 sm:pt-24 min-h-[68vh] sm:min-h-[78vh] md:min-h-[86vh] border-b border-mist flex items-end">
   <video
     id="hero-bg-video"
@@ -228,7 +222,6 @@ body {
   </div>
 </section>
 
-<!-- MOBILE LEFT DRAWER MENU -->
 <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)" class="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden"></div>
 <aside id="mobile-menu-drawer" style="background-color: #0B0D10;" class="md:hidden fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] text-chalk border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
   <div class="px-5 h-20 border-b border-white/10 flex items-center justify-between">
@@ -244,13 +237,10 @@ body {
   </nav>
 </aside>
 
-<!-- CATALOG SECTION (STILE CAROSELLO PULITO) -->
 <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
   <div class="flex flex-col items-start gap-4 mb-6">
-    <!-- Titolo a sinistra -->
     <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-white">Scopri i nostri prodotti</h2>
 
-    <!-- Pulsanti categorie rettangolari -->
     <div class="flex flex-wrap items-center gap-2.5 typo-subtitle" id="macro-buttons">
       <button data-cat="tutti" data-i18n="cat_all" onclick="selectMacro('tutti')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-graphite/75 text-white transition-colors shrink-0">Tutti</button>
       <button data-cat="uomo" data-i18n="shop_men" onclick="selectMacro('uomo')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Acquista uomo</button>
@@ -259,21 +249,17 @@ body {
       <button data-cat="sport" data-i18n="cat_sport" onclick="selectMacro('sport')" class="macro-btn px-5 py-2.5 text-sm font-medium rounded-[2px] bg-white border border-graphite/60 text-graphite hover:bg-graphite/5 transition-colors shrink-0">Sport</button>
     </div>
 
-    <!-- Sottocategorie -->
     <div id="sub-buttons" class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 typo-subtitle"></div>
   </div>
 
-  <!-- Carosello Prodotti Orizzontale -->
   <div id="product-grid" onscroll="updateCarouselPagination()" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"></div>
 
-  <!-- Indicatore paginazione centrato (1 / N + pillola pallini) -->
   <div id="catalog-pagination" class="mt-6 flex items-center justify-center gap-3">
     <span id="carousel-counter" class="bg-[#ECEEEF] text-graphite text-xs font-medium px-3 py-1 rounded-full tracking-wider">1 / 1</span>
     <div id="carousel-dots" class="bg-[#ECEEEF] px-3 py-1.5 rounded-full flex items-center gap-2"></div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="bg-graphite text-chalk py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
     <div class="md:col-span-2">
@@ -328,7 +314,7 @@ body {
   </div>
 </footer>
 
-<!-- AUTH MODAL (ACCEDI / REGISTRATI / PROFILO) -->
+<!-- AUTH MODAL -->
 <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-graphite/70 backdrop-blur-sm p-4">
   <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-mist shadow-2xl relative">
     <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-chalk text-graphite flex items-center justify-center hover:bg-cobalt hover:text-white transition-colors">✕</button>
@@ -1145,39 +1131,87 @@ let selectedColor = '';
 let selectedSize = '';
 let currentFilteredCount = 0;
 
-// --- GESTIONE FAVICON DINAMICA ---
+// --- FAVICON FIX DEFINITIVO (PNG REAL-TIME COMPATIBILE CON SAFARI / iPAD / iPHONE) ---
+function setFaviconHref(href, mimeType = 'image/png') {
+  const old = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
+  old.forEach(el => el.remove());
+
+  const icon = document.createElement('link');
+  icon.id = 'dynamic-favicon';
+  icon.rel = 'icon';
+  icon.type = mimeType;
+  icon.sizes = '128x128';
+  icon.href = href;
+  document.head.appendChild(icon);
+
+  const shortcut = document.createElement('link');
+  shortcut.rel = 'shortcut icon';
+  shortcut.type = mimeType;
+  shortcut.href = href;
+  document.head.appendChild(shortcut);
+
+  const apple = document.createElement('link');
+  apple.id = 'dynamic-apple-icon';
+  apple.rel = 'apple-touch-icon';
+  apple.sizes = '180x180';
+  apple.href = href;
+  document.head.appendChild(apple);
+}
+
+function generateDefaultPngFavicon() {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#16191D';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 128, 128, 26);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 9;
+    ctx.lineCap = 'square';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(23, 55); ctx.lineTo(36, 37); ctx.lineTo(58, 37);
+    ctx.lineTo(68, 13); ctx.lineTo(91, 13);
+    ctx.bezierCurveTo(105, 13, 105, 36, 91, 36);
+    ctx.lineTo(73, 36); ctx.lineTo(84, 60); ctx.lineTo(105, 51);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(55, 41); ctx.lineTo(42, 72);
+    ctx.bezierCurveTo(38, 84, 47, 95, 60, 95);
+    ctx.bezierCurveTo(70, 95, 77, 88, 81, 79);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(37, 84); ctx.lineTo(18, 116); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(81, 79); ctx.lineTo(96, 79); ctx.lineTo(73, 118); ctx.stroke();
+    return canvas.toDataURL('image/png');
+  } catch (_) {
+    return '';
+  }
+}
+
 function applyFaviconToDOM(url) {
   faviconUrl = (url || '').trim();
   const prev = document.getElementById('adm-favicon-preview');
   if (prev) {
-    if (faviconUrl) {
-      prev.src = faviconUrl;
-      prev.classList.remove('hidden');
-    } else {
-      prev.classList.add('hidden');
-    }
+    if (faviconUrl) { prev.src = faviconUrl; prev.classList.remove('hidden'); }
+    else { prev.classList.add('hidden'); }
   }
-  if (!faviconUrl) return;
+  if (!faviconUrl) {
+    const fallbackPng = generateDefaultPngFavicon();
+    if (fallbackPng) setFaviconHref(fallbackPng, 'image/png');
+    return;
+  }
   const finalUrl = faviconUrl.startsWith('data:')
     ? faviconUrl
     : `${faviconUrl.split('?')[0]}?v=${Date.now()}`;
-
-  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
-
-  ['icon', 'shortcut icon', 'apple-touch-icon'].forEach(rel => {
-    const link = document.createElement('link');
-    link.rel = rel;
-    if (finalUrl.toLowerCase().includes('.svg')) link.type = 'image/svg+xml';
-    else if (finalUrl.toLowerCase().includes('.ico')) link.type = 'image/x-icon';
-    else link.type = 'image/png';
-    link.href = finalUrl;
-    document.head.appendChild(link);
-  });
+  const isSvg = finalUrl.toLowerCase().includes('.svg');
+  const isIco = finalUrl.toLowerCase().includes('.ico');
+  setFaviconHref(finalUrl, isSvg ? 'image/svg+xml' : (isIco ? 'image/x-icon' : 'image/png'));
 }
 
-function previewFavicon(url) {
-  applyFaviconToDOM(url);
-}
+function previewFavicon(url) { applyFaviconToDOM(url); }
 
 async function uploadFaviconAndSave(inputEl) {
   const file = inputEl.files[0];
@@ -1915,7 +1949,7 @@ function updateCarouselPagination() {
 
   const cards = grid.querySelectorAll('article');
   if (!cards.length) return;
-  const cardWidth = cards[0].offsetWidth + 16; // width + gap-4
+  const cardWidth = cards[0].offsetWidth + 16;
   const activeIdx = Math.min(currentFilteredCount - 1, Math.max(0, Math.round(grid.scrollLeft / cardWidth)));
 
   counter.textContent = `${activeIdx + 1} / ${currentFilteredCount}`;
@@ -1944,7 +1978,6 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(p => `
     <article class="group snap-start shrink-0 w-[68vw] sm:w-[31%] lg:w-[27.5%] flex flex-col">
-      <!-- Immagine verticale minimal con tasto + bianco in alto a destra -->
       <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-[#F2F3F5] aspect-[3/4] flex items-center justify-center overflow-hidden">
         ${p.tag ? `<span class="typo-subtitle absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider text-graphite/80 leading-tight max-w-[65%]">${p.tag}</span>` : ''}
         <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="${T.add_to_cart}: ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">
@@ -1952,7 +1985,6 @@ function renderProducts() {
         </button>
         ${renderProductMedia(p, false)}
       </div>
-      <!-- Testo essenziale sotto immagine -->
       <div class="pt-3.5 pr-2">
         <h3 onclick="openQuickView(${p.id})" class="typo-description cursor-pointer text-[14px] sm:text-[15px] font-semibold text-graphite leading-snug line-clamp-2 group-hover:underline">${p.name}</h3>
         <p class="typo-description text-[13px] text-graphite/80 mt-2 font-mono">${formatPriceIT(p.price)}</p>
@@ -2047,6 +2079,7 @@ if (hadCache) revealApp();
 else setTimeout(revealApp, 1800);
 
 applyI18nToDOM();
+applyFaviconToDOM(faviconUrl);
 applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);
 applyHeroOverlayToDOM(heroOverlayConfig);

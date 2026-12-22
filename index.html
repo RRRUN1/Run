@@ -13,7 +13,7 @@
 <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
 
 <script>
-// Pre-apply instant cache BEFORE first paint (eliminates flash of default theme/fonts & favicon)
+// Pre-apply instant cache BEFORE first paint
 (function() {
   try {
     const raw = localStorage.getItem('run_site_cache_v1');
@@ -237,6 +237,7 @@ body {
   </nav>
 </aside>
 
+<!-- CATALOGO -->
 <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
   <div class="flex flex-col items-start gap-4 mb-6">
     <h2 id="catalog-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-white">Scopri i nostri prodotti</h2>
@@ -260,6 +261,51 @@ body {
   </div>
 </section>
 
+<!-- SECONDO BANNER FULL-WIDTH (stile reference con titolo, sottotitolo e 2 tasti) -->
+<section id="second-banner-section" class="relative w-full min-h-[54vh] sm:min-h-[68vh] bg-graphite overflow-hidden flex items-center justify-center text-center">
+  <img id="second-banner-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center" />
+  <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/15 pointer-events-none"></div>
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 flex flex-col items-center">
+    <h2 id="second-banner-title" class="typo-title font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl tracking-tight text-white leading-[0.98] drop-shadow-lg">
+      PER LE TUE AVVENTURE OUTDOOR
+    </h2>
+    <p id="second-banner-subtitle" class="typo-description text-sm sm:text-lg text-white/95 max-w-xl mt-4 drop-shadow">
+      Progettato per resistere al vento, alla pioggia e al freddo. Che aspetti a uscire?
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a id="second-banner-btn1" href="#catalogo" class="typo-subtitle px-7 py-2.5 rounded-full bg-white text-graphite text-sm font-semibold hover:bg-mist transition-colors shadow-md">
+        Acquista
+      </a>
+      <a id="second-banner-btn2" href="#storia-brand" class="typo-subtitle px-7 py-2.5 rounded-full bg-white text-graphite text-sm font-semibold hover:bg-mist transition-colors shadow-md">
+        Scopri
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SEZIONE STORIA DEL BRAND (4-5 box orizzontali con foto, titolo e testo sotto) -->
+<section id="storia-brand" class="bg-white py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 id="stories-section-title" class="typo-title font-bold text-3xl sm:text-4xl tracking-tight text-graphite">Dentro il Brand</h2>
+        <p id="stories-section-subtitle" class="typo-description text-sm sm:text-base text-graphite/70 mt-1.5">Scopri le persone e le idee che si celano dietro il marchio.</p>
+      </div>
+      <div class="flex items-center gap-2 self-end">
+        <button type="button" onclick="scrollStories(-1)" aria-label="Precedente" class="w-10 h-10 rounded-full bg-[#ECEEEF] hover:bg-mist text-graphite flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" onclick="scrollStories(1)" aria-label="Successivo" class="w-10 h-10 rounded-full bg-[#ECEEEF] hover:bg-mist text-graphite flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="stories-grid" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer class="bg-graphite text-chalk py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
     <div class="md:col-span-2">
@@ -451,6 +497,7 @@ body {
     <div class="flex border-b border-mist bg-white px-4 overflow-x-auto no-scrollbar">
       <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-cobalt text-cobalt shrink-0">Prodotti</button>
       <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Hero &amp; Specs</button>
+      <button onclick="switchAdminTab('stories')" id="tab-btn-stories" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Banner 2 &amp; Storia</button>
       <button onclick="switchAdminTab('footer')" id="tab-btn-footer" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Footer</button>
       <button onclick="switchAdminTab('theme')" id="tab-btn-theme" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Colori, Font &amp; Logo</button>
       <button onclick="switchAdminTab('promo')" id="tab-btn-promo" class="admin-tab px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-graphite/60 shrink-0">Promozioni</button>
@@ -600,7 +647,48 @@ body {
         <button onclick="saveSectionsToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Banner</button>
       </div>
 
-      <!-- TAB 3: FOOTER -->
+      <!-- TAB 3: BANNER 2 & STORIA DEL BRAND -->
+      <div id="admin-tab-stories" class="hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl border border-mist space-y-4">
+          <h3 class="font-display font-bold text-base text-graphite">Secondo Banner (sotto i prodotti)</h3>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Foto Sfondo Secondo Banner</label>
+            <div class="flex gap-2">
+              <input id="adm-b2-img" type="text" placeholder="https://..." class="flex-1 border border-mist rounded-lg px-3 py-2 text-xs" />
+              <label class="cursor-pointer bg-cobalt text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-graphite">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadMediaToField(this, 'adm-b2-img')" /></label>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Grande</label><input id="adm-b2-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo</label><input id="adm-b2-subtitle" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-mist">
+            <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
+              <p class="text-[11px] font-bold uppercase text-graphite/70">Tasto 1</p>
+              <input id="adm-b2-btn1-label" type="text" placeholder="Testo (es. Acquista)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+              <input id="adm-b2-btn1-href" type="text" placeholder="Link (es. #catalogo)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+            </div>
+            <div class="p-3 bg-chalk rounded-xl border border-mist space-y-2">
+              <p class="text-[11px] font-bold uppercase text-graphite/70">Tasto 2</p>
+              <input id="adm-b2-btn2-label" type="text" placeholder="Testo (es. Scopri)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+              <input id="adm-b2-btn2-href" type="text" placeholder="Link (es. #storia-brand)" class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-mist space-y-4">
+          <h3 class="font-display font-bold text-base text-graphite">Storia del Brand (5 Box Foto + Titolo + Testo)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Titolo Sezione</label><input id="adm-stories-title" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-graphite/60 mb-1">Sottotitolo Sezione</label><input id="adm-stories-subtitle" type="text" class="w-full border border-mist rounded-lg px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="adm-stories-list" class="space-y-3 pt-2"></div>
+        </div>
+
+        <button onclick="saveSecondBannerAndStoriesToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-graphite">Salva Banner 2 &amp; Storia</button>
+      </div>
+
+      <!-- TAB 4: FOOTER -->
       <div id="admin-tab-footer" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Footer</h3>
         <textarea id="adm-footer-desc" rows="2" placeholder="Descrizione footer" class="w-full border border-mist rounded-lg px-3 py-2 text-sm"></textarea>
@@ -612,7 +700,7 @@ body {
         <button onclick="saveFooterToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Footer</button>
       </div>
 
-      <!-- TAB 4: THEME -->
+      <!-- TAB 5: THEME -->
       <div id="admin-tab-theme" class="hidden bg-white p-5 rounded-xl border border-mist space-y-5">
         <h3 class="font-display font-bold text-base text-graphite">Colori Globali, Sfondo Sito, Header, Logo &amp; Favicon</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -699,7 +787,7 @@ body {
         <button onclick="saveThemeToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Colori, Sfondo, Font, Logo &amp; Favicon</button>
       </div>
 
-      <!-- TAB 5: PROMO -->
+      <!-- TAB 6: PROMO -->
       <div id="admin-tab-promo" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Promozioni</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -711,7 +799,7 @@ body {
         <button onclick="savePromoToDB()" class="bg-cobalt text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">Salva Promozione</button>
       </div>
 
-      <!-- TAB 6: MEDIA -->
+      <!-- TAB 7: MEDIA -->
       <div id="admin-tab-media" class="hidden bg-white p-5 rounded-xl border border-mist space-y-4">
         <h3 class="font-display font-bold text-base text-graphite">Carica Immagini, Video o Font su Supabase Storage</h3>
         <input type="file" accept="image/*,video/*,.woff2,.woff,.ttf,.otf" onchange="uploadStandaloneMedia(this)" class="block w-full text-xs text-graphite file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs font-bold file:bg-cobalt file:text-white hover:file:bg-graphite" />
@@ -729,7 +817,7 @@ const SUPABASE_URL = 'https://aditctocfuyzjajwellw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_ylmrcJOctmEBZySudW7w_wf4ec8Lz';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-// --- SISTEMA MULTILINGUA AUTOMATICO (i18n in base alla lingua del dispositivo) ---
+// --- SISTEMA MULTILINGUA AUTOMATICO (i18n) ---
 const I18N = {
   it: {
     site_title: 'Run. Through the wind.',
@@ -737,49 +825,27 @@ const I18N = {
     promo_text: 'Spedizione gratuita sopra i 150€  •  Nuova collezione',
     promo_high: 'Glacier Systems FW26',
     menu: 'Menu',
-    cat_all: 'Tutti',
-    cat_all_sub: 'Tutte',
-    cat_all_prefix: 'Tutto',
-    cat_men: 'Uomo',
-    cat_women: 'Donna',
-    cat_kids: 'Bambino',
-    cat_sport: 'Sport',
-    shop_men: 'Acquista uomo',
-    shop_women: 'Acquista donna',
-    shop_kids: 'Acquista bambino',
-    catalog_title: 'Scopri i nostri prodotti',
-    cta_buy: 'Acquista ora',
+    cat_all: 'Tutti', cat_all_sub: 'Tutte', cat_all_prefix: 'Tutto',
+    cat_men: 'Uomo', cat_women: 'Donna', cat_kids: 'Bambino', cat_sport: 'Sport',
+    shop_men: 'Acquista uomo', shop_women: 'Acquista donna', shop_kids: 'Acquista bambino',
+    catalog_title: 'Scopri i nostri prodotti', cta_buy: 'Acquista ora',
     search_ph: 'Cerca giacche, top, pantaloni, accessori, scarpe, corsa, sci, tennis, calcio...',
-    close: 'Chiudi',
-    no_products: 'Nessun prodotto trovato.',
-    newsletter_ph: 'La tua email',
-    subscribe: 'Iscriviti',
+    close: 'Chiudi', no_products: 'Nessun prodotto trovato.',
+    newsletter_ph: 'La tua email', subscribe: 'Iscriviti',
     newsletter_ok: 'Grazie! Sei iscritto ai prossimi drop RUN.',
-    footer_catalog: 'Catalogo',
-    footer_support: 'Supporto',
+    footer_catalog: 'Catalogo', footer_support: 'Supporto',
     footer_links: ['Spedizioni & Resi', 'Guida alle taglie', 'Cura dei capi 3L', 'Contatti'],
     footer_copy: '©️ 2026 Run. Through the wind. Tutti i diritti riservati.',
-    login: 'Accedi',
-    register: 'Registrati',
-    create_account: 'Crea Account',
-    full_name: 'Nome e Cognome',
-    password_ph: 'Minimo 6 caratteri',
-    customer_account: 'Account Cliente',
-    logout: "Esci dall'account",
-    color: 'Colore',
-    size: 'Taglia',
-    add_to_cart: 'Aggiungi al carrello',
-    your_cart: 'Il tuo carrello',
-    cart_empty: 'Il tuo carrello è vuoto.',
+    login: 'Accedi', register: 'Registrati', create_account: 'Crea Account',
+    full_name: 'Nome e Cognome', password_ph: 'Minimo 6 caratteri',
+    customer_account: 'Account Cliente', logout: "Esci dall'account",
+    color: 'Colore', size: 'Taglia', add_to_cart: 'Aggiungi al carrello',
+    your_cart: 'Il tuo carrello', cart_empty: 'Il tuo carrello è vuoto.',
     shipping_free: 'Spedizione gratuita sbloccata!',
     shipping_left: (n) => `Aggiungi <strong>${n}€</strong> per la spedizione gratuita.`,
-    subtotal: 'Subtotale',
-    checkout: 'Procedi al checkout',
+    subtotal: 'Subtotale', checkout: 'Procedi al checkout',
     checkout_ok: "Grazie per l'ordine su RUN! (Demo frontend)",
-    subcats: {
-      giacche: 'Giacche', top: 'Top', pantaloni: 'Pantaloni', accessori: 'Accessori', scarpe: 'Scarpe',
-      corsa: 'Corsa', 'sci-snowboard': 'Sci e Snowboard', tennis: 'Tennis', calcio: 'Calcio'
-    }
+    subcats: { giacche: 'Giacche', top: 'Top', pantaloni: 'Pantaloni', accessori: 'Accessori', scarpe: 'Scarpe', corsa: 'Corsa', 'sci-snowboard': 'Sci e Snowboard', tennis: 'Tennis', calcio: 'Calcio' }
   },
   en: {
     site_title: 'Run. Through the wind.',
@@ -787,199 +853,27 @@ const I18N = {
     promo_text: 'Free shipping over €150  •  New collection',
     promo_high: 'Glacier Systems FW26',
     menu: 'Menu',
-    cat_all: 'All',
-    cat_all_sub: 'All',
-    cat_all_prefix: 'All',
-    cat_men: 'Men',
-    cat_women: 'Women',
-    cat_kids: 'Kids',
-    cat_sport: 'Sport',
-    shop_men: 'Shop men',
-    shop_women: 'Shop women',
-    shop_kids: 'Shop kids',
-    catalog_title: 'Discover our products',
-    cta_buy: 'Shop now',
+    cat_all: 'All', cat_all_sub: 'All', cat_all_prefix: 'All',
+    cat_men: 'Men', cat_women: 'Women', cat_kids: 'Kids', cat_sport: 'Sport',
+    shop_men: 'Shop men', shop_women: 'Shop women', shop_kids: 'Shop kids',
+    catalog_title: 'Discover our products', cta_buy: 'Shop now',
     search_ph: 'Search jackets, tops, pants, accessories, shoes, running, ski, tennis, football...',
-    close: 'Close',
-    no_products: 'No products found.',
-    newsletter_ph: 'Your email',
-    subscribe: 'Subscribe',
+    close: 'Close', no_products: 'No products found.',
+    newsletter_ph: 'Your email', subscribe: 'Subscribe',
     newsletter_ok: 'Thank you! You are subscribed to upcoming RUN drops.',
-    footer_catalog: 'Catalog',
-    footer_support: 'Support',
+    footer_catalog: 'Catalog', footer_support: 'Support',
     footer_links: ['Shipping & Returns', 'Size guide', '3L Garment Care', 'Contact'],
     footer_copy: '©️ 2026 Run. Through the wind. All rights reserved.',
-    login: 'Sign in',
-    register: 'Register',
-    create_account: 'Create Account',
-    full_name: 'Full Name',
-    password_ph: 'Minimum 6 characters',
-    customer_account: 'Customer Account',
-    logout: 'Sign out',
-    color: 'Color',
-    size: 'Size',
-    add_to_cart: 'Add to cart',
-    your_cart: 'Your cart',
-    cart_empty: 'Your cart is empty.',
+    login: 'Sign in', register: 'Register', create_account: 'Create Account',
+    full_name: 'Full Name', password_ph: 'Minimum 6 characters',
+    customer_account: 'Customer Account', logout: 'Sign out',
+    color: 'Color', size: 'Size', add_to_cart: 'Add to cart',
+    your_cart: 'Your cart', cart_empty: 'Your cart is empty.',
     shipping_free: 'Free shipping unlocked!',
     shipping_left: (n) => `Add <strong>€${n}</strong> for free shipping.`,
-    subtotal: 'Subtotal',
-    checkout: 'Proceed to checkout',
+    subtotal: 'Subtotal', checkout: 'Proceed to checkout',
     checkout_ok: 'Thank you for your order on RUN! (Frontend demo)',
-    subcats: {
-      giacche: 'Jackets', top: 'Tops', pantaloni: 'Pants', accessori: 'Accessories', scarpe: 'Shoes',
-      corsa: 'Running', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Football'
-    }
-  },
-  fr: {
-    site_title: 'Run. Through the wind.',
-    site_desc: 'Vestes de course outdoor conçues pour chaque météo. Courez léger. Restez dehors.',
-    promo_text: 'Livraison gratuite dès 150€  •  Nouvelle collection',
-    promo_high: 'Glacier Systems FW26',
-    menu: 'Menu',
-    cat_all: 'Tout',
-    cat_all_sub: 'Toutes',
-    cat_all_prefix: 'Tout',
-    cat_men: 'Homme',
-    cat_women: 'Femme',
-    cat_kids: 'Enfant',
-    cat_sport: 'Sport',
-    shop_men: 'Acheter homme',
-    shop_women: 'Acheter femme',
-    shop_kids: 'Acheter enfant',
-    catalog_title: 'Découvrez nos produits',
-    cta_buy: 'Acheter',
-    search_ph: 'Rechercher vestes, hauts, pantalons, accessoires, chaussures, course, ski...',
-    close: 'Fermer',
-    no_products: 'Aucun produit trouvé.',
-    newsletter_ph: 'Votre email',
-    subscribe: "S'inscrire",
-    newsletter_ok: 'Merci ! Vous êtes inscrit aux prochains drops RUN.',
-    footer_catalog: 'Catalogue',
-    footer_support: 'Support',
-    footer_links: ['Livraison & Retours', 'Guide des tailles', 'Entretien 3L', 'Contact'],
-    footer_copy: '©️ 2026 Run. Through the wind. Tous droits réservés.',
-    login: 'Connexion',
-    register: 'Inscription',
-    create_account: 'Créer un compte',
-    full_name: 'Nom complet',
-    password_ph: 'Minimum 6 caractères',
-    customer_account: 'Compte Client',
-    logout: 'Se déconnecter',
-    color: 'Couleur',
-    size: 'Taille',
-    add_to_cart: 'Ajouter au panier',
-    your_cart: 'Votre panier',
-    cart_empty: 'Votre panier est vide.',
-    shipping_free: 'Livraison gratuite débloquée !',
-    shipping_left: (n) => `Ajoutez <strong>${n}€</strong> pour la livraison gratuite.`,
-    subtotal: 'Sous-total',
-    checkout: 'Passer la commande',
-    checkout_ok: 'Merci pour votre commande sur RUN ! (Démo frontend)',
-    subcats: {
-      giacche: 'Vestes', top: 'Hauts', pantaloni: 'Pantalons', accessori: 'Accessoires', scarpe: 'Chaussures',
-      corsa: 'Course', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Football'
-    }
-  },
-  de: {
-    site_title: 'Run. Through the wind.',
-    site_desc: 'Outdoor-Laufjacken für jede Wettervorhersage. Leicht bewegen. Draußen bleiben.',
-    promo_text: 'Kostenloser Versand ab 150€  •  Neue Kollektion',
-    promo_high: 'Glacier Systems FW26',
-    menu: 'Menü',
-    cat_all: 'Alle',
-    cat_all_sub: 'Alle',
-    cat_all_prefix: 'Alle',
-    cat_men: 'Herren',
-    cat_women: 'Damen',
-    cat_kids: 'Kinder',
-    cat_sport: 'Sport',
-    shop_men: 'Herren shoppen',
-    shop_women: 'Damen shoppen',
-    shop_kids: 'Kinder shoppen',
-    catalog_title: 'Entdecke unsere Produkte',
-    cta_buy: 'Jetzt kaufen',
-    search_ph: 'Suche Jacken, Tops, Hosen, Accessoires, Schuhe, Laufen, Ski, Tennis...',
-    close: 'Schließen',
-    no_products: 'Keine Produkte gefunden.',
-    newsletter_ph: 'Deine E-Mail',
-    subscribe: 'Anmelden',
-    newsletter_ok: 'Danke! Du bist für die nächsten RUN Drops angemeldet.',
-    footer_catalog: 'Katalog',
-    footer_support: 'Support',
-    footer_links: ['Versand & Rückgabe', 'Größentabelle', '3L Pflege', 'Kontakt'],
-    footer_copy: '©️ 2026 Run. Through the wind. Alle Rechte vorbehalten.',
-    login: 'Anmelden',
-    register: 'Registrieren',
-    create_account: 'Konto erstellen',
-    full_name: 'Vollständiger Name',
-    password_ph: 'Mindestens 6 Zeichen',
-    customer_account: 'Kundenkonto',
-    logout: 'Abmelden',
-    color: 'Farbe',
-    size: 'Größe',
-    add_to_cart: 'In den Warenkorb',
-    your_cart: 'Dein Warenkorb',
-    cart_empty: 'Dein Warenkorb ist leer.',
-    shipping_free: 'Kostenloser Versand freigeschaltet!',
-    shipping_left: (n) => `Noch <strong>${n}€</strong> bis zum kostenlosen Versand.`,
-    subtotal: 'Zwischensumme',
-    checkout: 'Zur Kasse',
-    checkout_ok: 'Danke für deine Bestellung bei RUN! (Frontend-Demo)',
-    subcats: {
-      giacche: 'Jacken', top: 'Tops', pantaloni: 'Hosen', accessori: 'Accessoires', scarpe: 'Schuhe',
-      corsa: 'Laufen', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Fußball'
-    }
-  },
-  es: {
-    site_title: 'Run. Through the wind.',
-    site_desc: 'Chaquetas de running outdoor diseñadas para cada pronóstico. Muévete ligero. Sal fuera.',
-    promo_text: 'Envío gratis a partir de 150€  •  Nueva colección',
-    promo_high: 'Glacier Systems FW26',
-    menu: 'Menú',
-    cat_all: 'Todos',
-    cat_all_sub: 'Todas',
-    cat_all_prefix: 'Todo',
-    cat_men: 'Hombre',
-    cat_women: 'Mujer',
-    cat_kids: 'Niños',
-    cat_sport: 'Deporte',
-    shop_men: 'Comprar hombre',
-    shop_women: 'Comprar mujer',
-    shop_kids: 'Comprar niños',
-    catalog_title: 'Descubre nuestros productos',
-    cta_buy: 'Comprar ahora',
-    search_ph: 'Buscar chaquetas, tops, pantalones, accesorios, zapatillas, running, esquí...',
-    close: 'Cerrar',
-    no_products: 'No se encontraron productos.',
-    newsletter_ph: 'Tu correo',
-    subscribe: 'Suscribirse',
-    newsletter_ok: '¡Gracias! Estás suscrito a los próximos lanzamientos RUN.',
-    footer_catalog: 'Catálogo',
-    footer_support: 'Soporte',
-    footer_links: ['Envíos y Devoluciones', 'Guía de tallas', 'Cuidado 3L', 'Contacto'],
-    footer_copy: '©️ 2026 Run. Through the wind. Todos los derechos reservados.',
-    login: 'Iniciar sesión',
-    register: 'Registrarse',
-    create_account: 'Crear cuenta',
-    full_name: 'Nombre completo',
-    password_ph: 'Mínimo 6 caracteres',
-    customer_account: 'Cuenta Cliente',
-    logout: 'Cerrar sesión',
-    color: 'Color',
-    size: 'Talla',
-    add_to_cart: 'Añadir al carrito',
-    your_cart: 'Tu carrito',
-    cart_empty: 'Tu carrito está vacío.',
-    shipping_free: '¡Envío gratis desbloqueado!',
-    shipping_left: (n) => `Añade <strong>${n}€</strong> para envío gratis.`,
-    subtotal: 'Subtotal',
-    checkout: 'Finalizar compra',
-    checkout_ok: '¡Gracias por tu pedido en RUN! (Demo frontend)',
-    subcats: {
-      giacche: 'Chaquetas', top: 'Tops', pantaloni: 'Pantalones', accessori: 'Accesorios', scarpe: 'Zapatillas',
-      corsa: 'Running', 'sci-snowboard': 'Esquí y Snowboard', tennis: 'Tenis', calcio: 'Fútbol'
-    }
+    subcats: { giacche: 'Jackets', top: 'Tops', pantaloni: 'Pants', accessori: 'Accessories', scarpe: 'Shoes', corsa: 'Running', 'sci-snowboard': 'Ski & Snowboard', tennis: 'Tennis', calcio: 'Football' }
   }
 };
 
@@ -989,11 +883,11 @@ function detectLanguage() {
     const code = (l || '').slice(0, 2).toLowerCase();
     if (I18N[code]) return code;
   }
-  return 'en';
+  return 'it';
 }
 
 const currentLang = detectLanguage();
-const T = I18N[currentLang] || I18N.en;
+const T = I18N[currentLang] || I18N.it;
 
 function applyI18nToDOM() {
   document.documentElement.lang = currentLang;
@@ -1002,32 +896,18 @@ function applyI18nToDOM() {
   if (metaDesc) metaDesc.setAttribute('content', T.site_desc);
   const ogDesc = document.querySelector('meta[property="og:description"]');
   if (ogDesc) ogDesc.setAttribute('content', T.site_desc);
-
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (T[key] && typeof T[key] === 'string') el.textContent = T[key];
   });
-
-  const searchIn = document.getElementById('search-input');
-  if (searchIn) searchIn.placeholder = T.search_ph;
-  const newsIn = document.getElementById('newsletter-email');
-  if (newsIn) newsIn.placeholder = T.newsletter_ph;
-  const pwdIn = document.getElementById('auth-password');
-  if (pwdIn) pwdIn.placeholder = T.password_ph;
-
-  const promoT = document.getElementById('promo-text');
-  if (promoT && !cachedPromo) promoT.textContent = T.promo_text;
-  const promoH = document.getElementById('promo-highlight');
-  if (promoH && !cachedPromo) promoH.textContent = T.promo_high;
-
-  const catTitle = document.getElementById('catalog-title');
-  if (catTitle) catTitle.textContent = T.catalog_title;
-
-  const ctaBtn = document.getElementById('hero-buy-btn');
-  if (ctaBtn) ctaBtn.textContent = T.cta_buy;
-
-  const authSubmit = document.getElementById('auth-submit-btn');
-  if (authSubmit) authSubmit.textContent = authMode === 'login' ? T.login : T.create_account;
+  const searchIn = document.getElementById('search-input'); if (searchIn) searchIn.placeholder = T.search_ph;
+  const newsIn = document.getElementById('newsletter-email'); if (newsIn) newsIn.placeholder = T.newsletter_ph;
+  const pwdIn = document.getElementById('auth-password'); if (pwdIn) pwdIn.placeholder = T.password_ph;
+  const promoT = document.getElementById('promo-text'); if (promoT && !cachedPromo) promoT.textContent = T.promo_text;
+  const promoH = document.getElementById('promo-highlight'); if (promoH && !cachedPromo) promoH.textContent = T.promo_high;
+  const catTitle = document.getElementById('catalog-title'); if (catTitle) catTitle.textContent = T.catalog_title;
+  const ctaBtn = document.getElementById('hero-buy-btn'); if (ctaBtn) ctaBtn.textContent = T.cta_buy;
+  const authSubmit = document.getElementById('auth-submit-btn'); if (authSubmit) authSubmit.textContent = authMode === 'login' ? T.login : T.create_account;
 }
 
 const CACHE_KEY = 'run_site_cache_v1';
@@ -1044,75 +924,48 @@ let currentUser = null;
 
 const DEFAULT_FONTS = ['Space Grotesk', 'Inter', 'Syne', 'JetBrains Mono', 'Cormorant Garamond'];
 
-let typographyConfig = {
-  title_font: 'Space Grotesk',
-  subtitle_font: 'Inter',
-  description_font: 'Inter',
-  custom_fonts: []
-};
-
-let pageBgConfig = {
-  bg_color: '#F6F7F4',
-  bg_image_url: ''
-};
-
+let typographyConfig = { title_font: 'Space Grotesk', subtitle_font: 'Inter', description_font: 'Inter', custom_fonts: [] };
+let pageBgConfig = { bg_color: '#F6F7F4', bg_image_url: '' };
 let heroOverlayConfig = {
-  logo_url: '',
-  logo_align: 'center',
-  overlay_text: '',
-  overlay_text_font: 'Space Grotesk',
-  overlay_text_color: '#FFFFFF',
-  caption: '',
-  caption_align: 'left',
-  cta_label: T.cta_buy,
-  cta_href: '#catalogo',
-  cta_align: 'center',
-  cta_bg_color: '#F6F7F4',
-  cta_text_color: '#16191D',
-  overlay_gap_px: 12,
-  header_blur_px: 0
+  logo_url: '', logo_align: 'center', overlay_text: '', overlay_text_font: 'Space Grotesk', overlay_text_color: '#FFFFFF',
+  caption: '', caption_align: 'left', cta_label: T.cta_buy, cta_href: '#catalogo', cta_align: 'center',
+  cta_bg_color: '#F6F7F4', cta_text_color: '#16191D', overlay_gap_px: 12, header_blur_px: 0
+};
+let headerConfig = { transparent: true, custom_color_set: false };
+
+// --- STATO SECONDO BANNER & STORIA DEL BRAND ---
+let secondBannerConfig = {
+  image_url: '',
+  title: 'PER LE TUE AVVENTURE OUTDOOR',
+  subtitle: 'Progettato per resistere al vento, alla pioggia e al freddo. Che aspetti a uscire?',
+  btn1_label: 'Acquista',
+  btn1_href: '#catalogo',
+  btn2_label: 'Scopri',
+  btn2_href: '#storia-brand'
 };
 
-let headerConfig = {
-  transparent: true,
-  custom_color_set: false
+let brandStoriesConfig = {
+  title: 'Dentro il Brand',
+  subtitle: 'Scopri le persone e le idee che si celano dietro il marchio.',
+  items: [
+    { image_url: '', title: 'Un decennio di innovazione', text: 'Abbiamo iniziato ridefinendo il concetto di leggerezza e protezione dal vento.', link: '' },
+    { image_url: '', title: 'Le origini sulle Dolomiti', text: 'Ogni tessuto nasce dai test reali in quota tra pioggia, neve e vento.', link: '' },
+    { image_url: '', title: 'Il nostro logo', text: 'Dalle prime bozze su carta fino a diventare simbolo di movimento essenziale.', link: '' },
+    { image_url: '', title: 'Materiali responsabili', text: 'Fibre riciclate e costruzioni durevoli pensate per accompagnarti negli anni.', link: '' },
+    { image_url: '', title: 'La community', text: 'Atleti, designer e appassionati che corrono oltre le previsioni meteo.', link: '' }
+  ]
 };
 
 const SUBCATEGORIES = {
-  uomo: [
-    { key: 'giacche', label: T.subcats.giacche },
-    { key: 'top', label: T.subcats.top },
-    { key: 'pantaloni', label: T.subcats.pantaloni },
-    { key: 'accessori', label: T.subcats.accessori },
-    { key: 'scarpe', label: T.subcats.scarpe }
-  ],
-  donna: [
-    { key: 'giacche', label: T.subcats.giacche },
-    { key: 'top', label: T.subcats.top },
-    { key: 'pantaloni', label: T.subcats.pantaloni },
-    { key: 'accessori', label: T.subcats.accessori },
-    { key: 'scarpe', label: T.subcats.scarpe }
-  ],
-  bambino: [
-    { key: 'giacche', label: T.subcats.giacche },
-    { key: 'top', label: T.subcats.top },
-    { key: 'pantaloni', label: T.subcats.pantaloni },
-    { key: 'accessori', label: T.subcats.accessori },
-    { key: 'scarpe', label: T.subcats.scarpe }
-  ],
-  sport: [
-    { key: 'corsa', label: T.subcats.corsa },
-    { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] },
-    { key: 'tennis', label: T.subcats.tennis },
-    { key: 'calcio', label: T.subcats.calcio }
-  ]
+  uomo: [{ key: 'giacche', label: T.subcats.giacche }, { key: 'top', label: T.subcats.top }, { key: 'pantaloni', label: T.subcats.pantaloni }, { key: 'accessori', label: T.subcats.accessori }, { key: 'scarpe', label: T.subcats.scarpe }],
+  donna: [{ key: 'giacche', label: T.subcats.giacche }, { key: 'top', label: T.subcats.top }, { key: 'pantaloni', label: T.subcats.pantaloni }, { key: 'accessori', label: T.subcats.accessori }, { key: 'scarpe', label: T.subcats.scarpe }],
+  bambino: [{ key: 'giacche', label: T.subcats.giacche }, { key: 'top', label: T.subcats.top }, { key: 'pantaloni', label: T.subcats.pantaloni }, { key: 'accessori', label: T.subcats.accessori }, { key: 'scarpe', label: T.subcats.scarpe }],
+  sport: [{ key: 'corsa', label: T.subcats.corsa }, { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] }, { key: 'tennis', label: T.subcats.tennis }, { key: 'calcio', label: T.subcats.calcio }]
 };
 
 let footerConfig = {
   desc: 'Abbigliamento outdoor tecnico progettato in Italia. Essenziale, resistente, pensato per ogni condizione alpina.',
-  copyright: T.footer_copy,
-  location: 'Milano / Dolomiti',
-  links: T.footer_links
+  copyright: T.footer_copy, location: 'Milano / Dolomiti', links: T.footer_links
 };
 
 let products = [
@@ -1131,66 +984,161 @@ let selectedColor = '';
 let selectedSize = '';
 let currentFilteredCount = 0;
 
-// --- FAVICON FIX DEFINITIVO (PNG REAL-TIME COMPATIBILE CON SAFARI / iPAD / iPHONE) ---
-function setFaviconHref(href, mimeType = 'image/png') {
-  const old = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
-  old.forEach(el => el.remove());
+// --- SECONDO BANNER & STORIA DEL BRAND RENDER ---
+function applySecondBannerToDOM(cfg) {
+  if (!cfg) return;
+  secondBannerConfig = { ...secondBannerConfig, ...cfg };
+  const imgEl = document.getElementById('second-banner-img');
+  if (secondBannerConfig.image_url) {
+    imgEl.src = secondBannerConfig.image_url;
+    imgEl.classList.remove('hidden');
+  } else {
+    imgEl.src = '';
+    imgEl.classList.add('hidden');
+  }
+  const titleEl = document.getElementById('second-banner-title');
+  titleEl.textContent = secondBannerConfig.title || '';
+  titleEl.classList.toggle('hidden', !secondBannerConfig.title);
 
-  const icon = document.createElement('link');
-  icon.id = 'dynamic-favicon';
-  icon.rel = 'icon';
-  icon.type = mimeType;
-  icon.sizes = '128x128';
-  icon.href = href;
-  document.head.appendChild(icon);
+  const subEl = document.getElementById('second-banner-subtitle');
+  subEl.textContent = secondBannerConfig.subtitle || '';
+  subEl.classList.toggle('hidden', !secondBannerConfig.subtitle);
 
-  const shortcut = document.createElement('link');
-  shortcut.rel = 'shortcut icon';
-  shortcut.type = mimeType;
-  shortcut.href = href;
-  document.head.appendChild(shortcut);
+  const b1 = document.getElementById('second-banner-btn1');
+  b1.textContent = secondBannerConfig.btn1_label || '';
+  b1.href = secondBannerConfig.btn1_href || '#catalogo';
+  b1.classList.toggle('hidden', !secondBannerConfig.btn1_label);
 
-  const apple = document.createElement('link');
-  apple.id = 'dynamic-apple-icon';
-  apple.rel = 'apple-touch-icon';
-  apple.sizes = '180x180';
-  apple.href = href;
-  document.head.appendChild(apple);
+  const b2 = document.getElementById('second-banner-btn2');
+  b2.textContent = secondBannerConfig.btn2_label || '';
+  b2.href = secondBannerConfig.btn2_href || '#storia-brand';
+  b2.classList.toggle('hidden', !secondBannerConfig.btn2_label);
 }
 
+function applyBrandStoriesToDOM(cfg) {
+  if (!cfg) return;
+  const items = Array.isArray(cfg.items) && cfg.items.length ? cfg.items.slice(0, 5) : brandStoriesConfig.items;
+  while (items.length < 5) items.push({ image_url: '', title: '', text: '', link: '' });
+  brandStoriesConfig = {
+    title: cfg.title ?? 'Dentro il Brand',
+    subtitle: cfg.subtitle ?? 'Scopri le persone e le idee che si celano dietro il marchio.',
+    items
+  };
+  const tEl = document.getElementById('stories-section-title');
+  const sEl = document.getElementById('stories-section-subtitle');
+  if (tEl) tEl.textContent = brandStoriesConfig.title;
+  if (sEl) sEl.textContent = brandStoriesConfig.subtitle;
+
+  const grid = document.getElementById('stories-grid');
+  if (!grid) return;
+  const visibleItems = brandStoriesConfig.items.filter(it => it && (it.image_url || it.title || it.text));
+  grid.innerHTML = visibleItems.map(it => {
+    const media = it.image_url
+      ? `<img src="${it.image_url}" alt="${(it.title || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />`
+      : `<div class="w-full h-full flex items-center justify-center text-graphite/30"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>`;
+    const inner = `
+      <div class="aspect-[4/3] bg-[#ECEEEF] overflow-hidden mb-3.5">${media}</div>
+      ${it.title ? `<h3 class="typo-title font-bold text-base sm:text-lg text-graphite leading-snug mb-1.5">${it.title}</h3>` : ''}
+      ${it.text ? `<p class="typo-description text-xs sm:text-sm text-graphite/75 leading-relaxed">${it.text}</p>` : ''}
+    `;
+    return it.link
+      ? `<a href="${it.link}" class="group snap-start shrink-0 w-[76vw] sm:w-[44%] lg:w-[31%] block">${inner}</a>`
+      : `<article class="group snap-start shrink-0 w-[76vw] sm:w-[44%] lg:w-[31%]">${inner}</article>`;
+  }).join('');
+}
+
+function scrollStories(dir) {
+  const grid = document.getElementById('stories-grid');
+  if (!grid) return;
+  const amount = Math.max(280, Math.round(grid.clientWidth * 0.75));
+  grid.scrollBy({ left: dir * amount, behavior: 'smooth' });
+}
+
+function renderAdminStoriesForm() {
+  const container = document.getElementById('adm-stories-list');
+  if (!container) return;
+  container.innerHTML = brandStoriesConfig.items.map((it, idx) => `
+    <div class="p-3.5 bg-chalk rounded-xl border border-mist space-y-2">
+      <p class="text-[11px] font-bold uppercase text-cobalt">Box Storia ${idx + 1}</p>
+      <div class="flex gap-2">
+        <input id="adm-story-img-${idx}" type="text" value="${(it.image_url || '').replace(/"/g, '&quot;')}" placeholder="URL Foto (o clicca Upload)" class="flex-1 bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+        <label class="cursor-pointer bg-graphite text-chalk px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 hover:bg-cobalt">Upload<input type="file" accept="image/*" class="hidden" onchange="uploadImageToField(this, 'adm-story-img-${idx}')" /></label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="adm-story-title-${idx}" type="text" value="${(it.title || '').replace(/"/g, '&quot;')}" placeholder="Titolo sotto la foto" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+        <input id="adm-story-link-${idx}" type="text" value="${(it.link || '').replace(/"/g, '&quot;')}" placeholder="Link opzionale (es. #catalogo)" class="bg-white border border-mist rounded-lg px-3 py-1.5 text-xs" />
+      </div>
+      <textarea id="adm-story-text-${idx}" rows="2" placeholder="Testo descrittivo per raccontare la storia..." class="w-full bg-white border border-mist rounded-lg px-3 py-1.5 text-xs">${it.text || ''}</textarea>
+    </div>
+  `).join('');
+}
+
+async function saveSecondBannerAndStoriesToDB() {
+  const b2Payload = {
+    image_url: document.getElementById('adm-b2-img').value.trim(),
+    title: document.getElementById('adm-b2-title').value.trim(),
+    subtitle: document.getElementById('adm-b2-subtitle').value.trim(),
+    btn1_label: document.getElementById('adm-b2-btn1-label').value.trim(),
+    btn1_href: document.getElementById('adm-b2-btn1-href').value.trim() || '#catalogo',
+    btn2_label: document.getElementById('adm-b2-btn2-label').value.trim(),
+    btn2_href: document.getElementById('adm-b2-btn2-href').value.trim() || '#storia-brand'
+  };
+  const items = [];
+  for (let i = 0; i < 5; i++) {
+    items.push({
+      image_url: (document.getElementById(`adm-story-img-${i}`)?.value || '').trim(),
+      title: (document.getElementById(`adm-story-title-${i}`)?.value || '').trim(),
+      text: (document.getElementById(`adm-story-text-${i}`)?.value || '').trim(),
+      link: (document.getElementById(`adm-story-link-${i}`)?.value || '').trim()
+    });
+  }
+  const storiesPayload = {
+    title: document.getElementById('adm-stories-title').value.trim(),
+    subtitle: document.getElementById('adm-stories-subtitle').value.trim(),
+    items
+  };
+  const rows = [
+    { section_key: 'second_banner', image_url: b2Payload.image_url, subtitle: JSON.stringify(b2Payload) },
+    { section_key: 'brand_stories', subtitle: JSON.stringify(storiesPayload) }
+  ];
+  const { error } = await sb.from('site_sections').upsert(rows);
+  if (error) return alert('Errore salvataggio: ' + error.message);
+  rows.forEach(r => {
+    const idx = cachedSections.findIndex(s => s.section_key === r.section_key);
+    if (idx >= 0) cachedSections[idx] = r; else cachedSections.push(r);
+  });
+  applySecondBannerToDOM(b2Payload);
+  applyBrandStoriesToDOM(storiesPayload);
+  saveLocalCache();
+  alert('Banner 2 e Storia del Brand salvati!');
+}
+
+// --- FAVICON FIX ---
+function setFaviconHref(href, mimeType = 'image/png') {
+  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
+  const icon = document.createElement('link');
+  icon.id = 'dynamic-favicon'; icon.rel = 'icon'; icon.type = mimeType; icon.sizes = '128x128'; icon.href = href;
+  document.head.appendChild(icon);
+  const shortcut = document.createElement('link');
+  shortcut.rel = 'shortcut icon'; shortcut.type = mimeType; shortcut.href = href;
+  document.head.appendChild(shortcut);
+  const apple = document.createElement('link');
+  apple.id = 'dynamic-apple-icon'; apple.rel = 'apple-touch-icon'; apple.sizes = '180x180'; apple.href = href;
+  document.head.appendChild(apple);
+}
 function generateDefaultPngFavicon() {
   try {
-    const canvas = document.createElement('canvas');
-    canvas.width = 128;
-    canvas.height = 128;
+    const canvas = document.createElement('canvas'); canvas.width = 128; canvas.height = 128;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#16191D';
-    ctx.beginPath();
-    ctx.roundRect(0, 0, 128, 128, 26);
-    ctx.fill();
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 9;
-    ctx.lineCap = 'square';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(23, 55); ctx.lineTo(36, 37); ctx.lineTo(58, 37);
-    ctx.lineTo(68, 13); ctx.lineTo(91, 13);
-    ctx.bezierCurveTo(105, 13, 105, 36, 91, 36);
-    ctx.lineTo(73, 36); ctx.lineTo(84, 60); ctx.lineTo(105, 51);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(55, 41); ctx.lineTo(42, 72);
-    ctx.bezierCurveTo(38, 84, 47, 95, 60, 95);
-    ctx.bezierCurveTo(70, 95, 77, 88, 81, 79);
-    ctx.stroke();
+    ctx.fillStyle = '#16191D'; ctx.beginPath(); ctx.roundRect(0, 0, 128, 128, 26); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 9; ctx.lineCap = 'square'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(23, 55); ctx.lineTo(36, 37); ctx.lineTo(58, 37); ctx.lineTo(68, 13); ctx.lineTo(91, 13); ctx.bezierCurveTo(105, 13, 105, 36, 91, 36); ctx.lineTo(73, 36); ctx.lineTo(84, 60); ctx.lineTo(105, 51); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(55, 41); ctx.lineTo(42, 72); ctx.bezierCurveTo(38, 84, 47, 95, 60, 95); ctx.bezierCurveTo(70, 95, 77, 88, 81, 79); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(37, 84); ctx.lineTo(18, 116); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(81, 79); ctx.lineTo(96, 79); ctx.lineTo(73, 118); ctx.stroke();
     return canvas.toDataURL('image/png');
-  } catch (_) {
-    return '';
-  }
+  } catch (_) { return ''; }
 }
-
 function applyFaviconToDOM(url) {
   faviconUrl = (url || '').trim();
   const prev = document.getElementById('adm-favicon-preview');
@@ -1203,117 +1151,72 @@ function applyFaviconToDOM(url) {
     if (fallbackPng) setFaviconHref(fallbackPng, 'image/png');
     return;
   }
-  const finalUrl = faviconUrl.startsWith('data:')
-    ? faviconUrl
-    : `${faviconUrl.split('?')[0]}?v=${Date.now()}`;
+  const finalUrl = faviconUrl.startsWith('data:') ? faviconUrl : `${faviconUrl.split('?')[0]}?v=${Date.now()}`;
   const isSvg = finalUrl.toLowerCase().includes('.svg');
   const isIco = finalUrl.toLowerCase().includes('.ico');
   setFaviconHref(finalUrl, isSvg ? 'image/svg+xml' : (isIco ? 'image/x-icon' : 'image/png'));
 }
-
 function previewFavicon(url) { applyFaviconToDOM(url); }
-
 async function uploadFaviconAndSave(inputEl) {
-  const file = inputEl.files[0];
-  if (!file) return;
-  const url = await uploadFileToSupabaseStorage(file);
-  if (!url) return;
+  const file = inputEl.files[0]; if (!file) return;
+  const url = await uploadFileToSupabaseStorage(file); if (!url) return;
   document.getElementById('adm-favicon-url').value = url;
-  applyFaviconToDOM(url);
-  await saveThemeToDB();
+  applyFaviconToDOM(url); await saveThemeToDB();
 }
 
-// --- GESTIONE HEADER FISSO / SCOMPARSA ALLE CATEGORIE ---
+// --- HEADER ---
 function updateHeaderOffset() {
-  const promo = document.getElementById('top-promo-bar');
-  const header = document.getElementById('main-header');
+  const promo = document.getElementById('top-promo-bar'), header = document.getElementById('main-header');
   const catalogTrigger = document.getElementById('macro-buttons') || document.getElementById('catalogo');
   if (!promo || !header) return;
-
-  const scrollY = window.scrollY || 0;
-  const promoH = promo.offsetHeight || 34;
-
+  const scrollY = window.scrollY || 0, promoH = promo.offsetHeight || 34;
   header.style.marginTop = '0px';
   header.style.top = scrollY < promoH ? `${promoH - scrollY}px` : '0px';
-
   if (catalogTrigger) {
     const headerH = header.offsetHeight || 88;
-    const triggerTop = catalogTrigger.getBoundingClientRect().top;
-    const shouldHide = triggerTop <= headerH;
+    const shouldHide = catalogTrigger.getBoundingClientRect().top <= headerH;
     header.classList.toggle('header-hidden', shouldHide);
-
-    if (shouldHide) {
-      const sbBar = document.getElementById('search-bar');
-      if (sbBar) sbBar.classList.add('hidden');
-    }
+    if (shouldHide) { const sbBar = document.getElementById('search-bar'); if (sbBar) sbBar.classList.add('hidden'); }
   }
 }
 window.addEventListener('scroll', updateHeaderOffset, { passive: true });
 window.addEventListener('resize', updateHeaderOffset);
 
-// --- AUTENTICAZIONE CLIENTI (Supabase Auth) ---
-function openAuthModal() {
-  updateAuthUI();
-  const m = document.getElementById('auth-modal');
-  m.classList.remove('hidden');
-  m.classList.add('flex');
-}
-function closeAuthModal() {
-  const m = document.getElementById('auth-modal');
-  m.classList.add('hidden');
-  m.classList.remove('flex');
-}
+// --- AUTH ---
+function openAuthModal() { updateAuthUI(); const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 function switchAuthTab(mode) {
-  authMode = mode;
-  const isLogin = mode === 'login';
-  document.getElementById('auth-tab-login').classList.toggle('border-cobalt', isLogin);
-  document.getElementById('auth-tab-login').classList.toggle('text-cobalt', isLogin);
-  document.getElementById('auth-tab-login').classList.toggle('border-transparent', !isLogin);
-  document.getElementById('auth-tab-login').classList.toggle('text-graphite/55', !isLogin);
-  document.getElementById('auth-tab-register').classList.toggle('border-cobalt', !isLogin);
-  document.getElementById('auth-tab-register').classList.toggle('text-cobalt', !isLogin);
-  document.getElementById('auth-tab-register').classList.toggle('border-transparent', isLogin);
-  document.getElementById('auth-tab-register').classList.toggle('text-graphite/55', isLogin);
+  authMode = mode; const isLogin = mode === 'login';
+  document.getElementById('auth-tab-login').classList.toggle('border-cobalt', isLogin); document.getElementById('auth-tab-login').classList.toggle('text-cobalt', isLogin);
+  document.getElementById('auth-tab-login').classList.toggle('border-transparent', !isLogin); document.getElementById('auth-tab-login').classList.toggle('text-graphite/55', !isLogin);
+  document.getElementById('auth-tab-register').classList.toggle('border-cobalt', !isLogin); document.getElementById('auth-tab-register').classList.toggle('text-cobalt', !isLogin);
+  document.getElementById('auth-tab-register').classList.toggle('border-transparent', isLogin); document.getElementById('auth-tab-register').classList.toggle('text-graphite/55', isLogin);
   document.getElementById('auth-name-wrap').classList.toggle('hidden', isLogin);
   document.getElementById('auth-submit-btn').textContent = isLogin ? T.login : T.create_account;
   document.getElementById('auth-message').classList.add('hidden');
 }
 function showAuthMsg(text, isError = false) {
-  const msg = document.getElementById('auth-message');
-  msg.textContent = text;
+  const msg = document.getElementById('auth-message'); msg.textContent = text;
   msg.className = `text-xs rounded-lg px-3 py-2 typo-description ${isError ? 'bg-red-50 text-red-600' : 'bg-cobalt/10 text-cobalt'}`;
   msg.classList.remove('hidden');
 }
 function updateAuthUI() {
-  const dot = document.getElementById('auth-dot');
-  const outView = document.getElementById('auth-logged-out-view');
-  const inView = document.getElementById('auth-logged-in-view');
+  const dot = document.getElementById('auth-dot'), outView = document.getElementById('auth-logged-out-view'), inView = document.getElementById('auth-logged-in-view');
   if (currentUser) {
-    dot.classList.remove('hidden');
-    outView.classList.add('hidden');
-    inView.classList.remove('hidden');
-    const displayName = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
-    document.getElementById('auth-user-name').textContent = displayName;
+    dot.classList.remove('hidden'); outView.classList.add('hidden'); inView.classList.remove('hidden');
+    document.getElementById('auth-user-name').textContent = currentUser.user_metadata?.full_name || currentUser.email.split('@')[0];
     document.getElementById('auth-user-email').textContent = currentUser.email;
-  } else {
-    dot.classList.add('hidden');
-    outView.classList.remove('hidden');
-    inView.classList.add('hidden');
-  }
+  } else { dot.classList.add('hidden'); outView.classList.remove('hidden'); inView.classList.add('hidden'); }
 }
 async function handleAuthSubmit(e) {
   e.preventDefault();
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
-  const fullName = document.getElementById('auth-name').value.trim();
-  const btn = document.getElementById('auth-submit-btn');
-  btn.disabled = true;
+  const email = document.getElementById('auth-email').value.trim(), password = document.getElementById('auth-password').value, fullName = document.getElementById('auth-name').value.trim();
+  const btn = document.getElementById('auth-submit-btn'); btn.disabled = true;
   try {
     if (authMode === 'login') {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return showAuthMsg('Error: ' + error.message, true);
-      currentUser = data.user;
-      updateAuthUI();
+      currentUser = data.user; updateAuthUI();
     } else {
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
       if (error) return showAuthMsg('Error: ' + error.message, true);
@@ -1325,9 +1228,7 @@ async function handleAuthSubmit(e) {
 async function handleLogout() { await sb.auth.signOut(); currentUser = null; updateAuthUI(); }
 async function initAuthSession() {
   try {
-    const { data } = await sb.auth.getSession();
-    currentUser = data?.session?.user || null;
-    updateAuthUI();
+    const { data } = await sb.auth.getSession(); currentUser = data?.session?.user || null; updateAuthUI();
     sb.auth.onAuthStateChange((_event, session) => { currentUser = session?.user || null; updateAuthUI(); });
   } catch (_) {}
 }
@@ -1337,14 +1238,14 @@ function saveLocalCache() {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
       theme: cachedTheme, sections: cachedSections, promo: cachedPromo, products,
-      pageBg: pageBgConfig, typography: typographyConfig, heroOverlay: heroOverlayConfig, headerConfig, faviconUrl
+      pageBg: pageBgConfig, typography: typographyConfig, heroOverlay: heroOverlayConfig,
+      headerConfig, faviconUrl, secondBannerConfig, brandStoriesConfig
     }));
   } catch (_) {}
 }
 function hydrateFromLocalCache() {
   try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return false;
+    const raw = localStorage.getItem(CACHE_KEY); if (!raw) return false;
     const c = JSON.parse(raw);
     if (c.headerConfig) headerConfig = { ...headerConfig, ...c.headerConfig };
     if (c.faviconUrl) applyFaviconToDOM(c.faviconUrl);
@@ -1352,6 +1253,8 @@ function hydrateFromLocalCache() {
     if (c.pageBg) applyPageBackgroundToDOM(c.pageBg);
     if (c.typography) applyTypographyToDOM(c.typography);
     if (c.heroOverlay) applyHeroOverlayToDOM(c.heroOverlay);
+    if (c.secondBannerConfig) applySecondBannerToDOM(c.secondBannerConfig);
+    if (c.brandStoriesConfig) applyBrandStoriesToDOM(c.brandStoriesConfig);
     if (Array.isArray(c.sections)) {
       cachedSections = c.sections;
       const heroVid = c.sections.find(s => s.section_key === 'hero_video');
@@ -1371,8 +1274,7 @@ function toggleMobileMenu(open) {
 
 let logoClickCount = 0, logoClickTimer = null, mobileSingleTimer = null;
 function handleLogoClick(e) {
-  e.preventDefault();
-  logoClickCount++;
+  e.preventDefault(); logoClickCount++;
   clearTimeout(logoClickTimer); clearTimeout(mobileSingleTimer);
   if (logoClickCount >= 3) { logoClickCount = 0; toggleMobileMenu(false); openPinModal(); return; }
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -1398,7 +1300,7 @@ function verifyAdminPin() {
 }
 function closeAdminPanel() { document.getElementById('admin-modal').classList.add('hidden'); }
 function switchAdminTab(tab) {
-  ['products', 'sections', 'footer', 'theme', 'promo', 'media'].forEach(t => {
+  ['products', 'sections', 'stories', 'footer', 'theme', 'promo', 'media'].forEach(t => {
     document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
     const btn = document.getElementById(`tab-btn-${t}`);
     btn.classList.toggle('border-cobalt', t === tab); btn.classList.toggle('text-cobalt', t === tab);
@@ -1408,10 +1310,7 @@ function switchAdminTab(tab) {
 
 function getFontFormat(url) {
   const clean = (url || '').split('?')[0].toLowerCase();
-  if (clean.endsWith('.woff2')) return 'woff2';
-  if (clean.endsWith('.woff')) return 'woff';
-  if (clean.endsWith('.otf')) return 'opentype';
-  return 'truetype';
+  if (clean.endsWith('.woff2')) return 'woff2'; if (clean.endsWith('.woff')) return 'woff'; if (clean.endsWith('.otf')) return 'opentype'; return 'truetype';
 }
 function applyAlignClasses(wrapEl, align) {
   wrapEl.classList.remove('justify-start', 'justify-center', 'justify-end');
@@ -1419,25 +1318,16 @@ function applyAlignClasses(wrapEl, align) {
 }
 function applyHeroOverlayToDOM(cfg) {
   if (!cfg) return;
-  const rawGap = Number(cfg.overlay_gap_px);
-  const gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
-  const rawBlur = Number(cfg.header_blur_px);
-  const blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
+  const rawGap = Number(cfg.overlay_gap_px), gapPx = Number.isFinite(rawGap) ? Math.max(0, Math.min(200, rawGap)) : 12;
+  const rawBlur = Number(cfg.header_blur_px), blurPx = Number.isFinite(rawBlur) ? Math.max(0, Math.min(48, rawBlur)) : 0;
   heroOverlayConfig = {
-    logo_url: (cfg.logo_url || '').trim(),
-    logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'center',
-    overlay_text: (cfg.overlay_text || '').trim(),
-    overlay_text_font: cfg.overlay_text_font || 'Space Grotesk',
-    overlay_text_color: cfg.overlay_text_color || '#FFFFFF',
-    caption: (cfg.caption || '').trim(),
-    caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
-    cta_label: (cfg.cta_label ?? T.cta_buy).trim(),
-    cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo',
+    logo_url: (cfg.logo_url || '').trim(), logo_align: ['left', 'center', 'right'].includes(cfg.logo_align) ? cfg.logo_align : 'center',
+    overlay_text: (cfg.overlay_text || '').trim(), overlay_text_font: cfg.overlay_text_font || 'Space Grotesk', overlay_text_color: cfg.overlay_text_color || '#FFFFFF',
+    caption: (cfg.caption || '').trim(), caption_align: ['left', 'center', 'right'].includes(cfg.caption_align) ? cfg.caption_align : 'left',
+    cta_label: (cfg.cta_label ?? T.cta_buy).trim(), cta_href: (cfg.cta_href ?? '#catalogo').trim() || '#catalogo',
     cta_align: ['left', 'center', 'right'].includes(cfg.cta_align) ? cfg.cta_align : 'center',
-    cta_bg_color: cfg.cta_bg_color || '#F6F7F4',
-    cta_text_color: cfg.cta_text_color || '#16191D',
-    overlay_gap_px: gapPx,
-    header_blur_px: blurPx
+    cta_bg_color: cfg.cta_bg_color || '#F6F7F4', cta_text_color: cfg.cta_text_color || '#16191D',
+    overlay_gap_px: gapPx, header_blur_px: blurPx
   };
   document.documentElement.style.setProperty('--header-blur', `${blurPx}px`);
   const box = document.getElementById('hero-overlay-box');
@@ -1541,28 +1431,15 @@ function applyThemeToDOM(theme) {
   if (theme.color_mist) document.documentElement.style.setProperty('--color-mist', theme.color_mist);
   if (theme.color_cobalt) document.documentElement.style.setProperty('--color-cobalt', theme.color_cobalt);
   if (theme.color_cyanoptic) document.documentElement.style.setProperty('--color-cyanoptic', theme.color_cyanoptic);
-
-  const brandName = (theme.brand_name ?? '').trim();
-  const brandSub = (theme.brand_subtitle ?? '').trim();
-
-  const navName = document.getElementById('nav-brand-name');
-  const navSub = document.getElementById('nav-brand-sub');
-  const navWrap = document.getElementById('nav-brand-text-wrap');
-  navName.textContent = brandName;
-  navSub.textContent = brandSub;
-  navName.classList.toggle('hidden', !brandName);
-  navSub.classList.toggle('hidden', !brandSub);
+  const brandName = (theme.brand_name ?? '').trim(), brandSub = (theme.brand_subtitle ?? '').trim();
+  const navName = document.getElementById('nav-brand-name'), navSub = document.getElementById('nav-brand-sub'), navWrap = document.getElementById('nav-brand-text-wrap');
+  navName.textContent = brandName; navSub.textContent = brandSub;
+  navName.classList.toggle('hidden', !brandName); navSub.classList.toggle('hidden', !brandSub);
   if (navWrap) navWrap.classList.toggle('hidden', !brandName && !brandSub);
-
-  const footName = document.getElementById('footer-brand-name');
-  const footSub = document.getElementById('footer-brand-sub');
-  const footWrap = document.getElementById('footer-brand-text-wrap');
-  footName.textContent = brandName;
-  footSub.textContent = brandSub;
-  footName.classList.toggle('hidden', !brandName);
-  footSub.classList.toggle('hidden', !brandSub);
+  const footName = document.getElementById('footer-brand-name'), footSub = document.getElementById('footer-brand-sub'), footWrap = document.getElementById('footer-brand-text-wrap');
+  footName.textContent = brandName; footSub.textContent = brandSub;
+  footName.classList.toggle('hidden', !brandName); footSub.classList.toggle('hidden', !brandSub);
   if (footWrap) footWrap.classList.toggle('hidden', !brandName && !brandSub);
-
   if (theme.logo_url) setLogoSrcWithCacheBust(theme.logo_url);
 }
 function applySectionToDOM(sec) {
@@ -1572,14 +1449,15 @@ function applySectionToDOM(sec) {
   if (sec.section_key === 'hero_overlay' && sec.subtitle) { try { applyHeroOverlayToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
   if (sec.section_key === 'header_config' && sec.subtitle) { try { headerConfig = { ...headerConfig, ...JSON.parse(sec.subtitle) }; applyThemeToDOM({ ...(cachedTheme || {}), header_transparent: headerConfig.transparent }); } catch (_) {} }
   if (sec.section_key === 'favicon_config') { applyFaviconToDOM(sec.image_url || sec.subtitle || ''); }
+  if (sec.section_key === 'second_banner' && sec.subtitle) { try { applySecondBannerToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
+  if (sec.section_key === 'brand_stories' && sec.subtitle) { try { applyBrandStoriesToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
   if (sec.section_key === 'catalog_header' && sec.title) document.getElementById('catalog-title').textContent = sec.title;
   if (sec.section_key === 'footer_config' && sec.subtitle) { try { footerConfig = JSON.parse(sec.subtitle); renderFooterConfig(); } catch (_) {} }
   if (sec.section_key === 'typography_config' && sec.subtitle) { try { applyTypographyToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
   if (sec.section_key === 'page_background' && sec.subtitle) { try { applyPageBackgroundToDOM(JSON.parse(sec.subtitle)); } catch (_) {} }
 }
 function applyPromoToDOM(promo) {
-  if (!promo) return;
-  activePromoId = promo.id;
+  if (!promo) return; activePromoId = promo.id;
   document.getElementById('promo-text').textContent = promo.announcement_text ?? T.promo_text;
   document.getElementById('promo-highlight').textContent = promo.announcement_highlight ?? T.promo_high;
   FREE_SHIPPING_THRESHOLD = Number(promo.free_shipping_threshold) || 150;
@@ -1685,6 +1563,19 @@ function populateAdminForms() {
   document.getElementById('adm-hero-cta-bg').value = heroOverlayConfig.cta_bg_color || '#F6F7F4';
   document.getElementById('adm-hero-cta-color').value = heroOverlayConfig.cta_text_color || '#16191D';
   document.getElementById('adm-hero-overlay-gap').value = heroOverlayConfig.overlay_gap_px ?? 12;
+
+  // Popola Secondo Banner & Storia
+  document.getElementById('adm-b2-img').value = secondBannerConfig.image_url || '';
+  document.getElementById('adm-b2-title').value = secondBannerConfig.title || '';
+  document.getElementById('adm-b2-subtitle').value = secondBannerConfig.subtitle || '';
+  document.getElementById('adm-b2-btn1-label').value = secondBannerConfig.btn1_label || '';
+  document.getElementById('adm-b2-btn1-href').value = secondBannerConfig.btn1_href || '#catalogo';
+  document.getElementById('adm-b2-btn2-label').value = secondBannerConfig.btn2_label || '';
+  document.getElementById('adm-b2-btn2-href').value = secondBannerConfig.btn2_href || '#storia-brand';
+  document.getElementById('adm-stories-title').value = brandStoriesConfig.title || '';
+  document.getElementById('adm-stories-subtitle').value = brandStoriesConfig.subtitle || '';
+  renderAdminStoriesForm();
+
   document.getElementById('adm-footer-desc').value = footerConfig.desc ?? '';
   document.getElementById('adm-footer-copyright').value = footerConfig.copyright ?? '';
   document.getElementById('adm-footer-location').value = footerConfig.location ?? '';
@@ -1877,112 +1768,58 @@ async function uploadStandaloneMedia(inputEl) { const file = inputEl.files[0]; i
 function renderSubButtons() {
   const bar = document.getElementById('sub-buttons');
   const subs = currentMacro === 'tutti'
-    ? [
-        { key: 'giacche', label: T.subcats.giacche },
-        { key: 'top', label: T.subcats.top },
-        { key: 'pantaloni', label: T.subcats.pantaloni },
-        { key: 'accessori', label: T.subcats.accessori },
-        { key: 'scarpe', label: T.subcats.scarpe },
-        { key: 'corsa', label: T.subcats.corsa },
-        { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] },
-        { key: 'tennis', label: T.subcats.tennis },
-        { key: 'calcio', label: T.subcats.calcio }
-      ]
+    ? [ { key: 'giacche', label: T.subcats.giacche }, { key: 'top', label: T.subcats.top }, { key: 'pantaloni', label: T.subcats.pantaloni }, { key: 'accessori', label: T.subcats.accessori }, { key: 'scarpe', label: T.subcats.scarpe }, { key: 'corsa', label: T.subcats.corsa }, { key: 'sci-snowboard', label: T.subcats['sci-snowboard'] }, { key: 'tennis', label: T.subcats.tennis }, { key: 'calcio', label: T.subcats.calcio } ]
     : (SUBCATEGORIES[currentMacro] || []);
   const allLabel = currentMacro === 'tutti' ? T.cat_all_sub : `${T.cat_all_prefix} ${currentMacro === 'uomo' ? T.cat_men : currentMacro === 'donna' ? T.cat_women : currentMacro === 'bambino' ? T.cat_kids : T.cat_sport}`;
-  bar.innerHTML = `
-    <button onclick="selectSub('tutti')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === 'tutti' ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${allLabel}</button>
-    ${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === s.key ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${s.label}</button>`).join('')}
-  `;
+  bar.innerHTML = `<button onclick="selectSub('tutti')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === 'tutti' ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${allLabel}</button>${subs.map(s => `<button onclick="selectSub('${s.key}')" class="px-3 py-1 text-xs font-medium shrink-0 rounded-[2px] ${currentSub === s.key ? 'bg-graphite text-white' : 'text-graphite/65 hover:text-graphite'}">${s.label}</button>`).join('')}`;
 }
-
 function selectMacro(cat) {
   currentMacro = cat; currentSub = 'tutti';
   document.querySelectorAll('.macro-btn').forEach(btn => {
     const active = btn.dataset.cat === cat;
-    btn.classList.toggle('bg-graphite/75', active);
-    btn.classList.toggle('text-white', active);
-    btn.classList.toggle('bg-white', !active);
-    btn.classList.toggle('border', !active);
-    btn.classList.toggle('border-graphite/60', !active);
-    btn.classList.toggle('text-graphite', !active);
+    btn.classList.toggle('bg-graphite/75', active); btn.classList.toggle('text-white', active);
+    btn.classList.toggle('bg-white', !active); btn.classList.toggle('border', !active); btn.classList.toggle('border-graphite/60', !active); btn.classList.toggle('text-graphite', !active);
   });
-  renderSubButtons();
-  renderProducts();
+  renderSubButtons(); renderProducts();
 }
 function selectSub(sub) { currentSub = sub; renderSubButtons(); renderProducts(); }
-
 function getProductIcon(sub) {
   if (sub === 'giacche' || sub === 'sci-snowboard') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4-2h4l4 2 3 5-3 2v9H6v-9L3 9l3-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18"/></svg>`;
   if (sub === 'scarpe' || sub === 'corsa') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18v-3c0-1.5-1-2.5-2.5-2.5h-3L12 6H8L6 11H4.5C3.5 11 3 12 3 13v4z"/></svg>`;
   if (sub === 'top' || sub === 'tennis' || sub === 'calcio') return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l3 4-2 2-1-1v13H8V8L7 9 5 7l3-4z"/></svg>`;
   return `<svg class="w-20 h-20 text-graphite/70" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V5a4 4 0 018 0v1m-9 0h10a2 2 0 012 2v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8a2 2 0 012-2zm2 6h6"/></svg>`;
 }
-
 function renderProductMedia(p, isLarge = false) {
   if (p.image_url) return `<img src="${p.image_url}" alt="${p.name}" class="${isLarge ? 'w-full h-full object-cover rounded-xl' : 'w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300'}" />`;
   return `<div class="transform group-hover:scale-110 transition-transform duration-300">${getProductIcon(p.subcategory)}</div>`;
 }
-
-function formatPriceIT(val) {
-  return `${Number(val).toFixed(2).replace('.', ',')} €`;
-}
-
+function formatPriceIT(val) { return `${Number(val).toFixed(2).replace('.', ',')} €`; }
 function scrollToProductIndex(idx) {
-  const grid = document.getElementById('product-grid');
-  const cards = grid.querySelectorAll('article');
-  if (cards[idx]) {
-    grid.scrollTo({ left: cards[idx].offsetLeft - grid.offsetLeft, behavior: 'smooth' });
-  }
+  const grid = document.getElementById('product-grid'), cards = grid.querySelectorAll('article');
+  if (cards[idx]) grid.scrollTo({ left: cards[idx].offsetLeft - grid.offsetLeft, behavior: 'smooth' });
 }
-
 function updateCarouselPagination() {
-  const grid = document.getElementById('product-grid');
-  const counter = document.getElementById('carousel-counter');
-  const dotsEl = document.getElementById('carousel-dots');
-  const pagWrap = document.getElementById('catalog-pagination');
-  if (!grid || !counter || !dotsEl || currentFilteredCount === 0) {
-    if (pagWrap) pagWrap.classList.add('hidden');
-    return;
-  }
+  const grid = document.getElementById('product-grid'), counter = document.getElementById('carousel-counter'), dotsEl = document.getElementById('carousel-dots'), pagWrap = document.getElementById('catalog-pagination');
+  if (!grid || !counter || !dotsEl || currentFilteredCount === 0) { if (pagWrap) pagWrap.classList.add('hidden'); return; }
   pagWrap.classList.remove('hidden');
-
-  const cards = grid.querySelectorAll('article');
-  if (!cards.length) return;
-  const cardWidth = cards[0].offsetWidth + 16;
-  const activeIdx = Math.min(currentFilteredCount - 1, Math.max(0, Math.round(grid.scrollLeft / cardWidth)));
-
+  const cards = grid.querySelectorAll('article'); if (!cards.length) return;
+  const cardWidth = cards[0].offsetWidth + 16, activeIdx = Math.min(currentFilteredCount - 1, Math.max(0, Math.round(grid.scrollLeft / cardWidth)));
   counter.textContent = `${activeIdx + 1} / ${currentFilteredCount}`;
-  dotsEl.innerHTML = Array.from({ length: currentFilteredCount }, (_, i) => {
-    const isActive = i === activeIdx;
-    return `<button type="button" onclick="scrollToProductIndex(${i})" aria-label="Prodotto ${i + 1}" class="transition-all rounded-full ${isActive ? 'w-5 h-2 bg-graphite/55' : 'w-2 h-2 bg-graphite/25 hover:bg-graphite/40'}"></button>`;
-  }).join('');
+  dotsEl.innerHTML = Array.from({ length: currentFilteredCount }, (_, i) => `<button type="button" onclick="scrollToProductIndex(${i})" aria-label="Prodotto ${i + 1}" class="transition-all rounded-full ${i === activeIdx ? 'w-5 h-2 bg-graphite/55' : 'w-2 h-2 bg-graphite/25 hover:bg-graphite/40'}"></button>`).join('');
 }
-
 function renderProducts() {
-  const grid = document.getElementById('product-grid');
-  const q = searchQuery.toLowerCase();
+  const grid = document.getElementById('product-grid'), q = searchQuery.toLowerCase();
   const filtered = products.filter(p =>
-    (currentMacro === 'tutti' || p.category === currentMacro) &&
-    (currentSub === 'tutti' || p.subcategory === currentSub) &&
+    (currentMacro === 'tutti' || p.category === currentMacro) && (currentSub === 'tutti' || p.subcategory === currentSub) &&
     (p.name.toLowerCase().includes(q) || (p.tag || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.subcategory || '').toLowerCase().includes(q))
   );
-  currentFilteredCount = filtered.length;
-  grid.scrollLeft = 0;
-
-  if (!filtered.length) {
-    grid.innerHTML = `<p class="w-full text-center text-graphite/50 py-12 text-sm typo-description">${T.no_products}</p>`;
-    updateCarouselPagination();
-    return;
-  }
-
+  currentFilteredCount = filtered.length; grid.scrollLeft = 0;
+  if (!filtered.length) { grid.innerHTML = `<p class="w-full text-center text-graphite/50 py-12 text-sm typo-description">${T.no_products}</p>`; updateCarouselPagination(); return; }
   grid.innerHTML = filtered.map(p => `
     <article class="group snap-start shrink-0 w-[68vw] sm:w-[31%] lg:w-[27.5%] flex flex-col">
       <div onclick="openQuickView(${p.id})" class="cursor-pointer relative bg-[#F2F3F5] aspect-[3/4] flex items-center justify-center overflow-hidden">
         ${p.tag ? `<span class="typo-subtitle absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider text-graphite/80 leading-tight max-w-[65%]">${p.tag}</span>` : ''}
-        <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="${T.add_to_cart}: ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">
-          +
-        </button>
+        <button type="button" onclick="event.stopPropagation(); openQuickView(${p.id})" aria-label="${T.add_to_cart}: ${p.name}" class="absolute top-3 right-3 z-10 w-8 h-8 bg-white text-graphite/80 hover:text-graphite flex items-center justify-center text-lg font-light shadow-sm transition-transform hover:scale-105">+</button>
         ${renderProductMedia(p, false)}
       </div>
       <div class="pt-3.5 pr-2">
@@ -1991,22 +1828,17 @@ function renderProducts() {
       </div>
     </article>
   `).join('');
-
   updateCarouselPagination();
 }
-
 function toggleSearch() { const b = document.getElementById('search-bar'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden')) document.getElementById('search-input').focus(); }
 function handleSearch(v) { searchQuery = v; renderProducts(); }
 
 function openQuickView(id) {
   activeProduct = products.find(p => p.id === id); if (!activeProduct) return;
   selectedColor = activeProduct.colors[0].name; selectedSize = activeProduct.sizes[0];
-  document.getElementById('qv-tag').textContent = activeProduct.tag;
-  document.getElementById('qv-tag').classList.toggle('hidden', !activeProduct.tag);
-  document.getElementById('qv-name').textContent = activeProduct.name;
-  document.getElementById('qv-price').textContent = formatPriceIT(activeProduct.price);
-  document.getElementById('qv-desc').textContent = activeProduct.desc;
-  document.getElementById('qv-desc').classList.toggle('hidden', !activeProduct.desc);
+  document.getElementById('qv-tag').textContent = activeProduct.tag; document.getElementById('qv-tag').classList.toggle('hidden', !activeProduct.tag);
+  document.getElementById('qv-name').textContent = activeProduct.name; document.getElementById('qv-price').textContent = formatPriceIT(activeProduct.price);
+  document.getElementById('qv-desc').textContent = activeProduct.desc; document.getElementById('qv-desc').classList.toggle('hidden', !activeProduct.desc);
   document.getElementById('qv-visual').innerHTML = renderProductMedia(activeProduct, true);
   renderQuickViewOptions();
   const m = document.getElementById('quickview-modal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -2016,11 +1848,9 @@ function renderQuickViewOptions() {
   document.getElementById('qv-sizes').innerHTML = activeProduct.sizes.map(s => `<button onclick="selectedSize='${s}'; renderQuickViewOptions()" class="typo-subtitle px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${selectedSize === s ? 'bg-graphite text-chalk border-graphite' : 'border-mist text-graphite hover:border-graphite'}">${s}</button>`).join('');
 }
 function closeQuickView() { const m = document.getElementById('quickview-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
 function persistCart() { localStorage.setItem('run_glacier_cart', JSON.stringify(cart)); }
 function addSelectedToCart() {
-  const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`;
-  const ex = cart.find(i => i.key === key);
+  const key = `${activeProduct.id}-${selectedColor}-${selectedSize}`, ex = cart.find(i => i.key === key);
   if (ex) ex.qty += 1;
   else cart.push({ key, id: activeProduct.id, name: activeProduct.name, price: activeProduct.price, color: selectedColor, size: selectedSize, category: activeProduct.subcategory || activeProduct.category, qty: 1 });
   persistCart(); closeQuickView(); renderCart(); toggleCart(true);
@@ -2031,8 +1861,7 @@ function updateQty(key, d) {
   persistCart(); renderCart();
 }
 function renderCart() {
-  const totalQty = cart.reduce((a, i) => a + i.qty, 0);
-  const badge = document.getElementById('cart-badge');
+  const totalQty = cart.reduce((a, i) => a + i.qty, 0), badge = document.getElementById('cart-badge');
   if (badge) { badge.textContent = totalQty; badge.classList.toggle('hidden', totalQty === 0); }
   const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
   document.getElementById('cart-subtotal').textContent = formatPriceIT(sub);
@@ -2058,16 +1887,8 @@ function toggleCart(open) {
   document.getElementById('cart-overlay').classList.toggle('hidden', !open);
   document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
 }
-function checkout() {
-  if (!cart.length) return;
-  alert(T.checkout_ok);
-  cart = []; persistCart(); renderCart(); toggleCart(false);
-}
-function subscribeNewsletter(e) {
-  e.preventDefault();
-  document.getElementById('newsletter-email').value = '';
-  document.getElementById('newsletter-msg').classList.remove('hidden');
-}
+function checkout() { if (!cart.length) return; alert(T.checkout_ok); cart = []; persistCart(); renderCart(); toggleCart(false); }
+function subscribeNewsletter(e) { e.preventDefault(); document.getElementById('newsletter-email').value = ''; document.getElementById('newsletter-msg').classList.remove('hidden'); }
 
 const heroVideoEl = document.getElementById('hero-bg-video');
 ['canplay', 'loadeddata'].forEach(ev => heroVideoEl.addEventListener(ev, () => tryPlayHeroVideo(heroVideoEl)));
@@ -2083,6 +1904,8 @@ applyFaviconToDOM(faviconUrl);
 applyPageBackgroundToDOM(pageBgConfig);
 applyTypographyToDOM(typographyConfig);
 applyHeroOverlayToDOM(heroOverlayConfig);
+applySecondBannerToDOM(secondBannerConfig);
+applyBrandStoriesToDOM(brandStoriesConfig);
 renderFooterConfig();
 renderSubButtons();
 renderProducts();
